@@ -15,8 +15,14 @@ class AboutUsPage extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    return SiteLayout(path: '/about-us', [Builder(builder: _content)]);
+  }
+
+  /// Built below `SiteLayout`'s `LocaleProvider`: with the page's own `context`, `context.t` can't see the
+  /// selected language and always falls back to Spanish.
+  Component _content(BuildContext context) {
     final edition2026 = editionByYear(2026);
-    return SiteLayout(path: '/about-us', [
+    return .fragment([
       div(classes: 'bg-background py-16 md:py-24 lg:py-32', [
         div(classes: 'container mx-auto px-4 md:px-6', [
           Card(classes: 'max-w-4xl mx-auto', [
