@@ -1,0 +1,164 @@
+import 'package:jaspr/dom.dart';
+import 'package:jaspr/jaspr.dart';
+import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
+
+import '../components/ui/button.dart';
+import '../components/ui/sheet.dart';
+import '../l10n/locale.dart';
+import '../utils/browser.dart';
+import '../utils/cn.dart';
+import 'language_switcher.dart';
+
+const _logoUrl = 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1753553212/tliFrVJi_400x400_v0nnvh.jpg';
+const _registerUrl =
+    'https://docs.google.com/forms/d/e/1FAIpQLScRoBYP7Fmd5qibAYYm6Ezvc3Ipo_ot1QQOWpzc9WW_Khc-1Q/viewform';
+
+const _navLinks = [
+  (href: '#about', labelKey: 'header.about'),
+  (href: '/about-us', labelKey: 'header.ourHistory'),
+  (href: '#agenda', labelKey: 'header.agenda'),
+  (href: '#contact', labelKey: 'header.contact'),
+  (href: '/2025', labelKey: 'header.edition2025'),
+];
+
+/// Sticky header. [path] is the current route (`/`, `/2025`, ...).
+class Header extends StatefulComponent {
+  const Header({required this.path, super.key});
+
+  final String path;
+
+  @override
+  State<Header> createState() => _HeaderState();
+}
+
+class _HeaderState extends State<Header> {
+  bool _isScrolled = false;
+  bool _menuOpen = false;
+  Unsubscribe? _unsubscribeScroll;
+
+  bool get _isHome => component.path == '/';
+
+  @override
+  void initState() {
+    super.initState();
+    _unsubscribeScroll = addScrollListener((y) {
+      final scrolled = y > 10;
+      if (scrolled != _isScrolled) setState(() => _isScrolled = scrolled);
+    });
+  }
+
+  @override
+  void dispose() {
+    _unsubscribeScroll?.call();
+    super.dispose();
+  }
+
+  /// Closes the sheet after the browser handled the click: removing the `<a>` synchronously
+  /// would cancel its default navigation.
+  void _closeMenuAfterNavigation() {
+    Future<void>.delayed(const Duration(milliseconds: 50), () {
+      if (mounted) setState(() => _menuOpen = false);
+    });
+  }
+
+  String _linkHref(String href) {
+    if (href.startsWith('/')) return href;
+    if (_isHome) return href;
+    return '/$href';
+  }
+
+  Component _logo(BuildContext context) {
+    return .fragment([
+      img(
+        src: _logoUrl,
+        alt: 'FlutterConf Logo',
+        width: 32,
+        height: 32,
+        classes: 'h-8 w-8 rounded-full',
+      ),
+      span(classes: 'font-headline', [.text('FlutterConf ES')]),
+    ]);
+  }
+
+  @override
+  Component build(BuildContext context) {
+    // `contents` wrapper: a bare fragment root gets re-ordered (moved after <main>/<footer>) when hydrated.
+    return div(classes: 'contents', [
+      header(
+        classes: cn([
+          'sticky top-0 z-50 w-full transition-all duration-300',
+          _isScrolled ? 'bg-background/80 backdrop-blur-sm border-b' : 'bg-transparent',
+        ]),
+        [
+          div(classes: 'container mx-auto flex h-20 items-center justify-between px-4 md:px-6', [
+            a(href: '/', classes: 'flex items-center gap-2 font-bold text-lg', [_logo(context)]),
+            nav(classes: 'hidden items-center gap-6 md:flex', [
+              for (final link in _navLinks)
+                a(
+                  href: _linkHref(link.href),
+                  classes: 'text-sm font-medium hover:text-primary transition-colors',
+                  [.text(context.t(link.labelKey))],
+                ),
+            ]),
+            div(classes: 'flex items-center gap-4', [
+              const LanguageSwitcher(),
+              if (!component.path.contains('/2025'))
+                a(
+                  href: _registerUrl,
+                  target: Target.blank,
+                  attributes: {'rel': 'noopener noreferrer'},
+                  classes: buttonClasses(className: 'hidden md:inline-flex'),
+                  [.text(context.t('hero.register'))],
+                ),
+              Button(
+                variant: ButtonVariant.outline,
+                size: ButtonSize.icon,
+                classes: 'md:hidden',
+                onClick: () => setState(() => _menuOpen = true),
+                [
+                  lucide.Menu(classes: 'h-6 w-6'),
+                  span(classes: 'sr-only', [.text('Toggle navigation menu')]),
+                ],
+              ),
+            ]),
+          ]),
+        ],
+      ),
+      // Sibling of <header> (not a child) so `fixed` is relative to the viewport even with backdrop-blur.
+      Sheet(
+        open: _menuOpen,
+        onOpenChange: (open) => setState(() => _menuOpen = open),
+        side: SheetSide.right,
+        [
+          SheetTitle(classes: 'sr-only', [.text(context.t('header.navigationMenu'))]),
+          SheetDescription(classes: 'sr-only', [.text(context.t('header.navigationDescription'))]),
+          div(classes: 'grid gap-6 p-6', [
+            a(
+              href: '/',
+              classes: 'flex items-center gap-2 font-bold text-lg',
+              events: {'click': (_) => _closeMenuAfterNavigation()},
+              [_logo(context)],
+            ),
+            nav(classes: 'grid gap-4', [
+              for (final link in _navLinks)
+                a(
+                  href: _linkHref(link.href),
+                  classes: 'text-base font-medium hover:text-primary transition-colors',
+                  events: {'click': (_) => _closeMenuAfterNavigation()},
+                  [.text(context.t(link.labelKey))],
+                ),
+            ]),
+            a(
+              href: '$_registerUrl?usp=header',
+              target: Target.blank,
+              attributes: {'rel': 'noopener noreferrer'},
+              classes: buttonClasses(className: 'w-full'),
+              events: {'click': (_) => _closeMenuAfterNavigation()},
+              [.text(context.t('hero.register'))],
+            ),
+          ]),
+        ],
+      ),
+    ]);
+  }
+}
