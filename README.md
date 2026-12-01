@@ -34,7 +34,7 @@ FlutterConf Spain is the official website for the conference that brings togethe
 
 ## Local development
 
-Requirements: the [Dart SDK](https://dart.dev/get-dart) and the [Tailwind CSS v4 standalone CLI](https://github.com/tailwindlabs/tailwindcss/releases) (v4.2.4) available on your `PATH` as `tailwindcss`.
+Requirements: the [Dart SDK](https://dart.dev/get-dart) 3.13.x (Dart 3.14+ is not supported yet by jaspr 0.23) and the [Tailwind CSS v4 standalone CLI](https://github.com/tailwindlabs/tailwindcss/releases) (v4.2.4) available on your `PATH` as `tailwindcss`.
 
 ```bash
 dart pub get

@@ -6,7 +6,8 @@ runs:
     - name: Set up Dart
       uses: dart-lang/setup-dart@v1
       with:
-        sdk: stable
+        # Pinned: jaspr 0.23.x (jaspr_builder -> analyzer ^12) does not resolve on Dart >= 3.14.
+        sdk: 3.13.7
     - name: Install Tailwind CSS standalone CLI
       shell: bash
       run: |
