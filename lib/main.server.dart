@@ -59,8 +59,8 @@ try {
     console.warn('Firebase init.json not found. Skipping Analytics.');
   } else {
     const config = JSON.parse(raw);
-    const { initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js');
-    const { getAnalytics, isSupported, logEvent } = await import('https://www.gstatic.com/firebasejs/12.12.1/firebase-analytics.js');
+    const { initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js');
+    const { getAnalytics, isSupported, logEvent } = await import('https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js');
     const app = getApps().length ? getApp() : initializeApp(config);
     if (await isSupported()) {
       const analytics = getAnalytics(app);
