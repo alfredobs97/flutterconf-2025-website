@@ -4,6 +4,8 @@ import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 
 import '../components/ui/card.dart';
 import '../components/ui/button.dart';
+import '../editions/edition.dart';
+import '../editions/registry.dart';
 import '../l10n/locale.dart';
 import '../layout/site_layout.dart';
 
@@ -13,6 +15,7 @@ class AboutUsPage extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    final edition2026 = editionByYear(2026);
     return SiteLayout(path: '/about-us', [
       div(classes: 'bg-background py-16 md:py-24 lg:py-32', [
         div(classes: 'container mx-auto px-4 md:px-6', [
@@ -85,22 +88,16 @@ class AboutUsPage extends StatelessComponent {
                 _para(context.t('aboutUs.section2025Para2')),
                 p(classes: 'mb-4', []),
                 _para(context.t('aboutUs.section2025Para3')),
-                div(classes: 'text-center mt-6 flex flex-col sm:flex-row justify-center gap-4', [
-                  a(
-                    href: 'https://photos.app.goo.gl/ALBUM_DE_FOTOS_2025',
-                    target: Target.blank,
-                    attributes: {'rel': 'noopener noreferrer'},
-                    classes: buttonClasses(size: .lg),
-                    [lucide.Camera(classes: 'mr-2 h-5 w-5'), .text(context.t('aboutUs.photoAlbum2025'))],
-                  ),
-                  a(
-                    href: 'https://www.youtube.com/playlist?list=LISTA_DE_REPRODUCCION_2025',
-                    target: Target.blank,
-                    attributes: {'rel': 'noopener noreferrer'},
-                    classes: buttonClasses(size: .lg),
-                    [lucide.Video(classes: 'mr-2 h-5 w-5'), .text(context.t('aboutUs.talks2025'))],
-                  ),
+                _editionLinks(context, editionByYear(2025)),
+              ]),
+              section(classes: 'py-8', [
+                h2(classes: 'text-2xl font-headline font-bold text-foreground mb-6', [
+                  .text(context.t('aboutUs.section2026Title')),
                 ]),
+                _coverImage(edition2026.coverImage ?? edition2026.heroImage, 'Foto del evento de 2026'),
+                _para(context.t('aboutUs.section2026Para1')),
+                _para(context.t('aboutUs.section2026Para2')),
+                _editionLinks(context, edition2026),
               ]),
               section(classes: 'py-6 grid md:grid-cols-2 gap-8', [
                 div(classes: 'bg-secondary/30 p-6 rounded-lg', [
@@ -136,6 +133,37 @@ class AboutUsPage extends StatelessComponent {
   }
 
   static Component _para(String text) => p(classes: 'mb-4', [.text(text)]);
+
+  /// Buttons to the edition page, its recorded talks and its photo albums.
+  static Component _editionLinks(BuildContext context, Edition edition) {
+    final talksUrl = edition.talksUrl;
+    final outline = buttonClasses(size: .lg, variant: .outline);
+    return div(classes: 'text-center mt-6 flex flex-col sm:flex-row flex-wrap justify-center gap-4', [
+      a(href: edition.path, classes: buttonClasses(size: .lg), [
+        .text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${edition.year}')),
+      ]),
+      if (talksUrl != null)
+        _externalLink(talksUrl, outline, [
+          lucide.Video(classes: 'mr-2 h-5 w-5'),
+          .text(context.t('pastEvent.watchTalks')),
+        ]),
+      for (final album in edition.albums)
+        _externalLink(album.url, outline, [
+          lucide.Camera(classes: 'mr-2 h-5 w-5'),
+          .text(context.t(album.labelKey)),
+        ]),
+    ]);
+  }
+
+  static Component _externalLink(String href, String classes, List<Component> children) {
+    return a(
+      href: href,
+      target: Target.blank,
+      attributes: {'rel': 'noopener noreferrer'},
+      classes: classes,
+      children,
+    );
+  }
 
   static Component _coverImage(String src, String alt) {
     return div(classes: 'relative h-96 rounded-lg overflow-hidden shadow-xl mb-8', [

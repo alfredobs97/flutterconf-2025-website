@@ -8,11 +8,12 @@ const Map<String, Object?> translationsEs = {
     'ourHistory': 'Nuestra Historia',
     'agenda': 'Agenda',
     'contact': 'Contacto',
-    'edition2025': 'Edición 2025',
     'followUs': 'Atento a nuestras RRSS',
     'navigationMenu': 'Menú de Navegación',
     'navigationDescription': 'Navegación principal del sitio, con enlaces a las diferentes secciones.',
     'sponsors': 'Sponsors',
+    'editions': 'Ediciones',
+    'edition': 'Edición {year}',
   },
   'hero': {
     'register': '¡Apúntate aquí!',
@@ -110,8 +111,6 @@ const Map<String, Object?> translationsEs = {
         'Contamos con 8 ponentes internacionales que ofrecieron contenido tanto en español como en inglés, enriqueciendo la experiencia de todos nuestros participantes. Nos acompañaron muchos estudiantes de centros de toda la provincia, demostrando la fuerte conexión de FlutterConf con la comunidad estudiantil.',
     'section2025Para3':
         'Además, el evento incluyó una jornada especial el sábado, diseñada para fomentar la conexión y el intercambio de conocimientos entre las diferentes comunidades Flutter nacionales, consolidando lazos y generando nuevas oportunidades de colaboración.',
-    'photoAlbum2025': 'Álbum de fotos 2025',
-    'talks2025': 'Charlas 2025',
     'communityTitle': 'Una Iniciativa Comunitaria',
     'communityText':
         'FlutterConf surge como iniciativa de GDG Marbella (Google Developers Group Marbella) con la colaboración de la asociación Marbella Digital. Una iniciativa que nació desde la comunidad para la comunidad, con amplia experiencia organizando eventos sin ánimo de lucro.',
@@ -122,13 +121,28 @@ const Map<String, Object?> translationsEs = {
     'supportText':
         'A lo largo de nuestra historia, hemos contado con el apoyo de empresas líderes que creen en el poder de la comunidad y la tecnología. Algunos de nuestros colaboradores han sido:',
     'supportCompanies':
-        'Google, Flutter, Hidralia, Andalucía Lab, HandCash, Malt, OpenWebinars, Serverpod, Shorebird y muchos más.',
+        'Google, Flutter, Hidralia, Andalucía Lab, HandCash, Malt, OpenWebinars, Serverpod, Shorebird, Widgetbook y muchos más.',
+    'section2026Title': '2026: Estudiantes y Profesionales en el GSEC de Málaga',
+    'section2026Para1':
+        'La edición de 2026 se celebró los días 8 y 9 de mayo en Málaga. El Conference Day tuvo lugar en el Google Safety Engineering Center (GSEC) con un formato nuevo: por la mañana, un bloque pensado para estudiantes y, por la tarde, charlas técnicas para profesionales.',
+    'section2026Para2':
+        'Diez ponentes hablaron de IA agéntica, GenUI, interoperabilidad con código nativo o IA on-device, entre otros temas. Al día siguiente, el Community Day en el Innovation Campus Málaga Terrace reunió a las comunidades Flutter de toda España. Todo ello fue posible gracias al apoyo de Flutter, Google, Widgetbook, Shorebird y nuestros colaboradores.',
   },
   'speakers2025': {
     'title': 'Ponentes Confirmados',
     'subtitle': 'Expertos y líderes de la industria que compartirán sus conocimientos y experiencias con Flutter.',
     'moreSpeakers': '¡Más ponentes por confirmar!',
     'workingOnIt': 'Estamos trabajando para traerte a los mejores.',
+  },
+  'sponsors2025': {
+    'title': 'Nuestros Sponsors',
+    'subtitle': 'Gracias a las empresas, colaboradores y comunidades que hicieron posible FlutterConf España 2025.',
+    'sponsorsTitle': 'Sponsors',
+    'collaboratorsTitle': 'Colaboradores',
+    'becomeCollaborator': '¿Quieres que tu marca aparezca aquí? ¡Estamos buscando colaboradores!',
+    'communitiesTitle': 'Comunidades',
+    'wantToBeSponsor': '¿Quieres ser sponsor?',
+    'sponsorDescription': 'Apoya a la comunidad Flutter y da visibilidad a tu marca en la próxima edición.',
   },
   'agenda2025': {
     'title': 'Agenda del Evento',
@@ -274,6 +288,7 @@ const Map<String, Object?> translationsEs = {
     'contact': 'Contacto',
     'connect': 'Conecta',
     'copyright': '© {year} FlutterConf España. Todos los derechos reservados.',
+    'editions': 'Ediciones',
   },
   'edition2026': {
     'hero': {

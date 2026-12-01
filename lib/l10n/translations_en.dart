@@ -8,11 +8,12 @@ const Map<String, Object?> translationsEn = {
     'ourHistory': 'Our History',
     'agenda': 'Agenda',
     'contact': 'Contact',
-    'edition2025': '2025 Edition',
     'followUs': 'Follow our social media',
     'navigationMenu': 'Navigation Menu',
     'navigationDescription': 'Main site navigation, with links to different sections.',
     'sponsors': 'Sponsors',
+    'editions': 'Editions',
+    'edition': '{year} Edition',
   },
   'hero': {
     'register': 'Register here!',
@@ -110,8 +111,6 @@ const Map<String, Object?> translationsEn = {
         'We had 8 international speakers who offered content in both Spanish and English, enriching the experience of all our participants. We were joined by many students from schools throughout the province, demonstrating FlutterConf\'s strong connection with the student community.',
     'section2025Para3':
         'In addition, the event included a special session on Saturday, designed to foster connection and knowledge exchange between different national Flutter communities, consolidating ties and generating new collaboration opportunities.',
-    'photoAlbum2025': '2025 Photo Album',
-    'talks2025': '2025 Talks',
     'communityTitle': 'A Community Initiative',
     'communityText':
         'FlutterConf emerged as an initiative of GDG Marbella (Google Developers Group Marbella) with the collaboration of the Marbella Digital association. An initiative born from the community for the community, with extensive experience organizing non-profit events.',
@@ -122,13 +121,28 @@ const Map<String, Object?> translationsEn = {
     'supportText':
         'Throughout our history, we have had the support of leading companies that believe in the power of community and technology. Some of our collaborators have been:',
     'supportCompanies':
-        'Google, Flutter, Hidralia, Andalucía Lab, HandCash, Malt, OpenWebinars, Serverpod, Shorebird and many more.',
+        'Google, Flutter, Hidralia, Andalucía Lab, HandCash, Malt, OpenWebinars, Serverpod, Shorebird, Widgetbook and many more.',
+    'section2026Title': '2026: Students and Professionals at GSEC Málaga',
+    'section2026Para1':
+        'The 2026 edition took place on May 8 and 9 in Málaga. The Conference Day was held at the Google Safety Engineering Center (GSEC) with a new format: a block designed for students in the morning and technical talks for professionals in the afternoon.',
+    'section2026Para2':
+        'Ten speakers covered agentic AI, GenUI, native interop and on-device AI, among other topics. The next day, the Community Day at Innovation Campus Málaga Terrace brought together Flutter communities from all over Spain. All of this was possible thanks to the support of Flutter, Google, Widgetbook, Shorebird and our collaborators.',
   },
   'speakers2025': {
     'title': 'Confirmed Speakers',
     'subtitle': 'Industry experts and leaders who will share their knowledge and experiences with Flutter.',
     'moreSpeakers': 'More speakers to be confirmed!',
     'workingOnIt': 'We\'re working to bring you the best.',
+  },
+  'sponsors2025': {
+    'title': 'Our Sponsors',
+    'subtitle': 'Thanks to the companies, collaborators and communities that made FlutterConf Spain 2025 possible.',
+    'sponsorsTitle': 'Sponsors',
+    'collaboratorsTitle': 'Collaborators',
+    'becomeCollaborator': 'Want your brand to appear here? We are looking for collaborators!',
+    'communitiesTitle': 'Communities',
+    'wantToBeSponsor': 'Want to be a Sponsor?',
+    'sponsorDescription': 'Support the Flutter community and gain visibility for your brand in the next edition.',
   },
   'agenda2025': {
     'title': 'Event Agenda',
@@ -271,6 +285,7 @@ const Map<String, Object?> translationsEn = {
     'contact': 'Contact',
     'connect': 'Connect',
     'copyright': '© {year} FlutterConf Spain. All rights reserved.',
+    'editions': 'Editions',
   },
   'edition2026': {
     'hero': {

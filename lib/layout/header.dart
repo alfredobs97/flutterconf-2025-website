@@ -3,6 +3,7 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 
 import '../components/ui/button.dart';
+import '../components/ui/dropdown_menu.dart';
 import '../components/ui/sheet.dart';
 import '../editions/registry.dart';
 import '../l10n/locale.dart';
@@ -12,6 +13,9 @@ import 'language_switcher.dart';
 
 const _logoUrl = 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1753553212/tliFrVJi_400x400_v0nnvh.jpg';
 
+/// Menu label of a past edition, e.g. `Edición 2026` / `2026 Edition`.
+String editionLabel(BuildContext context, int year) => context.t('header.edition').replaceAll('{year}', '$year');
+
 /// Anchors point to sections of the current edition's home page.
 final _navLinks = [
   (href: '#about', labelKey: 'header.about'),
@@ -19,7 +23,6 @@ final _navLinks = [
   if (currentEdition.agenda.isNotEmpty) (href: '#agenda', labelKey: 'header.agenda'),
   (href: '#sponsors', labelKey: 'header.sponsors'),
   (href: '#contact', labelKey: 'header.contact'),
-  (href: '/2025', labelKey: 'header.edition2025'),
 ];
 
 /// Sticky header. [path] is the current route (`/`, `/2025`, ...).
@@ -74,6 +77,27 @@ class _HeaderState extends State<Header> {
     return '/$href';
   }
 
+  /// "Ediciones" dropdown with every past edition. Its items are plain links (full page navigation), and
+  /// they only exist while the menu is open: the footer holds the crawlable links to the same pages.
+  Component _editionsMenu(BuildContext context) {
+    return DropdownMenu([
+      DropdownMenuTrigger(
+        classes: 'inline-flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors',
+        [.text(context.t('header.editions')), lucide.ChevronDown(classes: 'h-4 w-4')],
+      ),
+      DropdownMenuContent([
+        for (final edition in pastEditions)
+          a(
+            href: edition.path,
+            attributes: {'role': 'menuitem'},
+            classes:
+                'flex select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground',
+            [.text(editionLabel(context, edition.year))],
+          ),
+      ]),
+    ]);
+  }
+
   Component _logo(BuildContext context) {
     return .fragment([
       img(
@@ -107,6 +131,7 @@ class _HeaderState extends State<Header> {
                   classes: 'text-sm font-medium hover:text-primary transition-colors',
                   [.text(context.t(link.labelKey))],
                 ),
+              _editionsMenu(context),
             ]),
             div(classes: 'flex items-center gap-4', [
               const LanguageSwitcher(),
@@ -154,6 +179,18 @@ class _HeaderState extends State<Header> {
                   classes: 'text-base font-medium hover:text-primary transition-colors',
                   events: {'click': (_) => _closeMenuAfterNavigation()},
                   [.text(context.t(link.labelKey))],
+                ),
+            ]),
+            nav(classes: 'grid gap-3', [
+              p(classes: 'text-xs font-semibold uppercase tracking-wider text-muted-foreground', [
+                .text(context.t('header.editions')),
+              ]),
+              for (final edition in pastEditions)
+                a(
+                  href: edition.path,
+                  classes: 'text-base font-medium hover:text-primary transition-colors',
+                  events: {'click': (_) => _closeMenuAfterNavigation()},
+                  [.text(editionLabel(context, edition.year))],
                 ),
             ]),
             if (registerUrl != null)

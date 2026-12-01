@@ -5,6 +5,7 @@ import '../components/icons/social_icons.dart';
 import '../components/ui/button.dart';
 import '../editions/registry.dart';
 import '../l10n/locale.dart';
+import 'header.dart' show editionLabel;
 
 class Footer extends StatelessComponent {
   const Footer({super.key});
@@ -27,21 +28,27 @@ class Footer extends StatelessComponent {
           ]),
           p(classes: 'text-sm text-muted-foreground', [.text(context.t('footer.organizedBy'))]),
         ]),
-        div(classes: 'grid grid-cols-2 gap-4 text-sm md:grid-cols-3 md:col-span-2', [
-          div(classes: 'grid gap-2', [
+        div(classes: 'grid grid-cols-2 gap-4 text-sm md:grid-cols-4 md:col-span-2', [
+          div(classes: 'grid content-start gap-2', [
             h4(classes: 'font-semibold font-headline', [.text(context.t('footer.navigation'))]),
             a(href: '#about', classes: 'hover:text-primary', [.text(context.t('footer.about'))]),
             if (currentEdition.agenda.isNotEmpty)
               a(href: '#agenda', classes: 'hover:text-primary', [.text(context.t('footer.agenda'))]),
             a(href: '#sponsors', classes: 'hover:text-primary', [.text(context.t('footer.sponsors'))]),
           ]),
-          div(classes: 'grid gap-2', [
+          div(classes: 'grid content-start gap-2', [
             h4(classes: 'font-semibold font-headline', [.text(context.t('footer.resources'))]),
             a(href: '#info', classes: 'hover:text-primary', [.text(context.t('footer.info'))]),
             a(href: '/code-of-conduct', classes: 'hover:text-primary', [.text(context.t('footer.codeOfConduct'))]),
             a(href: '#contact', classes: 'hover:text-primary', [.text(context.t('footer.contact'))]),
           ]),
-          div(classes: 'grid gap-2', [
+          div(classes: 'grid content-start gap-2', [
+            h4(classes: 'font-semibold font-headline', [.text(context.t('footer.editions'))]),
+            for (final edition in pastEditions)
+              a(href: edition.path, classes: 'hover:text-primary', [.text(editionLabel(context, edition.year))]),
+            a(href: '/about-us', classes: 'hover:text-primary', [.text(context.t('header.ourHistory'))]),
+          ]),
+          div(classes: 'grid content-start gap-2', [
             h4(classes: 'font-semibold font-headline', [.text(context.t('footer.connect'))]),
             div(classes: 'flex gap-2', [
               a(
