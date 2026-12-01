@@ -4,7 +4,10 @@ import 'package:jaspr/jaspr.dart';
 import '../l10n/locale.dart';
 
 class About extends StatelessComponent {
-  const About({super.key});
+  const About({this.pagePath = '/', super.key});
+
+  /// Route of the page that contains the section, for the heading anchor (the site uses `<base href="/">`).
+  final String pagePath;
 
   @override
   Component build(BuildContext context) {
@@ -12,7 +15,9 @@ class About extends StatelessComponent {
       div(classes: 'container mx-auto px-4 md:px-6', [
         div(classes: 'flex flex-col items-center text-center space-y-4 mb-12', [
           h2(classes: 'text-3xl font-headline font-bold tracking-tight sm:text-4xl', [
-            a(href: '#about', classes: 'hover:text-primary transition-colors', [.text(context.t('about.title'))]),
+            a(href: '$pagePath#about', classes: 'hover:text-primary transition-colors', [
+              .text(context.t('about.title')),
+            ]),
           ]),
         ]),
         div(classes: 'grid md:grid-cols-2 gap-12 items-center', [

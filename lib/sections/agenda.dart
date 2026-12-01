@@ -7,6 +7,7 @@ import '../components/ui/card.dart';
 import '../components/ui/tabs.dart';
 import '../data/models.dart';
 import '../editions/edition.dart';
+import '../editions/registry.dart';
 import '../l10n/locale.dart';
 import '../utils/cn.dart';
 
@@ -35,7 +36,7 @@ class Agenda extends StatelessComponent {
         ]),
         div([
           a(
-            href: '#agenda',
+            href: '${pagePathOf(edition)}#agenda',
             classes: 'group inline-flex items-center justify-center gap-2 mb-4 transition-all hover:opacity-80',
             [
               h2(classes: 'text-4xl md:text-5xl font-bold tracking-tight', [

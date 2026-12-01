@@ -1,24 +1,19 @@
 import '../data/models.dart';
 import 'edition.dart';
 
+const _photo = 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1796167555/Flutter_Conf-234_1_1_evcz1w.jpg';
+
 /// 2026 edition (Málaga, May 8-9): conference day at GSEC, community day at Innovation Campus.
 const edition2026 = Edition(
   year: 2026,
-  status: EditionStatus.upcoming,
-  heroImage: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1764417304/54874170126_2d285a3d8a_b_1_eini1h.jpg',
+  status: EditionStatus.past,
+  heroImage: _photo,
+  coverImage: _photo,
   mapsUrl: 'https://maps.app.goo.gl/M97HgC2hcrkPEymn6',
-  registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScRoBYP7Fmd5qibAYYm6Ezvc3Ipo_ot1QQOWpzc9WW_Khc-1Q/viewform',
-  sponsorDossiers: [
-    (
-      labelKey: 'sponsors.viewDossier',
-      url: 'https://drive.google.com/file/d/1XToDq8s3hYl4wzJ3e2b5c1a9g7f_8dD/view?usp=drive_link',
-      gtagEvent: 'c4_sponsors_dossier_es',
-    ),
-    (
-      labelKey: 'sponsors.viewDossierEn',
-      url: 'https://drive.google.com/file/d/177UYS80iwz1US4nRCBe51uGmE_hN4fbs/view?usp=drive_link',
-      gtagEvent: 'c4_sponsors_dossier_en',
-    ),
+  talksUrl: 'https://youtube.com/playlist?list=PL9STRpNoMOOscW3f3Z0BYC4-fwWbHkcKE',
+  albums: [
+    (labelKey: 'edition2026.albums.students', url: 'https://photos.app.goo.gl/J9JNEr9ZwaM3nwFv7', gtagEvent: null),
+    (labelKey: 'edition2026.albums.professionals', url: 'https://photos.app.goo.gl/yBD9FTYcNCZcuc1f6', gtagEvent: null),
   ],
   venues: [
     (

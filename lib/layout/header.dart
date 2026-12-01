@@ -4,19 +4,20 @@ import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 
 import '../components/ui/button.dart';
 import '../components/ui/sheet.dart';
+import '../editions/registry.dart';
 import '../l10n/locale.dart';
 import '../utils/browser.dart';
 import '../utils/cn.dart';
 import 'language_switcher.dart';
 
 const _logoUrl = 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1753553212/tliFrVJi_400x400_v0nnvh.jpg';
-const _registerUrl =
-    'https://docs.google.com/forms/d/e/1FAIpQLScRoBYP7Fmd5qibAYYm6Ezvc3Ipo_ot1QQOWpzc9WW_Khc-1Q/viewform';
 
-const _navLinks = [
+/// Anchors point to sections of the current edition's home page.
+final _navLinks = [
   (href: '#about', labelKey: 'header.about'),
   (href: '/about-us', labelKey: 'header.ourHistory'),
-  (href: '#agenda', labelKey: 'header.agenda'),
+  if (currentEdition.agenda.isNotEmpty) (href: '#agenda', labelKey: 'header.agenda'),
+  (href: '#sponsors', labelKey: 'header.sponsors'),
   (href: '#contact', labelKey: 'header.contact'),
   (href: '/2025', labelKey: 'header.edition2025'),
 ];
@@ -37,6 +38,12 @@ class _HeaderState extends State<Header> {
   Unsubscribe? _unsubscribeScroll;
 
   bool get _isHome => component.path == '/';
+
+  /// Registration of the current edition, hidden on past edition pages and while it is closed.
+  String? get _registerUrl {
+    final isPastEditionPage = pastEditions.any((e) => e.path == component.path);
+    return isPastEditionPage ? null : currentEdition.registerUrl;
+  }
 
   @override
   void initState() {
@@ -82,6 +89,7 @@ class _HeaderState extends State<Header> {
 
   @override
   Component build(BuildContext context) {
+    final registerUrl = _registerUrl;
     // `contents` wrapper: a bare fragment root gets re-ordered (moved after <main>/<footer>) when hydrated.
     return div(classes: 'contents', [
       header(
@@ -102,9 +110,9 @@ class _HeaderState extends State<Header> {
             ]),
             div(classes: 'flex items-center gap-4', [
               const LanguageSwitcher(),
-              if (!component.path.contains('/2025'))
+              if (registerUrl != null)
                 a(
-                  href: _registerUrl,
+                  href: registerUrl,
                   target: Target.blank,
                   attributes: {'rel': 'noopener noreferrer'},
                   classes: buttonClasses(className: 'hidden md:inline-flex'),
@@ -148,14 +156,15 @@ class _HeaderState extends State<Header> {
                   [.text(context.t(link.labelKey))],
                 ),
             ]),
-            a(
-              href: '$_registerUrl?usp=header',
-              target: Target.blank,
-              attributes: {'rel': 'noopener noreferrer'},
-              classes: buttonClasses(className: 'w-full'),
-              events: {'click': (_) => _closeMenuAfterNavigation()},
-              [.text(context.t('hero.register'))],
-            ),
+            if (registerUrl != null)
+              a(
+                href: '$registerUrl?usp=header',
+                target: Target.blank,
+                attributes: {'rel': 'noopener noreferrer'},
+                classes: buttonClasses(className: 'w-full'),
+                events: {'click': (_) => _closeMenuAfterNavigation()},
+                [.text(context.t('hero.register'))],
+              ),
           ]),
         ],
       ),

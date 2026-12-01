@@ -3,6 +3,7 @@ import 'package:jaspr/jaspr.dart';
 
 import '../components/icons/social_icons.dart';
 import '../components/ui/button.dart';
+import '../editions/registry.dart';
 import '../l10n/locale.dart';
 
 class Footer extends StatelessComponent {
@@ -22,7 +23,7 @@ class Footer extends StatelessComponent {
               height: 32,
               classes: 'h-8 w-8 rounded-full',
             ),
-            span(classes: 'font-headline', [.text('FlutterConf España 2026')]),
+            span(classes: 'font-headline', [.text(context.t('site.name'))]),
           ]),
           p(classes: 'text-sm text-muted-foreground', [.text(context.t('footer.organizedBy'))]),
         ]),
@@ -30,8 +31,8 @@ class Footer extends StatelessComponent {
           div(classes: 'grid gap-2', [
             h4(classes: 'font-semibold font-headline', [.text(context.t('footer.navigation'))]),
             a(href: '#about', classes: 'hover:text-primary', [.text(context.t('footer.about'))]),
-            a(href: '#speakers', classes: 'hover:text-primary', [.text(context.t('footer.speakers'))]),
-            a(href: '#agenda', classes: 'hover:text-primary', [.text(context.t('footer.agenda'))]),
+            if (currentEdition.agenda.isNotEmpty)
+              a(href: '#agenda', classes: 'hover:text-primary', [.text(context.t('footer.agenda'))]),
             a(href: '#sponsors', classes: 'hover:text-primary', [.text(context.t('footer.sponsors'))]),
           ]),
           div(classes: 'grid gap-2', [
@@ -69,7 +70,9 @@ class Footer extends StatelessComponent {
         ]),
       ]),
       div(classes: 'border-t py-4', [
-        p(classes: 'text-center text-xs text-muted-foreground', [.text(context.t('footer.copyright'))]),
+        p(classes: 'text-center text-xs text-muted-foreground', [
+          .text(context.t('footer.copyright').replaceAll('{year}', '${DateTime.now().year}')),
+        ]),
       ]),
     ]);
   }

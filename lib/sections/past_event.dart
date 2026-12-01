@@ -3,25 +3,41 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 
 import '../components/ui/button.dart';
+import '../editions/edition.dart';
 import '../l10n/locale.dart';
 
+/// Featured block of the latest past [edition] (shown on the home page) plus the 2019 origin story.
 class PastEvent extends StatelessComponent {
-  const PastEvent({super.key});
+  const PastEvent(this.edition, {super.key});
+
+  final Edition edition;
+
+  static Component _externalLink(String href, String classes, List<Component> children) {
+    return a(
+      href: href,
+      target: Target.blank,
+      attributes: {'rel': 'noopener noreferrer'},
+      classes: classes,
+      children,
+    );
+  }
 
   @override
   Component build(BuildContext context) {
+    final talksUrl = edition.talksUrl;
+    final outline = buttonClasses(size: ButtonSize.lg, variant: ButtonVariant.outline, className: 'font-semibold');
     return section(id: 'past-event', classes: 'py-16', [
       div(classes: 'container mx-auto px-4 md:px-6', [
-        // 2025 Edition - Featured
+        // Latest past edition - Featured
         div(classes: 'mb-20', [
           div(classes: 'text-center mb-12', [
             h2(classes: 'text-4xl font-headline font-bold tracking-tight sm:text-5xl mb-4', [
-              a(href: '#past-event', classes: 'hover:text-primary transition-colors', [
-                .text(context.t('pastEvent.title2025')),
+              a(href: '/#past-event', classes: 'hover:text-primary transition-colors', [
+                .text('${context.t('site.name')} ${edition.year}'),
               ]),
             ]),
             p(classes: 'text-xl text-muted-foreground max-w-2xl mx-auto', [
-              .text(context.t('pastEvent.subtitle2025')),
+              .text(context.t(edition.k('recap.subtitle'))),
             ]),
           ]),
           div(
@@ -30,41 +46,33 @@ class PastEvent extends StatelessComponent {
             [
               div(classes: 'space-y-6', [
                 div(classes: 'space-y-4', [
-                  h3(classes: 'text-2xl font-bold', [.text(context.t('pastEvent.reliveTitle'))]),
-                  p(classes: 'text-muted-foreground text-lg', [.text(context.t('pastEvent.reliveDescription'))]),
+                  h3(classes: 'text-2xl font-bold', [.text(context.t(edition.k('recap.title')))]),
+                  p(classes: 'text-muted-foreground text-lg', [.text(context.t(edition.k('recap.description')))]),
                 ]),
-                div(classes: 'flex flex-col sm:flex-row gap-4', [
-                  a(
-                    href: 'https://youtube.com/playlist?list=PL9STRpNoMOOucYE4Ry96ydpJ8BplQxRX8',
-                    target: Target.blank,
-                    attributes: {'rel': 'noopener noreferrer'},
-                    classes: buttonClasses(
-                      size: ButtonSize.lg,
-                      className: 'bg-primary hover:bg-primary/90 font-semibold',
+                div(classes: 'flex flex-wrap gap-4', [
+                  if (talksUrl != null)
+                    _externalLink(
+                      talksUrl,
+                      buttonClasses(size: ButtonSize.lg, className: 'bg-primary hover:bg-primary/90 font-semibold'),
+                      [
+                        .text('${context.t('pastEvent.watchTalks')} '),
+                        lucide.ArrowRight(classes: 'ml-2 h-5 w-5'),
+                      ],
                     ),
-                    [
-                      .text('${context.t('pastEvent.watchTalks')} '),
-                      lucide.ArrowRight(classes: 'ml-2 h-5 w-5'),
-                    ],
-                  ),
-                  a(
-                    href: 'https://www.flickr.com/photos/145521657@N07/albums/72177720329848772/with/54874401078/',
-                    target: Target.blank,
-                    attributes: {'rel': 'noopener noreferrer'},
-                    classes: buttonClasses(
-                      size: ButtonSize.lg,
-                      variant: ButtonVariant.outline,
-                      className: 'font-semibold',
-                    ),
-                    [.text(context.t('pastEvent.viewAlbum'))],
-                  ),
+                  a(href: edition.path, classes: outline, [
+                    .text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${edition.year}')),
+                  ]),
+                  for (final album in edition.albums)
+                    _externalLink(album.url, outline, [
+                      lucide.Camera(classes: 'mr-2 h-5 w-5'),
+                      .text(context.t(album.labelKey)),
+                    ]),
                 ]),
               ]),
               div(classes: 'relative h-80 rounded-xl overflow-hidden shadow-2xl', [
                 img(
-                  src:
-                      'https://res.cloudinary.com/dxifmrvbs/image/upload/v1764417475/54874401078_cc28e85840_b_bila6r.jpg',
-                  alt: 'FlutterConf España 2025',
+                  src: edition.coverImage ?? edition.heroImage,
+                  alt: edition.title,
                   classes: 'absolute inset-0 h-full w-full object-cover',
                 ),
               ]),

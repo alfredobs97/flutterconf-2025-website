@@ -5,6 +5,7 @@ import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 import '../components/ui/accordion.dart';
 import '../components/ui/card.dart';
 import '../editions/edition.dart';
+import '../editions/registry.dart';
 import '../l10n/locale.dart';
 
 /// Venues, code of conduct and FAQ of an [Edition].
@@ -22,19 +23,22 @@ class Info extends StatelessComponent {
       div(classes: 'container mx-auto px-4 md:px-6', [
         div(classes: 'flex flex-col items-center text-center space-y-4 mb-12', [
           h2(classes: 'text-3xl font-headline font-bold tracking-tight sm:text-4xl', [
-            a(href: '#info', classes: 'hover:text-primary transition-colors', [.text(context.t('info.title'))]),
+            a(href: '${pagePathOf(edition)}#info', classes: 'hover:text-primary transition-colors', [
+              .text(context.t('info.title')),
+            ]),
           ]),
         ]),
-        div(classes: 'grid md:grid-cols-2 gap-8 mb-12', [
-          Card([
-            CardHeader(classes: 'flex flex-row items-center gap-4', [
-              lucide.MapPin(classes: 'h-8 w-8 text-primary'),
-              CardTitle([.text(context.t('info.venueTitle'))]),
+        div(classes: edition.venues.isEmpty ? 'max-w-3xl mx-auto mb-12' : 'grid md:grid-cols-2 gap-8 mb-12', [
+          if (edition.venues.isNotEmpty)
+            Card([
+              CardHeader(classes: 'flex flex-row items-center gap-4', [
+                lucide.MapPin(classes: 'h-8 w-8 text-primary'),
+                CardTitle([.text(context.t('info.venueTitle'))]),
+              ]),
+              CardContent(classes: 'text-left space-y-6', [
+                for (final (index, venue) in edition.venues.indexed) _venue(context, venue, first: index == 0),
+              ]),
             ]),
-            CardContent(classes: 'text-left space-y-6', [
-              for (final (index, venue) in edition.venues.indexed) _venue(context, venue, first: index == 0),
-            ]),
-          ]),
           Card([
             CardHeader(classes: 'flex flex-row items-center gap-4', [
               lucide.ShieldCheck(classes: 'h-8 w-8 text-primary'),

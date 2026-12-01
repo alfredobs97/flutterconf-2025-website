@@ -5,7 +5,13 @@ import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 import '../components/icons/social_icons.dart';
 import '../components/ui/button.dart';
 import '../editions/edition.dart';
+import '../editions/registry.dart';
 import '../l10n/locale.dart';
+
+const _primaryCta =
+    'bg-white text-black hover:bg-white/90 font-bold text-lg py-8 px-12 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all hover:scale-105 active:scale-95';
+const _secondaryCta =
+    'border border-white/60 text-white hover:bg-white/10 hover:text-white font-semibold text-lg py-7 px-8 rounded-full';
 
 /// Hero of an [Edition]: title, date/location and the call to action that fits its status.
 class Hero extends StatelessComponent {
@@ -17,7 +23,6 @@ class Hero extends StatelessComponent {
   Component build(BuildContext context) {
     final location = context.tOrNull(edition.k('hero.location'));
     final formats = context.tList(edition.k('hero.formats'));
-    final registerUrl = edition.registerUrl;
 
     return section(
       id: 'home',
@@ -72,23 +77,75 @@ class Hero extends StatelessComponent {
                 ]),
             ]),
             div(classes: 'flex flex-col items-center gap-8 mt-4', [
-              if (registerUrl != null)
-                a(
-                  href: '$registerUrl?usp=header',
-                  target: Target.blank,
-                  attributes: {'rel': 'noopener noreferrer'},
-                  classes: buttonClasses(
-                    size: ButtonSize.lg,
-                    className:
-                        'bg-white text-black hover:bg-white/90 font-bold text-lg py-8 px-12 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all hover:scale-105 active:scale-95',
-                  ),
-                  [.text(context.t('hero.register'))],
-                ),
+              ..._callToAction(context),
               _socialLinks(),
             ]),
           ]),
         ]),
       ],
+    );
+  }
+
+  /// Upcoming with registration open: register button. Upcoming without registration: "Stay tuned"
+  /// and a link to the latest past edition. Past: talks and photo albums.
+  List<Component> _callToAction(BuildContext context) {
+    if (edition.isPast) {
+      final talksUrl = edition.talksUrl;
+      return [
+        div(classes: 'flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4', [
+          if (talksUrl != null)
+            _externalLink(talksUrl, buttonClasses(size: ButtonSize.lg, className: _primaryCta), [
+              lucide.Video(classes: 'mr-2 h-5 w-5'),
+              .text(context.t('pastEvent.watchTalks')),
+            ]),
+          for (final album in edition.albums)
+            _externalLink(
+              album.url,
+              buttonClasses(variant: ButtonVariant.ghost, size: ButtonSize.lg, className: _secondaryCta),
+              [
+                lucide.Camera(classes: 'mr-2 h-5 w-5'),
+                .text(context.t(album.labelKey)),
+              ],
+            ),
+        ]),
+      ];
+    }
+
+    final registerUrl = edition.registerUrl;
+    if (registerUrl != null) {
+      return [
+        _externalLink('$registerUrl?usp=header', buttonClasses(size: ButtonSize.lg, className: _primaryCta), [
+          .text(context.t('hero.register')),
+        ]),
+      ];
+    }
+
+    final stayTunedText = context.tOrNull(edition.k('hero.stayTunedText'));
+    final previous = latestPastEdition;
+    return [
+      div(classes: 'flex flex-col items-center gap-4 max-w-2xl', [
+        span(
+          classes:
+              'inline-flex items-center gap-2 rounded-full bg-accent px-6 py-2 text-lg font-bold uppercase tracking-widest text-accent-foreground shadow-lg',
+          [lucide.BellRing(classes: 'h-5 w-5'), .text(context.t('hero.stayTuned'))],
+        ),
+        if (stayTunedText != null) p(classes: 'text-lg md:text-xl text-gray-200', [.text(stayTunedText)]),
+      ]),
+      a(
+        href: previous.path,
+        classes: buttonClasses(variant: ButtonVariant.ghost, size: ButtonSize.lg, className: _secondaryCta),
+        [.text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${previous.year}'))],
+      ),
+    ];
+  }
+
+  static Component _externalLink(String href, String classes, List<Component> children) {
+    return a(
+      href: href,
+      target: Target.blank,
+      attributes: {'rel': 'noopener noreferrer'},
+      classes: classes,
+      children,
     );
   }
 

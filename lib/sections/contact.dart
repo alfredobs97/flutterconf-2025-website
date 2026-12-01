@@ -14,7 +14,10 @@ import '../utils/browser.dart';
 const _email = 'flutterconf@gmail.com';
 
 class Contact extends StatefulComponent {
-  const Contact({super.key});
+  const Contact({this.pagePath = '/', super.key});
+
+  /// Route of the page that contains the section, for the heading anchor (the site uses `<base href="/">`).
+  final String pagePath;
 
   @override
   State<Contact> createState() => _ContactState();
@@ -62,7 +65,9 @@ class _ContactState extends State<Contact> {
       div(classes: 'container mx-auto px-4 md:px-6', [
         div(classes: 'flex flex-col items-center text-center space-y-4 mb-12', [
           h2(classes: 'text-3xl font-headline font-bold tracking-tight sm:text-4xl', [
-            a(href: '#contact', classes: 'hover:text-primary transition-colors', [.text(context.t('contact.title'))]),
+            a(href: '${component.pagePath}#contact', classes: 'hover:text-primary transition-colors', [
+              .text(context.t('contact.title')),
+            ]),
           ]),
           p(classes: 'max-w-2xl text-muted-foreground text-lg', [.text(context.t('contact.subtitle'))]),
         ]),
