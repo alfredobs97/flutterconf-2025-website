@@ -1,7 +1,107 @@
-// Ported verbatim from src/lib/agenda-data.ts.
-import 'models.dart';
+import '../data/models.dart';
+import 'edition.dart';
 
-const List<Session> agendaData = [
+/// 2026 edition (Málaga, May 8-9): conference day at GSEC, community day at Innovation Campus.
+const edition2026 = Edition(
+  year: 2026,
+  status: EditionStatus.upcoming,
+  heroImage: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1764417304/54874170126_2d285a3d8a_b_1_eini1h.jpg',
+  mapsUrl: 'https://maps.app.goo.gl/M97HgC2hcrkPEymn6',
+  registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScRoBYP7Fmd5qibAYYm6Ezvc3Ipo_ot1QQOWpzc9WW_Khc-1Q/viewform',
+  sponsorDossiers: [
+    (
+      labelKey: 'sponsors.viewDossier',
+      url: 'https://drive.google.com/file/d/1XToDq8s3hYl4wzJ3e2b5c1a9g7f_8dD/view?usp=drive_link',
+      gtagEvent: 'c4_sponsors_dossier_es',
+    ),
+    (
+      labelKey: 'sponsors.viewDossierEn',
+      url: 'https://drive.google.com/file/d/177UYS80iwz1US4nRCBe51uGmE_hN4fbs/view?usp=drive_link',
+      gtagEvent: 'c4_sponsors_dossier_en',
+    ),
+  ],
+  venues: [
+    (
+      labelKey: 'edition2026.info.conferenceDay',
+      name: 'Google Safety Engineering Center Málaga',
+      locationKey: 'edition2026.info.venueLocation',
+      logoUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1769420206/gsec_ig6vkp.png',
+      logoAlt: 'Google Safety Engineering Center Málaga Logo',
+      mapsUrl: 'https://maps.app.goo.gl/M97HgC2hcrkPEymn6',
+    ),
+    (
+      labelKey: 'edition2026.info.communityDay',
+      name: 'Innovation Campus Málaga Terrace',
+      locationKey: 'edition2026.info.communityVenueLocation',
+      logoUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775554252/Firma_Digital_qrjlox.png',
+      logoAlt: 'Innovation Campus Málaga Logo',
+      mapsUrl: 'https://maps.app.goo.gl/oJVUEJ2yWi2JoxqAA',
+    ),
+  ],
+  sponsorTiers: [
+    (
+      titleKey: 'sponsors.platinumSponsors',
+      size: SponsorTierSize.platinum,
+      sponsors: [
+        (
+          name: 'Flutter',
+          logoUrl:
+              'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Google-flutter-logo.svg/1280px-Google-flutter-logo.svg.png',
+          website: 'https://flutter.dev',
+        ),
+      ],
+    ),
+    (
+      titleKey: 'sponsors.goldSponsors',
+      size: SponsorTierSize.gold,
+      sponsors: [
+        (
+          name: 'Google',
+          logoUrl:
+              'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1280px-Google_2015_logo.svg.png',
+          website: 'https://google.com',
+        ),
+        (
+          name: 'Widgetbook',
+          logoUrl:
+              'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775806768/Logo_with_text_for_bright_background_ymudi3.png',
+          website: 'https://widgetbook.io',
+        ),
+        (
+          name: 'Shorebird',
+          logoUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1758471011/logo_wordmark_c89fo5.png',
+          website: 'https://shorebird.dev',
+        ),
+      ],
+    ),
+    (
+      titleKey: 'sponsors.collaboratorsTitle',
+      size: SponsorTierSize.collaborator,
+      sponsors: [
+        (
+          name: 'Netscrapers',
+          logoUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1758470884/logo_netscrapers_ekzcmj.svg',
+          website: 'https://netscrapers.com/',
+        ),
+        (
+          name: 'Serverpod',
+          logoUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1759394985/logo-horizontal_gtbby0.png',
+          website: 'https://serverpod.dev',
+        ),
+        (
+          name: 'Xtorm',
+          logoUrl:
+              'https://res.cloudinary.com/dxifmrvbs/image/upload/v1758470968/4-XTORM-logoFC-free-standing-grey_upqyow.png',
+          website: 'https://www.xtorm.eu/',
+        ),
+      ],
+    ),
+  ],
+  agenda: _agenda,
+);
+
+/// Session titles, speakers and roles are not translated; `descriptionKey` points to `edition2026.agenda.sessions`.
+const List<Session> _agenda = [
   Session(
     time: '09:00 - 09:30',
     title: 'Bienvenida y networking',
@@ -20,7 +120,7 @@ const List<Session> agendaData = [
     speaker: 'Ivanna Kaceviča',
     role: 'GDE in Flutter and Dart, Lead Software Engineer at LMT IoT',
     imageUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775203590/Ivanna_aiwigb.png',
-    descriptionKey: 'agenda2026.sessions.ivannaDesc',
+    descriptionKey: 'edition2026.agenda.sessions.ivannaDesc',
     language: 'en',
     type: SessionType.session,
     track: SessionTrack.morning,
@@ -31,7 +131,7 @@ const List<Session> agendaData = [
     speaker: 'Marcos Sevilla',
     role: 'Senior Engineer at Very Good Ventures',
     imageUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775203602/IMG_3910_pqzvma.jpg',
-    descriptionKey: 'agenda2026.sessions.marcosDesc',
+    descriptionKey: 'edition2026.agenda.sessions.marcosDesc',
     language: 'es',
     type: SessionType.session,
     track: SessionTrack.morning,
@@ -42,7 +142,7 @@ const List<Session> agendaData = [
     speaker: 'Juan Delgado',
     role: 'Technical Delivery Lead at Very Good Ventures',
     imageUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775203582/juan_delgado_wp0ivj.jpg',
-    descriptionKey: 'agenda2026.sessions.juanDesc',
+    descriptionKey: 'edition2026.agenda.sessions.juanDesc',
     language: 'es',
     type: SessionType.session,
     track: SessionTrack.morning,
@@ -58,7 +158,7 @@ const List<Session> agendaData = [
     title: 'Taller - Live Coding Apps agénticas',
     speaker: 'Alfredo Bautista',
     imageUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775203898/gde-badge-2-jpeg_jaubcs.jpg',
-    descriptionKey: 'agenda2026.sessions.alfredoDesc',
+    descriptionKey: 'edition2026.agenda.sessions.alfredoDesc',
     language: 'es',
     type: SessionType.session,
     track: SessionTrack.morning,
@@ -87,7 +187,7 @@ const List<Session> agendaData = [
     speaker: 'Daco Harkes',
     role: 'Senior Software Engineer at Google',
     imageUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775203598/fotoshoot_square_zaiay6.jpg',
-    descriptionKey: 'agenda2026.sessions.dacoDesc',
+    descriptionKey: 'edition2026.agenda.sessions.dacoDesc',
     language: 'en',
     type: SessionType.session,
     track: SessionTrack.afternoon,
@@ -98,7 +198,7 @@ const List<Session> agendaData = [
     speaker: 'Wiktoria Grochowalska',
     role: 'Flutter Developer at Grupa Pracuj',
     imageUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775203576/Wiktoria_30_mfmpaq.jpg',
-    descriptionKey: 'agenda2026.sessions.wiktoriaDesc',
+    descriptionKey: 'edition2026.agenda.sessions.wiktoriaDesc',
     language: 'en',
     type: SessionType.session,
     track: SessionTrack.afternoon,
@@ -109,7 +209,7 @@ const List<Session> agendaData = [
     speaker: 'Victor Carreras',
     role: 'Mobile CTO DCX at Capgemini',
     imageUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775203602/codemotion_nppj49.jpg',
-    descriptionKey: 'agenda2026.sessions.victorDesc',
+    descriptionKey: 'edition2026.agenda.sessions.victorDesc',
     language: 'en',
     type: SessionType.session,
     track: SessionTrack.afternoon,
@@ -126,7 +226,7 @@ const List<Session> agendaData = [
     speaker: 'Lukas Josefiak',
     role: 'CEO & Co-Founder at Widgetbook',
     imageUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775203581/010-46216da324-LTE-a14f2_ocuo86.jpg',
-    descriptionKey: 'agenda2026.sessions.lukasDesc',
+    descriptionKey: 'edition2026.agenda.sessions.lukasDesc',
     language: 'en',
     type: SessionType.session,
     track: SessionTrack.afternoon,
@@ -137,7 +237,7 @@ const List<Session> agendaData = [
     speaker: 'Ahmed Hamdan',
     role: 'Flutter Unit Head at MaibornWolff GmbH',
     imageUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775203554/Untitled_design_4_eudmtm.png',
-    descriptionKey: 'agenda2026.sessions.ahmedDesc',
+    descriptionKey: 'edition2026.agenda.sessions.ahmedDesc',
     language: 'en',
     type: SessionType.session,
     track: SessionTrack.afternoon,
@@ -148,7 +248,7 @@ const List<Session> agendaData = [
     speaker: 'Sasha Denisov',
     role: 'CTO at Brainform.ai & GDE',
     imageUrl: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775203556/SASHA1_sdybzn.jpg',
-    descriptionKey: 'agenda2026.sessions.sashaDesc',
+    descriptionKey: 'edition2026.agenda.sessions.sashaDesc',
     language: 'en',
     type: SessionType.session,
     track: SessionTrack.afternoon,

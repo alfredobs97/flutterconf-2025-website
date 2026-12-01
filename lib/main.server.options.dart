@@ -12,7 +12,7 @@ import 'package:flutterconf_website/pages/community_page.dart'
     as _community_page;
 import 'package:flutterconf_website/pages/edition_2025_page.dart'
     as _edition_2025_page;
-import 'package:flutterconf_website/pages/home_page.dart' as _home_page;
+import 'package:flutterconf_website/pages/edition_page.dart' as _edition_page;
 
 /// Default [ServerOptions] for use with your Jaspr project.
 ///
@@ -45,6 +45,13 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ),
     _edition_2025_page.Edition2025Page:
         ClientTarget<_edition_2025_page.Edition2025Page>('edition_2025_page'),
-    _home_page.HomePage: ClientTarget<_home_page.HomePage>('home_page'),
+    _edition_page.EditionPage: ClientTarget<_edition_page.EditionPage>(
+      'edition_page',
+      params: __edition_pageEditionPage,
+    ),
   },
 );
+
+Map<String, Object?> __edition_pageEditionPage(_edition_page.EditionPage c) => {
+  'year': c.year,
+};

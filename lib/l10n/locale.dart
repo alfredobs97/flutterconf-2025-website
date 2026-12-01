@@ -1,7 +1,7 @@
 /// Client-side i18n (replacement for react-i18next).
 ///
 /// Wrap the page in a [LocaleProvider] (done by `SiteLayout`) and read strings with
-/// `context.t('hero.title')`, lists with `context.tList('info.faq')`, the current
+/// `context.t('hero.register')`, lists with `context.tList('info.faq')`, the current
 /// language with `context.locale` and switch with `context.changeLanguage('en')`.
 library;
 
@@ -76,6 +76,12 @@ extension LocaleContext on BuildContext {
   String t(String key) {
     final scope = LocaleScope.maybeOf(this);
     return scope != null ? scope.t(key) : translate(defaultLocale, key);
+  }
+
+  /// Translated string for [key], or `null` when the key doesn't exist (optional, per-edition texts).
+  String? tOrNull(String key) {
+    final value = t(key);
+    return value == key ? null : value;
   }
 
   /// Translated list for [key].

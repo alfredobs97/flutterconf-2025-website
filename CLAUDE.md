@@ -45,8 +45,17 @@ dart analyze
 - To add a page:
   1. Create a `@client` component in `lib/pages/` that returns `SiteLayout(path: '/route', [sections...])`.
   2. Add a `Route` for it in `app.dart`.
-- Pages are made of section components from `lib/sections/`. Files with a `*_2025.dart` suffix belong to the archived 2025 edition (the `/2025` page). Files without the suffix are the current (2026) edition used on `/`.
-- `SiteLayout` (`lib/layout/site_layout.dart`) wraps the page in `LocaleProvider` and renders `Header`, `<main>` and `Footer`.
+- Pages are made of section components from `lib/sections/`. `SiteLayout` (`lib/layout/site_layout.dart`) wraps the page in `LocaleProvider` and renders `Header`, `<main>` and `Footer`.
+
+### Editions (`lib/editions/`)
+
+Each conference edition is **data**, not a copy of the sections:
+
+- `edition.dart` defines `Edition`: year, status (`upcoming`/`past`), images, register/talks/album/dossier links, venues, agenda and sponsor tiers.
+- `data_<year>.dart` holds one `Edition` each. `registry.dart` lists them in `editions`, picks `currentEdition` (rendered on `/`) and exposes `pastEditions`, `editionByYear()` and `pagePathOf()`.
+- `lib/pages/edition_page.dart` is a single `@client` `EditionPage(year: ...)` used for `/` and for every past edition (`/<year>`). It takes the year rather than the `Edition`, because `@client` parameters must be serializable. `app.dart` builds one route per past edition.
+- The sections `hero.dart`, `agenda.dart`, `info.dart` and `sponsors_section.dart` receive the `Edition` and read its texts from its translation block with `edition.k('hero.date')` → `edition2026.hero.date`. Optional texts use `context.tOrNull(...)`.
+- 2025 is the exception: it is in the registry (`hasCustomPage: true`), but `/2025` is still the hand-written `Edition2025Page` built from the `*_2025.dart` sections and the `*2025` translation keys. Leave it as it is.
 
 ### Server/client-safe code
 
@@ -58,7 +67,8 @@ Components run on the server during pre-rendering and in the browser after hydra
 - Look up strings with `context.t('section.key')` and lists with `context.tList('info.faq')`. Switch language with `context.changeLanguage('en')`.
 - If a key is missing, lookup falls back to Spanish and then to the **key string itself**. Nothing fails, so add every new key to **both** files.
 - Pre-rendered HTML is always Spanish. After hydration, `LocaleProvider` picks the language from `?lang=` first, then the `user_lang` cookie, then `navigator.language`, and finally falls back to `es`.
-- Content in `lib/data/` is deliberately left untranslated: speakers, bios, talk titles and sponsors. The exception is the 2026 agenda (`agenda_data.dart`), whose session descriptions are translation keys (`descriptionKey`).
+- Content in `lib/data/` and `lib/editions/data_*.dart` is deliberately left untranslated: speakers, bios, talk titles, venue names and sponsors. The exception is the agenda session descriptions, which are translation keys (`descriptionKey`, e.g. `edition2026.agenda.sessions.ivannaDesc`).
+- Edition-specific texts live in an `edition<year>` block at the end of each translation file. Texts shared by every edition stay at the top level (`site.name`, `hero.register`, `agenda.badges`, `sponsors.*`, the `info.codeOfConduct*` keys).
 
 ### UI components and styling
 

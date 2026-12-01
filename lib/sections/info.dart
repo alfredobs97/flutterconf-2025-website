@@ -4,14 +4,18 @@ import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 
 import '../components/ui/accordion.dart';
 import '../components/ui/card.dart';
+import '../editions/edition.dart';
 import '../l10n/locale.dart';
 
+/// Venues, code of conduct and FAQ of an [Edition].
 class Info extends StatelessComponent {
-  const Info({super.key});
+  const Info(this.edition, {super.key});
+
+  final Edition edition;
 
   @override
   Component build(BuildContext context) {
-    final faqItems = context.tList('info.faq');
+    final faqItems = context.tList(edition.k('info.faq'));
     final principles = context.tList('info.codeOfConductPrinciples');
 
     return section(id: 'info', classes: 'bg-secondary/30', [
@@ -28,50 +32,7 @@ class Info extends StatelessComponent {
               CardTitle([.text(context.t('info.venueTitle'))]),
             ]),
             CardContent(classes: 'text-left space-y-6', [
-              div(classes: 'space-y-3', [
-                p(classes: 'font-bold text-primary', [.text(context.t('info.conferenceDay'))]),
-                div(classes: 'flex flex-col space-y-2', [
-                  div(classes: 'h-20 flex items-center', [
-                    img(
-                      src: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1769420206/gsec_ig6vkp.png',
-                      alt: 'Google Safety Engineering Center Málaga Logo',
-                      classes: 'w-64 h-auto object-contain',
-                    ),
-                  ]),
-                  div([
-                    a(
-                      href: 'https://maps.app.goo.gl/M97HgC2hcrkPEymn6',
-                      target: Target.blank,
-                      attributes: {'rel': 'noopener noreferrer'},
-                      classes: 'font-semibold text-foreground hover:text-primary transition-colors',
-                      [.text(context.t('info.venueName'))],
-                    ),
-                    p(classes: 'text-muted-foreground text-sm', [.text(context.t('info.venueLocation'))]),
-                  ]),
-                ]),
-              ]),
-              div(classes: 'pt-4 border-t border-border space-y-3', [
-                p(classes: 'font-bold text-primary', [.text(context.t('info.communityDay'))]),
-                div(classes: 'flex flex-col space-y-2', [
-                  div(classes: 'h-20 flex items-center', [
-                    img(
-                      src: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1775554252/Firma_Digital_qrjlox.png',
-                      alt: 'Innovation Campus Málaga Logo',
-                      classes: 'w-64 h-auto object-contain',
-                    ),
-                  ]),
-                  div([
-                    a(
-                      href: 'https://maps.app.goo.gl/oJVUEJ2yWi2JoxqAA',
-                      target: Target.blank,
-                      attributes: {'rel': 'noopener noreferrer'},
-                      classes: 'font-semibold text-foreground hover:text-primary transition-colors',
-                      [.text(context.t('info.communityVenueName'))],
-                    ),
-                    p(classes: 'text-muted-foreground text-sm', [.text(context.t('info.communityVenueLocation'))]),
-                  ]),
-                ]),
-              ]),
+              for (final (index, venue) in edition.venues.indexed) _venue(context, venue, first: index == 0),
             ]),
           ]),
           Card([
@@ -114,6 +75,27 @@ class Info extends StatelessComponent {
                 AccordionContent(classes: 'text-muted-foreground', [.text('${item['answer']}')]),
               ]),
           ]),
+        ]),
+      ]),
+    ]);
+  }
+
+  Component _venue(BuildContext context, Venue venue, {required bool first}) {
+    return div(classes: first ? 'space-y-3' : 'pt-4 border-t border-border space-y-3', [
+      p(classes: 'font-bold text-primary', [.text(context.t(venue.labelKey))]),
+      div(classes: 'flex flex-col space-y-2', [
+        div(classes: 'h-20 flex items-center', [
+          img(src: venue.logoUrl, alt: venue.logoAlt, classes: 'w-64 h-auto object-contain'),
+        ]),
+        div([
+          a(
+            href: venue.mapsUrl,
+            target: Target.blank,
+            attributes: {'rel': 'noopener noreferrer'},
+            classes: 'font-semibold text-foreground hover:text-primary transition-colors',
+            [.text(venue.name)],
+          ),
+          p(classes: 'text-muted-foreground text-sm', [.text(context.t(venue.locationKey))]),
         ]),
       ]),
     ]);

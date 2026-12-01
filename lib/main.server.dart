@@ -10,6 +10,7 @@ import 'package:jaspr/server.dart';
 
 // Imports the [App] component.
 import 'app.dart';
+import 'editions/registry.dart';
 
 // This file is generated automatically by Jaspr, do not remove or edit.
 import 'main.server.options.dart';
@@ -23,7 +24,7 @@ void main() {
   runApp(
     Document(
       lang: 'es',
-      title: 'FlutterConf España 2026',
+      title: currentEdition.title,
       meta: {
         'description':
             'La cita anual para la comunidad de Flutter en España. Únete a los líderes que están revolucionando el desarrollo mobile.',

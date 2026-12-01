@@ -14,8 +14,8 @@ import 'package:flutterconf_website/pages/community_page.dart'
     deferred as _community_page;
 import 'package:flutterconf_website/pages/edition_2025_page.dart'
     deferred as _edition_2025_page;
-import 'package:flutterconf_website/pages/home_page.dart'
-    deferred as _home_page;
+import 'package:flutterconf_website/pages/edition_page.dart'
+    deferred as _edition_page;
 
 /// Default [ClientOptions] for use with your Jaspr project.
 ///
@@ -51,9 +51,9 @@ ClientOptions get defaultClientOptions => ClientOptions(
       (p) => _edition_2025_page.Edition2025Page(),
       loader: _edition_2025_page.loadLibrary,
     ),
-    'home_page': ClientLoader(
-      (p) => _home_page.HomePage(),
-      loader: _home_page.loadLibrary,
+    'edition_page': ClientLoader(
+      (p) => _edition_page.EditionPage(year: p['year'] as int),
+      loader: _edition_page.loadLibrary,
     ),
   },
 );

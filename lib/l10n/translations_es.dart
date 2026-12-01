@@ -1,5 +1,8 @@
 // GENERATED once from public/locales/es/common.json
 const Map<String, Object?> translationsEs = {
+  'site': {
+    'name': 'FlutterConf España',
+  },
   'header': {
     'about': 'Acerca de',
     'ourHistory': 'Nuestra Historia',
@@ -12,14 +15,6 @@ const Map<String, Object?> translationsEs = {
     'navigationDescription': 'Navegación principal del sitio, con enlaces a las diferentes secciones.',
   },
   'hero': {
-    'title': 'FlutterConf España 2026',
-    'subtitle': 'La cita anual para la comunidad de Flutter en España.',
-    'date': '8 y 9 de Mayo, 2026',
-    'location': 'Google Safety Engineering Center Málaga',
-    'morningSession': 'Por la mañana',
-    'students': 'Estudiantes',
-    'afternoonSession': 'Por la tarde',
-    'professionals': 'Profesionales',
     'comingSoon': 'Próximamente',
     'register': '¡Apúntate aquí!',
   },
@@ -53,16 +48,11 @@ const Map<String, Object?> translationsEs = {
     'goldSponsors': 'Sponsors Gold',
     'viewDossier': 'Ver dossier para sponsors (Español)',
     'viewDossierEn': 'Ver dossier para sponsors (Inglés)',
+    'collaboratorsTitle': 'Colaboradores',
   },
   'info': {
     'title': 'Información y Preguntas Frecuentes',
     'venueTitle': 'Sedes del Evento',
-    'conferenceDay': 'Día 1: Conference Day',
-    'venueName': 'Google Safety Engineering Center Málaga',
-    'venueLocation': 'Málaga, España',
-    'communityDay': 'Día 2: Community Day',
-    'communityVenueName': 'Innovation Campus Málaga Terrace',
-    'communityVenueLocation': 'Málaga, España',
     'codeOfConductTitle': 'Código de Conducta',
     'codeOfConductText':
         'Nos comprometemos a proporcionar una experiencia segura, inclusiva y acogedora para todos. Se espera que todos los asistentes, ponentes, sponsors y voluntarios cumplan con nuestro',
@@ -75,56 +65,6 @@ const Map<String, Object?> translationsEs = {
       'Colaboración y espíritu comunitario',
     ],
     'faqTitle': 'Preguntas Frecuentes',
-    'faq': [
-      {
-        'question': '¿Cómo puedo asistir al evento?',
-        'answer':
-            '¡Estaremos encantados de contar contigo! Estate atento a nuestras redes sociales donde anunciaremos cuando lancemos las primeras entradas para poder asistir al evento.',
-      },
-      {
-        'question': '¿Qué está incluido en la entrada?',
-        'answer':
-            'Tu entrada incluye acceso a todas las charlas del evento, coffee breaks, y el networking. También participarás en el sorte de swag de nuestros sponsors.',
-      },
-      {
-        'question': '¿Qué significa que el evento es diferente para estudiantes y profesionales?',
-        'answer':
-            'Queremos que FlutterConf sea un evento excepcional tanto para estudiantes como profesionales del sector, por lo que hemos decidido dividirlo en dos partes diferenciadas para que el contenido sea el más adecuado para cada audiencia. Aun así, daremos la posibilidad de poder asistir a los dos tracks en casos concretos.',
-      },
-      {
-        'question': 'Soy estudiante y quiero atender al evento',
-        'answer':
-            'Nos alegra mucho que los estudiantes se interesen en este evento, por lo que te recomendamos que compartas con tu tutor o centro nuestras redes sociales y nos contacten para poder invitaros a asistir al evento.',
-      },
-      {
-        'question': '¿En qué idioma serán las charlas?',
-        'answer':
-            'En el formato para estudiantes las charlas serán en español. En la parte de profesionales las charlas serán en inglés para hacer un evento internacional e inclusivo con el talento mundial.',
-      },
-      {
-        'question': '¿Se grabarán las charlas?',
-        'answer':
-            'La grabación de las charlas todavía no está confirmada, así que te recomendamos encarecidamente que asistas en persona al evento para no perderte ninguna de las charlas.',
-      },
-      {
-        'question': '¿Quién organiza el evento?',
-        'answer':
-            'FlutterConf España está organizado por GDG Marbella, GDG Spain, Flutter Lleida y Flutter Málaga, somos una agrupación de comunidades sin ánimo de lucro dedicado a hacer crecer la comunidad tecnológica. Contamos con el apoyo de voluntarios de la comunidad Flutter de toda España.',
-      },
-      {
-        'question': '¿Son los dos días en la misma venue?',
-        'answer': 'No, el Conference day es en el GSEC y el segundo es en el Innovation Campus Malaga Terrace.',
-      },
-      {
-        'question': '¿Es el mismo evento los dos días?',
-        'answer':
-            'No, el primer día el evento es en formato conferencia, con charlas y tiempo de networking y el segundo está dedicado a las comunidades y a conectar con los asistentes, donde podrás conectar con speakers, líderes de comunidad y otros participantes. Recuerda que la venue es diferente en los dos días.',
-      },
-      {
-        'question': '¿Necesito una entrada diferente para el segundo día?',
-        'answer': 'No, en el formulario para pedir tu entrada, has tenido que seleccionar que días querías atender',
-      },
-    ],
   },
   'contact': {
     'title': 'Contacta con Nosotros',
@@ -264,67 +204,12 @@ const Map<String, Object?> translationsEs = {
       },
     ],
   },
-  'sponsors2026': {
-    'title': 'Nuestros Sponsors',
-    'subtitle': 'Agradecemos a nuestros sponsors y colaboradores por hacer posible este evento.',
-    'platinumSponsors': 'Sponsors Platinum',
-    'goldSponsors': 'Sponsors Gold',
-    'collaboratorsTitle': 'Colaboradores',
-    'viewDossier': 'Ver dossier para sponsors (Español)',
-    'viewDossierEn': 'Ver dossier para sponsors (Inglés)',
-  },
-  'agenda2026': {
+  'agenda': {
     'title': 'Agenda del Evento',
-    'subtitle': 'Dos bloques diseñados para inspirar y profundizar.',
-    'tabs': {
-      'morning': 'Mañana (Estudiantes)',
-      'afternoon': 'Tarde (Profesional)',
-    },
     'badges': {
       'sessionTalk': 'Sesión Técnica',
       'break': 'Pausa',
       'event': 'Evento',
-    },
-    'sessions': {
-      'welcome': 'Bienvenida y networking',
-      'opening': 'Opening',
-      'openingTarde': 'Opening Tarde',
-      'ivannaTitle': 'From Uncertainty to Opportunity',
-      'ivannaDesc':
-          'En un mundo donde la inteligencia artificial remodela rápidamente el mercado laboral, muchos estudiantes se preguntan: ¿qué habilidades importarán mañana? Elegir las herramientas adecuadas es una decisión estratégica. Esta keynote explora por qué Flutter destaca como una poderosa opción por su combinación de estabilidad, versatilidad y relevancia futura.',
-      'marcosTitle': 'De Flutter a Dart Frog',
-      'marcosDesc':
-          'Explora cómo llevar tus conocimientos de Dart y Flutter al mundo del backend. Esta charla introductoria te guiará en los primeros pasos con Dart Frog, aprendiendo a crear APIs robustas y a gestionar peticiones para construir servicios escalables.',
-      'juanTitle': 'GenUI: La UX en manos de un LLM',
-      'juanDesc':
-          'Las LLMs y modelos actuales son lo suficientemente potentes como para generar interfaces al momento y basadas en el contexto de cada persona. Esta es una charla para explorar los beneficios de que cada usuarie pueda recibir una interface personalizada y hablar de los retos que esto supone a nivel de tecnología, producto, diseño, usabilidad, accesibilidad, y legal.',
-      'coffee': 'Coffee break',
-      'alfredoTitle': 'Taller - Live Coding Apps Agénticas',
-      'alfredoDesc':
-          'Sesión práctica de live coding construyendo aplicaciones basadas en agentes y automatización inteligente.',
-      'closingMañana': 'Cierre Mañana',
-      'networkingStudents': 'Networking Estudiantes',
-      'dacoTitle': 'Interoperability with Native Code',
-      'dacoDesc':
-          'Flutter es famoso por su agresivo tree-shaking, pero ¿por qué detenerse ahí? Imagina una app donde cada byte es estrictamente necesario, desde código e imágenes hasta traducciones. En esta sesión exploraremos el poder de Link Hooks y el experimento @RecordUse para tree-shakear binarios nativos según el código que realmente se utiliza.',
-      'wiktoriaTitle': 'A Tale of Two Tests',
-      'wiktoriaDesc':
-          'El A/B testing suele asociarse con analítica compleja. En la práctica, los equipos de Flutter trabajan a escalas muy diferentes. Esta charla compara un test A/B implementado en dos entornos: un equipo pequeño usando Firebase Remote Config vs un producto a gran escala apoyado en dashboards y modelos estadísticos.',
-      'victorTitle': 'Generative SDUI with Flutter',
-      'victorDesc':
-          '¿Y si tu aplicación se construyera en tiempo real según las necesidades de cada usuario? En esta sesión exploraremos cómo combinar Server-Driven UI (SDUI) con IA Generativa usando Flutter, Serverpod y Gemini para crear experiencias verdaderamente adaptativas e inteligentes.',
-      'breakTarde': 'Break y networking',
-      'lukasTitle': 'Teaching Coding Agents to Judge UI',
-      'lukasDesc':
-          'Los agentes de IA generan código Flutter rápidamente, pero les cuesta juzgar si es realmente bueno. Los revisores humanos no tienen tiempo para comprobar cada línea de código y cada píxel en todos los diferentes casos de uso (temas, tamaños de dispositivos, idiomas, factores de escala de texto, etc.). En esta charla mostraré cómo los árboles de Widgets y Semantics de Flutter, junto con Widgetbook v4, permiten que los agentes se autocorrijan en dos bucles antes de que un humano revise fácilmente la PR.',
-      'ahmedTitle': 'Multi-Radio Flutter',
-      'ahmedDesc':
-          '¿Alguna vez te preguntaste cómo Flutter podría manejar múltiples tecnologías inalámbricas como UWB y BLE? Nos sumergiremos en aplicaciones multi-radio para abordar escenarios reales, discutir patrones de arquitectura para mantener el código y revisar consideraciones de rendimiento.',
-      'sashaTitle': 'Evolution of flutter_gemma',
-      'sashaDesc':
-          'flutter_gemma comenzó como un simple wrapper de MediaPipe. Hoy es una plataforma completa de IA on-device en 6 plataformas. Analizaremos decisiones de ingeniería clave, el uso del patrón Strategy y profundizaremos en RAG on-device: construyendo un VectorStore SQLite multiplataforma.',
-      'closing': 'Cierre',
-      'finalNetworking': 'Networking Final',
     },
   },
   'codeOfConduct': {
@@ -410,5 +295,124 @@ const Map<String, Object?> translationsEs = {
     'contact': 'Contacto',
     'connect': 'Conecta',
     'copyright': '© 2026 FlutterConf España. Todos los derechos reservados.',
+  },
+  'edition2026': {
+    'hero': {
+      'subtitle': 'La cita anual para la comunidad de Flutter en España.',
+      'date': '8 y 9 de Mayo, 2026',
+      'location': 'Google Safety Engineering Center Málaga',
+      'formats': [
+        {'label': 'Por la mañana', 'audience': 'Estudiantes'},
+        {'label': 'Por la tarde', 'audience': 'Profesionales'},
+      ],
+    },
+    'info': {
+      'conferenceDay': 'Día 1: Conference Day',
+      'venueLocation': 'Málaga, España',
+      'communityDay': 'Día 2: Community Day',
+      'communityVenueLocation': 'Málaga, España',
+      'faq': [
+        {
+          'question': '¿Cómo puedo asistir al evento?',
+          'answer':
+              '¡Estaremos encantados de contar contigo! Estate atento a nuestras redes sociales donde anunciaremos cuando lancemos las primeras entradas para poder asistir al evento.',
+        },
+        {
+          'question': '¿Qué está incluido en la entrada?',
+          'answer':
+              'Tu entrada incluye acceso a todas las charlas del evento, coffee breaks, y el networking. También participarás en el sorte de swag de nuestros sponsors.',
+        },
+        {
+          'question': '¿Qué significa que el evento es diferente para estudiantes y profesionales?',
+          'answer':
+              'Queremos que FlutterConf sea un evento excepcional tanto para estudiantes como profesionales del sector, por lo que hemos decidido dividirlo en dos partes diferenciadas para que el contenido sea el más adecuado para cada audiencia. Aun así, daremos la posibilidad de poder asistir a los dos tracks en casos concretos.',
+        },
+        {
+          'question': 'Soy estudiante y quiero atender al evento',
+          'answer':
+              'Nos alegra mucho que los estudiantes se interesen en este evento, por lo que te recomendamos que compartas con tu tutor o centro nuestras redes sociales y nos contacten para poder invitaros a asistir al evento.',
+        },
+        {
+          'question': '¿En qué idioma serán las charlas?',
+          'answer':
+              'En el formato para estudiantes las charlas serán en español. En la parte de profesionales las charlas serán en inglés para hacer un evento internacional e inclusivo con el talento mundial.',
+        },
+        {
+          'question': '¿Se grabarán las charlas?',
+          'answer':
+              'La grabación de las charlas todavía no está confirmada, así que te recomendamos encarecidamente que asistas en persona al evento para no perderte ninguna de las charlas.',
+        },
+        {
+          'question': '¿Quién organiza el evento?',
+          'answer':
+              'FlutterConf España está organizado por GDG Marbella, GDG Spain, Flutter Lleida y Flutter Málaga, somos una agrupación de comunidades sin ánimo de lucro dedicado a hacer crecer la comunidad tecnológica. Contamos con el apoyo de voluntarios de la comunidad Flutter de toda España.',
+        },
+        {
+          'question': '¿Son los dos días en la misma venue?',
+          'answer': 'No, el Conference day es en el GSEC y el segundo es en el Innovation Campus Malaga Terrace.',
+        },
+        {
+          'question': '¿Es el mismo evento los dos días?',
+          'answer':
+              'No, el primer día el evento es en formato conferencia, con charlas y tiempo de networking y el segundo está dedicado a las comunidades y a conectar con los asistentes, donde podrás conectar con speakers, líderes de comunidad y otros participantes. Recuerda que la venue es diferente en los dos días.',
+        },
+        {
+          'question': '¿Necesito una entrada diferente para el segundo día?',
+          'answer': 'No, en el formulario para pedir tu entrada, has tenido que seleccionar que días querías atender',
+        },
+      ],
+    },
+    'agenda': {
+      'subtitle': 'Dos bloques diseñados para inspirar y profundizar.',
+      'tabs': {
+        'morning': 'Mañana (Estudiantes)',
+        'afternoon': 'Tarde (Profesional)',
+      },
+      'sessions': {
+        'welcome': 'Bienvenida y networking',
+        'opening': 'Opening',
+        'openingTarde': 'Opening Tarde',
+        'ivannaTitle': 'From Uncertainty to Opportunity',
+        'ivannaDesc':
+            'En un mundo donde la inteligencia artificial remodela rápidamente el mercado laboral, muchos estudiantes se preguntan: ¿qué habilidades importarán mañana? Elegir las herramientas adecuadas es una decisión estratégica. Esta keynote explora por qué Flutter destaca como una poderosa opción por su combinación de estabilidad, versatilidad y relevancia futura.',
+        'marcosTitle': 'De Flutter a Dart Frog',
+        'marcosDesc':
+            'Explora cómo llevar tus conocimientos de Dart y Flutter al mundo del backend. Esta charla introductoria te guiará en los primeros pasos con Dart Frog, aprendiendo a crear APIs robustas y a gestionar peticiones para construir servicios escalables.',
+        'juanTitle': 'GenUI: La UX en manos de un LLM',
+        'juanDesc':
+            'Las LLMs y modelos actuales son lo suficientemente potentes como para generar interfaces al momento y basadas en el contexto de cada persona. Esta es una charla para explorar los beneficios de que cada usuarie pueda recibir una interface personalizada y hablar de los retos que esto supone a nivel de tecnología, producto, diseño, usabilidad, accesibilidad, y legal.',
+        'coffee': 'Coffee break',
+        'alfredoTitle': 'Taller - Live Coding Apps Agénticas',
+        'alfredoDesc':
+            'Sesión práctica de live coding construyendo aplicaciones basadas en agentes y automatización inteligente.',
+        'closingMañana': 'Cierre Mañana',
+        'networkingStudents': 'Networking Estudiantes',
+        'dacoTitle': 'Interoperability with Native Code',
+        'dacoDesc':
+            'Flutter es famoso por su agresivo tree-shaking, pero ¿por qué detenerse ahí? Imagina una app donde cada byte es estrictamente necesario, desde código e imágenes hasta traducciones. En esta sesión exploraremos el poder de Link Hooks y el experimento @RecordUse para tree-shakear binarios nativos según el código que realmente se utiliza.',
+        'wiktoriaTitle': 'A Tale of Two Tests',
+        'wiktoriaDesc':
+            'El A/B testing suele asociarse con analítica compleja. En la práctica, los equipos de Flutter trabajan a escalas muy diferentes. Esta charla compara un test A/B implementado en dos entornos: un equipo pequeño usando Firebase Remote Config vs un producto a gran escala apoyado en dashboards y modelos estadísticos.',
+        'victorTitle': 'Generative SDUI with Flutter',
+        'victorDesc':
+            '¿Y si tu aplicación se construyera en tiempo real según las necesidades de cada usuario? En esta sesión exploraremos cómo combinar Server-Driven UI (SDUI) con IA Generativa usando Flutter, Serverpod y Gemini para crear experiencias verdaderamente adaptativas e inteligentes.',
+        'breakTarde': 'Break y networking',
+        'lukasTitle': 'Teaching Coding Agents to Judge UI',
+        'lukasDesc':
+            'Los agentes de IA generan código Flutter rápidamente, pero les cuesta juzgar si es realmente bueno. Los revisores humanos no tienen tiempo para comprobar cada línea de código y cada píxel en todos los diferentes casos de uso (temas, tamaños de dispositivos, idiomas, factores de escala de texto, etc.). En esta charla mostraré cómo los árboles de Widgets y Semantics de Flutter, junto con Widgetbook v4, permiten que los agentes se autocorrijan en dos bucles antes de que un humano revise fácilmente la PR.',
+        'ahmedTitle': 'Multi-Radio Flutter',
+        'ahmedDesc':
+            '¿Alguna vez te preguntaste cómo Flutter podría manejar múltiples tecnologías inalámbricas como UWB y BLE? Nos sumergiremos en aplicaciones multi-radio para abordar escenarios reales, discutir patrones de arquitectura para mantener el código y revisar consideraciones de rendimiento.',
+        'sashaTitle': 'Evolution of flutter_gemma',
+        'sashaDesc':
+            'flutter_gemma comenzó como un simple wrapper de MediaPipe. Hoy es una plataforma completa de IA on-device en 6 plataformas. Analizaremos decisiones de ingeniería clave, el uso del patrón Strategy y profundizaremos en RAG on-device: construyendo un VectorStore SQLite multiplataforma.',
+        'closing': 'Cierre',
+        'finalNetworking': 'Networking Final',
+      },
+    },
+    'sponsors': {
+      'title': 'Nuestros Sponsors',
+      'subtitle': 'Agradecemos a nuestros sponsors y colaboradores por hacer posible este evento.',
+    },
   },
 };

@@ -5,26 +5,33 @@ import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 import '../components/ui/badge.dart';
 import '../components/ui/card.dart';
 import '../components/ui/tabs.dart';
-import '../data/agenda_data.dart';
 import '../data/models.dart';
+import '../editions/edition.dart';
 import '../l10n/locale.dart';
 import '../utils/cn.dart';
 
 const _triggerClasses =
     'flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-[11px] sm:text-sm md:text-base py-3 sm:py-3 data-[state=active]:bg-background data-[state=active]:shadow-md transition-all whitespace-normal sm:whitespace-nowrap h-full min-h-[3.5rem] sm:min-h-[3rem]';
 
+/// Agenda of an [Edition], split in morning/afternoon tracks.
 class Agenda extends StatelessComponent {
-  const Agenda({super.key});
+  const Agenda(this.edition, {super.key});
+
+  final Edition edition;
+
+  /// `(09:00 - 13:30)`: start of the first session and end of the last one.
+  static String _hours(List<Session> sessions) =>
+      '(${sessions.first.time.split(' - ').first} - ${sessions.last.time.split(' - ').last})';
 
   @override
   Component build(BuildContext context) {
-    final morningSessions = agendaData.where((e) => e.track == SessionTrack.morning).toList();
-    final afternoonSessions = agendaData.where((e) => e.track == SessionTrack.afternoon).toList();
+    final morningSessions = edition.agenda.where((e) => e.track == SessionTrack.morning).toList();
+    final afternoonSessions = edition.agenda.where((e) => e.track == SessionTrack.afternoon).toList();
 
     return section(id: 'agenda', classes: 'container mx-auto px-4 py-20 scroll-mt-20', [
       div(classes: 'mb-16 text-center', [
         Badge(variant: BadgeVariant.outline, classes: 'mb-4 border-primary/30 text-primary', [
-          .text(context.t('agenda2026.title')),
+          .text(context.t('agenda.title')),
         ]),
         div([
           a(
@@ -33,7 +40,7 @@ class Agenda extends StatelessComponent {
             [
               h2(classes: 'text-4xl md:text-5xl font-bold tracking-tight', [
                 .text('Agenda '),
-                span(classes: 'text-primary', [.text('FlutterConf 2026')]),
+                span(classes: 'text-primary', [.text('FlutterConf ${edition.year}')]),
               ]),
               lucide.Link(
                 classes: 'w-6 h-6 md:w-8 md:h-8 opacity-0 group-hover:opacity-50 transition-opacity text-foreground',
@@ -42,18 +49,18 @@ class Agenda extends StatelessComponent {
           ),
         ]),
         p(classes: 'text-muted-foreground max-w-2xl mx-auto text-lg', [
-          .text(context.t('agenda2026.subtitle')),
+          .text(context.t(edition.k('agenda.subtitle'))),
         ]),
       ]),
       Tabs(defaultValue: 'morning', classes: 'w-full max-w-4xl mx-auto', [
         TabsList(classes: 'flex w-full mb-8 sm:mb-12 h-auto p-1 bg-muted/50 backdrop-blur-sm border border-border/50', [
           TabsTrigger('morning', classes: _triggerClasses, [
-            span(classes: 'font-bold sm:font-medium', [.text(context.t('agenda2026.tabs.morning'))]),
-            span(classes: 'text-[10px] sm:text-sm opacity-70 sm:opacity-100', [.text('(09:00 - 13:30)')]),
+            span(classes: 'font-bold sm:font-medium', [.text(context.t(edition.k('agenda.tabs.morning')))]),
+            span(classes: 'text-[10px] sm:text-sm opacity-70 sm:opacity-100', [.text(_hours(morningSessions))]),
           ]),
           TabsTrigger('afternoon', classes: _triggerClasses, [
-            span(classes: 'font-bold sm:font-medium', [.text(context.t('agenda2026.tabs.afternoon'))]),
-            span(classes: 'text-[10px] sm:text-sm opacity-70 sm:opacity-100', [.text('(15:00 - 20:30)')]),
+            span(classes: 'font-bold sm:font-medium', [.text(context.t(edition.k('agenda.tabs.afternoon')))]),
+            span(classes: 'text-[10px] sm:text-sm opacity-70 sm:opacity-100', [.text(_hours(afternoonSessions))]),
           ]),
         ]),
         TabsContent('morning', classes: 'space-y-6 focus-visible:ring-0', [_TrackTimeline(morningSessions)]),
@@ -124,19 +131,19 @@ class _TrackTimeline extends StatelessComponent {
           Badge(
             variant: BadgeVariant.secondary,
             classes: 'bg-primary/10 text-primary hover:bg-primary/20 border-none shrink-0',
-            [.text(context.t('agenda2026.badges.sessionTalk'))],
+            [.text(context.t('agenda.badges.sessionTalk'))],
           ),
         if (session.type == SessionType.breakSession)
           Badge(
             variant: BadgeVariant.outline,
             classes: 'text-muted-foreground font-normal shrink-0',
-            [.text(context.t('agenda2026.badges.break'))],
+            [.text(context.t('agenda.badges.break'))],
           ),
         if (session.type == SessionType.event)
           Badge(
             variant: BadgeVariant.outline,
             classes: 'text-accent/80 border-accent/30 font-normal shrink-0',
-            [.text(context.t('agenda2026.badges.event'))],
+            [.text(context.t('agenda.badges.event'))],
           ),
       ]),
       h3(
