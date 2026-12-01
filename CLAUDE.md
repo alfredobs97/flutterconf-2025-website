@@ -54,8 +54,15 @@ Each conference edition is **data**, not a copy of the sections:
 - `edition.dart` defines `Edition`: year, status (`upcoming`/`past`), images, register/talks/album/dossier links, venues, agenda and sponsor tiers.
 - `data_<year>.dart` holds one `Edition` each. `registry.dart` lists them in `editions`, picks `currentEdition` (rendered on `/`) and exposes `pastEditions`, `editionByYear()` and `pagePathOf()`.
 - `lib/pages/edition_page.dart` is a single `@client` `EditionPage(year: ...)` used for `/` and for every past edition (`/<year>`). It takes the year rather than the `Edition`, because `@client` parameters must be serializable. `app.dart` builds one route per past edition.
-- The sections `hero.dart`, `agenda.dart`, `info.dart` and `sponsors_section.dart` receive the `Edition` and read its texts from its translation block with `edition.k('hero.date')` → `edition2026.hero.date`. Optional texts use `context.tOrNull(...)`.
+- The sections `hero.dart`, `agenda.dart`, `info.dart`, `sponsors_section.dart` and `past_event.dart` receive an `Edition`. They read its texts from its translation block with `edition.k('hero.date')` → `edition2026.hero.date`, and optional texts with `context.tOrNull(...)`. What they show depends on the status:
+  - the hero shows "register" while registration is open and "Stay tuned" while it isn't;
+  - a past edition shows talks and albums;
+  - dossiers are only shown for upcoming editions;
+  - sections whose data is empty are skipped.
 - 2025 is the exception: it is in the registry (`hasCustomPage: true`), but `/2025` is still the hand-written `Edition2025Page` built from the `*_2025.dart` sections and the `*2025` translation keys. Leave it as it is.
+- The steps to open a new edition are in the README ("Editions").
+- The site emits `<base href="/">`, so a bare `#anchor` always resolves to the home page. Anchors that point into the current page must include its path. Use `pagePathOf(edition)`, or the `pagePath` parameter of `About` and `Contact`.
+- `@client` pages must not call `context.t` with their own `context`, because it sits above `SiteLayout`'s `LocaleProvider` and always resolves to Spanish. Build the content in sections, or in a `Builder` passed to `SiteLayout`, as the about-us, community and code of conduct pages do.
 
 ### Server/client-safe code
 

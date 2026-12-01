@@ -27,10 +27,21 @@ FlutterConf Spain is the official website for the conference that brings togethe
 
 ## What it includes
 
-- Homepage sections for introduction, information, and contact.
-- Event agenda and content.
-- Sections for speakers, sponsors, community, and code of conduct.
-- Structure ready for multilingual content.
+- The current edition on `/`, and every past edition on its own page (`/2026`, `/2025`), reachable from the "Ediciones" menu and the footer.
+- Agenda, sponsors, venues and FAQ for each edition.
+- "Nuestra Historia" (`/about-us`), community and code of conduct pages.
+- Spanish and English content.
+
+## Editions
+
+Each edition is data in `lib/editions/`. One page component (`EditionPage`) renders any of them. To open a new edition, for example 2028:
+
+1. Create `lib/editions/data_2028.dart` with an `Edition(year: 2028, status: EditionStatus.upcoming, ...)`. Fill in what is known: hero image, dossiers, and later the register URL, venues, agenda and sponsors. Sections without data are simply not shown.
+2. Add an `edition2028` block to **both** `lib/l10n/translations_es.dart` and `translations_en.dart`. Copy the `edition2027` block as a starting point: it needs `hero`, `sponsors` and `info.faq`.
+3. In `lib/editions/registry.dart`, add `edition2028` to `editions` and point `currentEdition` to it.
+4. Mark the previous edition as `EditionStatus.past`. Set its `talksUrl`, `albums` and `coverImage`, and add a `recap` block plus a past-tense FAQ to its translations.
+
+The previous edition then gets its own route (`/2027`) automatically. It also appears in the "Ediciones" menu, in the footer and in the home block about the latest edition. Add it to "Nuestra Historia" (`lib/pages/about_us_page.dart`) by hand.
 
 ## Local development
 
