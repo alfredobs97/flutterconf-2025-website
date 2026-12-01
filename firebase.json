@@ -1,17 +1,14 @@
 {
   "hosting": {
-    "public": "out",
+    "public": "build/jaspr",
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "packages/**",
+      "styles.tw.css"
     ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ],
-    "cleanUrls": true
+    "cleanUrls": true,
+    "trailingSlash": false
   }
 }

@@ -1,0 +1,31 @@
+name: Build site
+description: Install Dart, Jaspr CLI and the Tailwind CSS standalone CLI, then build the site into build/jaspr.
+runs:
+  using: composite
+  steps:
+    - name: Set up Dart
+      uses: dart-lang/setup-dart@v1
+      with:
+        sdk: stable
+    - name: Install Tailwind CSS standalone CLI
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/bin"
+        curl -sSL -o "$RUNNER_TEMP/bin/tailwindcss" \
+          https://github.com/tailwindlabs/tailwindcss/releases/download/v4.2.4/tailwindcss-linux-x64
+        chmod +x "$RUNNER_TEMP/bin/tailwindcss"
+        echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+    - name: Install dependencies
+      shell: bash
+      run: dart pub get
+    - name: Install Jaspr CLI
+      shell: bash
+      run: |
+        dart pub global activate jaspr_cli 0.23.5
+        echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+    - name: Build CSS
+      shell: bash
+      run: tool/build_css.sh
+    - name: Build site
+      shell: bash
+      run: jaspr build

@@ -20,11 +20,9 @@ FlutterConf Spain is the official website for the conference that brings togethe
 
 ## Stack
 
-- Next.js
-- React 19
-- TypeScript
-- Tailwind CSS
-- Firebase
+- Jaspr (Dart), pre-rendered with client hydration
+- Tailwind CSS v4 (standalone CLI)
+- Firebase Hosting and Analytics
 - i18n in Spanish and English
 
 ## What it includes
@@ -36,18 +34,28 @@ FlutterConf Spain is the official website for the conference that brings togethe
 
 ## Local development
 
+Requirements: the [Dart SDK](https://dart.dev/get-dart) and the [Tailwind CSS v4 standalone CLI](https://github.com/tailwindlabs/tailwindcss/releases) (v4.2.4) available on your `PATH` as `tailwindcss`.
+
 ```bash
-npm install
-npm run dev
+dart pub get
+dart pub global activate jaspr_cli 0.23.5
+
+# In one terminal: rebuild the CSS on changes
+tool/build_css.sh --watch
+
+# In another terminal: start the dev server
+jaspr serve
 ```
 
-The application runs at `http://localhost:9002`.
+The application runs at `http://localhost:8080`.
 
-## Available scripts
+## Build
 
-- `npm run build`: generates the production build.
-- `npm run start`: starts the generated build.
-- `npm run typecheck`: runs TypeScript without emitting files.
+```bash
+tool/build_css.sh && jaspr build
+```
+
+The static output is generated in `build/jaspr` (the directory served by Firebase Hosting).
 
 ## License
 

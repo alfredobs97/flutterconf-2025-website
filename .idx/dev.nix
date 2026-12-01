@@ -5,11 +5,14 @@
   channel = "stable-24.11"; # or "unstable"
   # Use https://search.nixos.org/packages to find packages
   packages = [
-    pkgs.nodejs_20
+    pkgs.dart
+    pkgs.curl
     pkgs.zulu
   ];
   # Sets environment variables in the workspace
-  env = {};
+  env = {
+    PATH = "$HOME/.pub-cache/bin:$HOME/.local/bin:$PATH";
+  };
   # This adds a file watcher to startup the firebase emulators. The emulators will only start if
   # a firebase.json file is written into the user's directory
   services.firebase.emulators = {
@@ -20,12 +23,19 @@
   idx = {
     # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
     extensions = [
-      # "vscodevim.vim"
+      "Dart-Code.dart-code"
     ];
     workspace = {
       onCreate = {
+        install = ''
+          dart pub get
+          dart pub global activate jaspr_cli 0.23.5
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL -o "$HOME/.local/bin/tailwindcss" https://github.com/tailwindlabs/tailwindcss/releases/download/v4.2.4/tailwindcss-linux-x64
+          chmod +x "$HOME/.local/bin/tailwindcss"
+        '';
         default.openFiles = [
-          "src/app/page.tsx"
+          "lib/app.dart"
         ];
       };
     };
@@ -34,7 +44,7 @@
       enable = true;
       previews = {
         web = {
-          command = ["npm" "run" "dev" "--" "--port" "$PORT" "--hostname" "0.0.0.0"];
+          command = ["bash" "-c" "tool/build_css.sh && jaspr serve --port $PORT"];
           manager = "web";
         };
       };

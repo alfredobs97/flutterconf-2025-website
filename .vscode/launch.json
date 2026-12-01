@@ -2,27 +2,16 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Next.js: debug server-side",
+            "name": "Jaspr: serve",
             "type": "node-terminal",
             "request": "launch",
-            "command": "npm run dev"
+            "command": "tool/build_css.sh && jaspr serve"
         },
         {
-            "name": "Next.js: debug client-side",
+            "name": "Jaspr: debug client-side (Chrome)",
             "type": "chrome",
             "request": "launch",
-            "url": "http://localhost:3000"
-        },
-        {
-            "name": "Next.js: debug full stack",
-            "type": "node-terminal",
-            "request": "launch",
-            "command": "npm run dev",
-            "serverReadyAction": {
-                "pattern": "started server on .+, url: (https?://.+)",
-                "uriFormat": "%s",
-                "action": "debugWithChrome"
-            }
+            "url": "http://localhost:8080"
         }
     ]
 }
