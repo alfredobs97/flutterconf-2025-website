@@ -1,0 +1,24 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Tailwind: watch CSS",
+            "type": "shell",
+            "command": "tool/build_css.sh --watch",
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Jaspr: serve",
+            "type": "shell",
+            "command": "jaspr serve",
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Dev: CSS watch + Jaspr serve",
+            "dependsOn": ["Tailwind: watch CSS", "Jaspr: serve"],
+            "problemMatcher": []
+        }
+    ]
+}
