@@ -57,9 +57,10 @@ Each conference edition is **data**, not a copy of the sections:
 - The sections `hero.dart`, `agenda.dart`, `info.dart`, `sponsors_section.dart` and `past_event.dart` receive an `Edition`. They read its texts from its translation block with `edition.k('hero.date')` → `edition2026.hero.date`, and optional texts with `context.tOrNull(...)`. What they show depends on the status:
   - the hero shows "register" while registration is open and "Stay tuned" while it isn't;
   - a past edition shows talks and albums;
-  - dossiers are only shown for upcoming editions;
-  - sections whose data is empty are skipped.
-- 2025 is the exception: it is in the registry (`hasCustomPage: true`), but `/2025` is still the hand-written `Edition2025Page` built from the `*_2025.dart` sections and the `*2025` translation keys. Leave it as it is.
+  - `SponsorsSection` shows dossiers only for upcoming editions;
+  - the agenda, the venue card and the sponsor tiers are skipped when their data is empty;
+  - the sponsors and info sections always render, as a call for sponsors and as code of conduct + FAQ.
+- 2025 is the exception: it is in the registry (`hasCustomPage: true`), but `/2025` is still the hand-written `Edition2025Page` built from the `*_2025.dart` sections and the `*2025` translation keys. Leave its layout as it is. The one live link is its "want to be a sponsor" block, which points to the **current** edition's dossiers because the 2025 ones no longer exist.
 - The steps to open a new edition are in the README ("Editions").
 - The site emits `<base href="/">`, so a bare `#anchor` always resolves to the home page. Anchors that point into the current page must include its path. Use `pagePathOf(edition)`, or the `pagePath` parameter of `About` and `Contact`.
 - `@client` pages must not call `context.t` with their own `context`, because it sits above `SiteLayout`'s `LocaleProvider` and always resolves to Spanish. Build the content in sections, or in a `Builder` passed to `SiteLayout`, as the about-us, community and code of conduct pages do.
