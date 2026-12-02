@@ -6,6 +6,7 @@ import '../components/ui/button.dart';
 import '../components/ui/card.dart';
 import '../editions/registry.dart';
 import '../l10n/locale.dart';
+import '../utils/browser.dart';
 
 typedef _Sponsor = ({String name, String logoUrl, String website});
 
@@ -165,6 +166,10 @@ class Sponsors2025 extends StatelessComponent {
                 href: dossier.url,
                 target: Target.blank,
                 attributes: {'rel': 'noopener noreferrer'},
+                onClick: switch (dossier.gtagEvent) {
+                  final event? => () => gtagEvent(event, {'edition': currentEdition.year}),
+                  null => null,
+                },
                 classes: buttonClasses(size: .lg),
                 [
                   lucide.Download(classes: 'mr-2 h-5 w-5'),

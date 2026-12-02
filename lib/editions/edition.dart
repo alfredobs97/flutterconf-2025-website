@@ -20,7 +20,7 @@ typedef SponsorTier = ({String titleKey, SponsorTierSize size, List<Sponsor> spo
 /// [name] is a proper noun (not translated); [labelKey] and [locationKey] are translation keys.
 typedef Venue = ({String labelKey, String name, String locationKey, String logoUrl, String logoAlt, String mapsUrl});
 
-/// External link with a translated label. [gtagEvent] is logged on click when set.
+/// External link with a translated label. For sponsor dossiers, [gtagEvent] is logged on click when set.
 typedef EditionLink = ({String labelKey, String url, String? gtagEvent});
 
 class Edition {

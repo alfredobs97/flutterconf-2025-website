@@ -18,13 +18,13 @@ class Edition2025Page extends StatelessComponent {
   Component build(BuildContext context) {
     return const SiteLayout(path: '/2025', [
       Hero2025(),
-      About(),
+      About(pagePath: '/2025'),
       Speakers2025(),
       Agenda2025(),
       PastEvent2025(),
       Sponsors2025(),
       Info2025(),
-      Contact(),
+      Contact(pagePath: '/2025'),
     ]);
   }
 }

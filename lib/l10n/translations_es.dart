@@ -102,7 +102,7 @@ const Map<String, Object?> translationsEs = {
         'A pesar de los desafíos globales, la comunidad de Flutter en España no dejó de crecer. Durante estos años, nos adaptamos y organizamos múltiples eventos online para mantener a la comunidad conectada, incluyendo hackathons y conferencias virtuales que llegaron a miles de desarrolladores:',
     'section2023Title': '2023: Nueva edición en Marbella',
     'section2023Para':
-        'Nuestro último gran evento presencial fue un éxito rotundo. La Edición 2023 en Marbella congregó a más de 200 personas en Andalucía Lab, con la participación de colegios de la zona y ponentes de talla internacional como Nilay Yener, Developer Relations de Flutter en Google (EE. UU.).',
+        'Nuestra vuelta a los eventos presenciales fue un éxito rotundo. La Edición 2023 en Marbella congregó a más de 200 personas en Andalucía Lab, con la participación de colegios de la zona y ponentes de talla internacional como Nilay Yener, Developer Relations de Flutter en Google (EE. UU.).',
     'photoAlbum2023': 'Álbum de fotos 2023',
     'section2025Title': '2025: Un Hito en la Comunidad Flutter en España',
     'section2025Para1':

@@ -102,7 +102,7 @@ const Map<String, Object?> translationsEn = {
         'Despite global challenges, the Flutter community in Spain continued to grow. During these years, we adapted and organized multiple online events to keep the community connected, including hackathons and virtual conferences that reached thousands of developers:',
     'section2023Title': '2023: New Edition in Marbella',
     'section2023Para':
-        'Our last major in-person event was a resounding success. The 2023 Edition in Marbella brought together more than 200 people at Andalucía Lab, with the participation of local schools and international speakers such as Nilay Yener, Flutter Developer Relations at Google (USA).',
+        'Our return to in-person events was a resounding success. The 2023 Edition in Marbella brought together more than 200 people at Andalucía Lab, with the participation of local schools and international speakers such as Nilay Yener, Flutter Developer Relations at Google (USA).',
     'photoAlbum2023': '2023 Photo Album',
     'section2025Title': '2025: A Milestone in the Flutter Community in Spain',
     'section2025Para1':
@@ -405,7 +405,7 @@ const Map<String, Object?> translationsEn = {
     'sponsors': {
       'title': 'Want to sponsor FlutterConf Spain 2027?',
       'subtitle':
-          'Help us grow the Flutter community in Spain and give your brand visibility among students and professionals of the ecosystem.\nThe sponsor deck has all the details.',
+          'Help us grow the Flutter community in Spain and give your brand visibility among students and professionals of the ecosystem.\nThe sponsor dossier has all the details.',
     },
     'info': {
       'faq': [
@@ -422,7 +422,7 @@ const Map<String, Object?> translationsEn = {
         {
           'question': 'How can I sponsor the event?',
           'answer':
-              'Check our sponsor deck in the sponsors section and write to our contact email. We will be happy to talk to you.',
+              'Check our sponsor dossier in the sponsors section and write to our contact email. We will be happy to talk to you.',
         },
         {
           'question': 'Who organizes the event?',

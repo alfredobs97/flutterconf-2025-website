@@ -28,6 +28,11 @@ class Agenda extends StatelessComponent {
   Component build(BuildContext context) {
     final morningSessions = edition.agenda.where((e) => e.track == SessionTrack.morning).toList();
     final afternoonSessions = edition.agenda.where((e) => e.track == SessionTrack.afternoon).toList();
+    // Only tracks with sessions get a tab (an edition may have a single track).
+    final tracks = [
+      if (morningSessions.isNotEmpty) (id: 'morning', sessions: morningSessions),
+      if (afternoonSessions.isNotEmpty) (id: 'afternoon', sessions: afternoonSessions),
+    ];
 
     return section(id: 'agenda', classes: 'container mx-auto px-4 py-20 scroll-mt-20', [
       div(classes: 'mb-16 text-center', [
@@ -53,19 +58,16 @@ class Agenda extends StatelessComponent {
           .text(context.t(edition.k('agenda.subtitle'))),
         ]),
       ]),
-      Tabs(defaultValue: 'morning', classes: 'w-full max-w-4xl mx-auto', [
+      Tabs(defaultValue: tracks.first.id, classes: 'w-full max-w-4xl mx-auto', [
         TabsList(classes: 'flex w-full mb-8 sm:mb-12 h-auto p-1 bg-muted/50 backdrop-blur-sm border border-border/50', [
-          TabsTrigger('morning', classes: _triggerClasses, [
-            span(classes: 'font-bold sm:font-medium', [.text(context.t(edition.k('agenda.tabs.morning')))]),
-            span(classes: 'text-[10px] sm:text-sm opacity-70 sm:opacity-100', [.text(_hours(morningSessions))]),
-          ]),
-          TabsTrigger('afternoon', classes: _triggerClasses, [
-            span(classes: 'font-bold sm:font-medium', [.text(context.t(edition.k('agenda.tabs.afternoon')))]),
-            span(classes: 'text-[10px] sm:text-sm opacity-70 sm:opacity-100', [.text(_hours(afternoonSessions))]),
-          ]),
+          for (final track in tracks)
+            TabsTrigger(track.id, classes: _triggerClasses, [
+              span(classes: 'font-bold sm:font-medium', [.text(context.t(edition.k('agenda.tabs.${track.id}')))]),
+              span(classes: 'text-[10px] sm:text-sm opacity-70 sm:opacity-100', [.text(_hours(track.sessions))]),
+            ]),
         ]),
-        TabsContent('morning', classes: 'space-y-6 focus-visible:ring-0', [_TrackTimeline(morningSessions)]),
-        TabsContent('afternoon', classes: 'space-y-6 focus-visible:ring-0', [_TrackTimeline(afternoonSessions)]),
+        for (final track in tracks)
+          TabsContent(track.id, classes: 'space-y-6 focus-visible:ring-0', [_TrackTimeline(track.sessions)]),
       ]),
     ]);
   }
