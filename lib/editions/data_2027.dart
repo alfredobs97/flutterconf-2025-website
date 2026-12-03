@@ -4,7 +4,7 @@ import 'edition.dart';
 const edition2027 = Edition(
   year: 2027,
   status: EditionStatus.upcoming,
-  heroImage: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1764417304/54874170126_2d285a3d8a_b_1_eini1h.jpg',
+  heroImage: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1796167555/Flutter_Conf-234_1_1_evcz1w.jpg',
   sponsorDossiers: [
     (
       labelKey: 'sponsors.viewDossierEn',
