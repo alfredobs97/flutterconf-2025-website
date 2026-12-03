@@ -7,6 +7,7 @@ library;
 
 import 'package:jaspr/jaspr.dart';
 
+import '../utils/analytics.dart';
 import '../utils/browser.dart';
 import 'translations_en.dart';
 import 'translations_es.dart';
@@ -129,7 +130,7 @@ class _LocaleProviderState extends State<LocaleProvider> {
     setState(() => _locale = lang);
     setCookie('user_lang', lang);
     pushLangToUrl(lang);
-    gtagPageView();
+    Analytics.changeLanguage(lang);
   }
 
   @override

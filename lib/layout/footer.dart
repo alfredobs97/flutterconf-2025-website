@@ -5,6 +5,7 @@ import '../components/icons/social_icons.dart';
 import '../components/ui/button.dart';
 import '../editions/registry.dart';
 import '../l10n/locale.dart';
+import '../utils/analytics.dart';
 import 'header.dart' show editionLabel;
 
 class Footer extends StatelessComponent {
@@ -45,7 +46,12 @@ class Footer extends StatelessComponent {
           div(classes: 'grid content-start gap-2', [
             h4(classes: 'font-semibold font-headline', [.text(context.t('footer.editions'))]),
             for (final edition in pastEditions)
-              a(href: edition.path, classes: 'hover:text-primary', [.text(editionLabel(context, edition.year))]),
+              a(
+                href: edition.path,
+                classes: 'hover:text-primary',
+                events: trackClick(() => Analytics.viewEdition(edition.year, ClickSource.footer)),
+                [.text(editionLabel(context, edition.year))],
+              ),
             a(href: '/about-us', classes: 'hover:text-primary', [.text(context.t('header.ourHistory'))]),
           ]),
           div(classes: 'grid content-start gap-2', [
@@ -55,6 +61,7 @@ class Footer extends StatelessComponent {
                 href: 'https://x.com/flutterconfes',
                 target: Target.blank,
                 attributes: {'rel': 'noopener noreferrer'},
+                events: trackClick(() => Analytics.socialClick('x', ClickSource.footer)),
                 classes: ghostIcon,
                 [const Twitter(classes: 'h-5 w-5')],
               ),
@@ -62,6 +69,7 @@ class Footer extends StatelessComponent {
                 href: 'https://www.linkedin.com/company/flutterconf-es',
                 target: Target.blank,
                 attributes: {'rel': 'noopener noreferrer'},
+                events: trackClick(() => Analytics.socialClick('linkedin', ClickSource.footer)),
                 classes: ghostIcon,
                 [const Linkedin(classes: 'h-5 w-5')],
               ),
@@ -69,6 +77,7 @@ class Footer extends StatelessComponent {
                 href: 'https://www.instagram.com/flutterconfdev/',
                 target: Target.blank,
                 attributes: {'rel': 'noopener noreferrer'},
+                events: trackClick(() => Analytics.socialClick('instagram', ClickSource.footer)),
                 classes: ghostIcon,
                 [const Instagram(classes: 'h-5 w-5')],
               ),

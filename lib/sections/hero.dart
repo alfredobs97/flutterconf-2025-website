@@ -7,6 +7,7 @@ import '../editions/edition.dart';
 import '../editions/registry.dart';
 import '../l10n/locale.dart';
 import '../layout/header.dart' show editionLabel;
+import '../utils/analytics.dart';
 
 const _primaryCta =
     'inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-base font-semibold text-slate-950 shadow-lg shadow-black/20 transition hover:bg-white/90 [&_svg]:size-5';
@@ -114,36 +115,56 @@ class Hero extends StatelessComponent {
       final talksUrl = edition.talksUrl;
       return [
         if (talksUrl != null)
-          _externalLink(talksUrl, _primaryCta, [
+          _externalLink(talksUrl, _primaryCta, track: () => Analytics.watchTalks(edition.year, ClickSource.hero), [
             lucide.Play(classes: 'h-5 w-5'),
             .text(context.t('pastEvent.watchTalks')),
           ]),
         for (final album in edition.albums)
-          _externalLink(album.url, _secondaryCta, [
-            lucide.Camera(classes: 'h-5 w-5'),
-            .text(context.t(album.labelKey)),
-          ]),
+          _externalLink(
+            album.url,
+            _secondaryCta,
+            track: () => Analytics.viewAlbum(edition.year, album.labelKey, ClickSource.hero),
+            [
+              lucide.Camera(classes: 'h-5 w-5'),
+              .text(context.t(album.labelKey)),
+            ],
+          ),
       ];
     }
 
     final registerUrl = edition.registerUrl;
     if (registerUrl != null) {
       return [
-        _externalLink('$registerUrl?usp=header', _primaryCta, [
-          .text(context.t('hero.register')),
-          lucide.ArrowRight(classes: 'h-5 w-5'),
-        ]),
+        _externalLink(
+          '$registerUrl?usp=header',
+          _primaryCta,
+          track: () => Analytics.register(edition.year, ClickSource.hero),
+          [
+            .text(context.t('hero.register')),
+            lucide.ArrowRight(classes: 'h-5 w-5'),
+          ],
+        ),
       ];
     }
 
     final previous = latestPastEdition;
     return [
-      a(href: previous.path, classes: _primaryCta, [
-        .text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${previous.year}')),
-        lucide.ArrowRight(classes: 'h-5 w-5'),
-      ]),
+      a(
+        href: previous.path,
+        classes: _primaryCta,
+        events: trackClick(() => Analytics.viewEdition(previous.year, ClickSource.hero)),
+        [
+          .text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${previous.year}')),
+          lucide.ArrowRight(classes: 'h-5 w-5'),
+        ],
+      ),
       if (edition.sponsorDossiers.isNotEmpty)
-        a(href: '${pagePathOf(edition)}#sponsors', classes: _secondaryCta, [.text(context.t('hero.sponsorCta'))]),
+        a(
+          href: '${pagePathOf(edition)}#sponsors',
+          classes: _secondaryCta,
+          events: trackClick(() => Analytics.sponsorCta(edition.year)),
+          [.text(context.t('hero.sponsorCta'))],
+        ),
     ];
   }
 
@@ -157,12 +178,18 @@ class Hero extends StatelessComponent {
     ]);
   }
 
-  static Component _externalLink(String href, String classes, List<Component> children) {
+  static Component _externalLink(
+    String href,
+    String classes,
+    List<Component> children, {
+    required void Function() track,
+  }) {
     return a(
       href: href,
       target: Target.blank,
       attributes: {'rel': 'noopener noreferrer'},
       classes: classes,
+      events: trackClick(track),
       children,
     );
   }
@@ -181,13 +208,20 @@ class Hero extends StatelessComponent {
 
   Component _socialLinks() {
     return div(classes: 'flex items-center gap-2 sm:ml-auto', [
-      _socialLinkTo('https://x.com/flutterconfes', 'Twitter de FlutterConf ES', const Twitter(classes: 'h-5 w-5')),
       _socialLinkTo(
+        'x',
+        'https://x.com/flutterconfes',
+        'Twitter de FlutterConf ES',
+        const Twitter(classes: 'h-5 w-5'),
+      ),
+      _socialLinkTo(
+        'linkedin',
         'https://www.linkedin.com/company/flutterconf-es',
         'LinkedIn de FlutterConf ES',
         const Linkedin(classes: 'h-5 w-5'),
       ),
       _socialLinkTo(
+        'instagram',
         'https://www.instagram.com/flutterconfdev/',
         'Instagram de FlutterConf ES',
         const Instagram(classes: 'h-5 w-5'),
@@ -195,9 +229,10 @@ class Hero extends StatelessComponent {
     ]);
   }
 
-  static Component _socialLinkTo(String href, String label, Component icon) {
+  static Component _socialLinkTo(String network, String href, String label, Component icon) {
     return a(
       href: href,
+      events: trackClick(() => Analytics.socialClick(network, ClickSource.hero)),
       target: Target.blank,
       attributes: {'rel': 'noopener noreferrer', 'aria-label': label},
       classes: _socialLink,

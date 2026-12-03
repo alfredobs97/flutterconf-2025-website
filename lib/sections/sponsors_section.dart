@@ -6,7 +6,7 @@ import '../components/section_heading.dart';
 import '../editions/edition.dart';
 import '../editions/registry.dart';
 import '../l10n/locale.dart';
-import '../utils/browser.dart';
+import '../utils/analytics.dart';
 import '../utils/cn.dart';
 
 /// Logo tile and image sizes of each tier. Full class literals so that Tailwind finds them.
@@ -89,6 +89,7 @@ class SponsorsSection extends StatelessComponent {
             href: sponsor.website,
             target: Target.blank,
             attributes: {'rel': 'noopener noreferrer'},
+            events: trackClick(() => Analytics.sponsorClick(sponsor.name, edition.year)),
             classes: style.tileClasses,
             [
               img(
@@ -154,12 +155,9 @@ class SponsorsSection extends StatelessComponent {
       href: dossier.url,
       target: Target.blank,
       attributes: {'rel': 'noopener noreferrer'},
-      // `events`, not `onClick`: Jaspr's `onClick` on an <a> calls preventDefault and the link would not open.
       events: event == null
           ? null
-          : {
-              'click': (_) => gtagEvent(event, {'edition': edition.year}),
-            },
+          : trackClick(() => Analytics.sponsorDossier(event, edition.year, ClickSource.sponsors)),
       classes: primary ? _primaryDossier : _secondaryDossier,
       [
         .text(context.t(dossier.labelKey)),

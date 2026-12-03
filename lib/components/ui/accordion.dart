@@ -16,13 +16,16 @@ import '../../utils/cn.dart';
 /// ```
 /// Closed contents stay in the HTML with the `hidden` attribute (SEO friendly).
 class Accordion extends StatefulComponent {
-  const Accordion(this.children, {this.defaultValue, this.classes, super.key});
+  const Accordion(this.children, {this.defaultValue, this.classes, this.onValueChange, super.key});
 
   final List<Component> children;
 
   /// Value of the item open initially (none by default).
   final String? defaultValue;
   final String? classes;
+
+  /// Called after a click with the value of the item now open, or null when it was closed.
+  final void Function(String? value)? onValueChange;
 
   @override
   State<Accordion> createState() => _AccordionState();
@@ -31,7 +34,10 @@ class Accordion extends StatefulComponent {
 class _AccordionState extends State<Accordion> {
   late String? _open = component.defaultValue;
 
-  void _toggle(String value) => setState(() => _open = _open == value ? null : value);
+  void _toggle(String value) {
+    setState(() => _open = _open == value ? null : value);
+    component.onValueChange?.call(_open);
+  }
 
   @override
   Component build(BuildContext context) {

@@ -7,6 +7,7 @@ import '../components/ui/accordion.dart';
 import '../editions/edition.dart';
 import '../editions/registry.dart';
 import '../l10n/locale.dart';
+import '../utils/analytics.dart';
 
 /// Venues, code of conduct and FAQ of an [Edition].
 class Info extends StatelessComponent {
@@ -57,17 +58,26 @@ class Info extends StatelessComponent {
           ]),
           div(classes: 'lg:col-span-7', [
             h3(classes: 'mb-4 font-headline text-xl font-bold', [.text(context.t('info.faqTitle'))]),
-            Accordion(classes: 'space-y-3', [
-              for (final (index, item) in faqItems.indexed)
-                AccordionItem('item-$index', classes: 'rounded-2xl border bg-card px-5 shadow-sm md:px-6', [
-                  AccordionTrigger(classes: 'py-5 text-left font-semibold hover:no-underline', [
-                    .text('${(item as Map)['question']}'),
+            Accordion(
+              classes: 'space-y-3',
+              onValueChange: (value) {
+                // Values are `item-<index>` (below); only openings are logged.
+                final index = int.tryParse(value?.replaceFirst('item-', '') ?? '');
+                if (index == null || index >= faqItems.length) return;
+                Analytics.faqOpen(edition.year, '${(faqItems[index] as Map)['question']}');
+              },
+              [
+                for (final (index, item) in faqItems.indexed)
+                  AccordionItem('item-$index', classes: 'rounded-2xl border bg-card px-5 shadow-sm md:px-6', [
+                    AccordionTrigger(classes: 'py-5 text-left font-semibold hover:no-underline', [
+                      .text('${(item as Map)['question']}'),
+                    ]),
+                    AccordionContent(classes: 'pb-5 text-base leading-relaxed text-muted-foreground', [
+                      .text('${item['answer']}'),
+                    ]),
                   ]),
-                  AccordionContent(classes: 'pb-5 text-base leading-relaxed text-muted-foreground', [
-                    .text('${item['answer']}'),
-                  ]),
-                ]),
-            ]),
+              ],
+            ),
           ]),
         ]),
       ]),

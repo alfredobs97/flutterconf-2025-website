@@ -90,7 +90,12 @@ Components run on the server during pre-rendering and in the browser after hydra
 
 ### Analytics
 
-The inline script in `main.server.dart` loads `/__/firebase/init.json`. That file exists only on Firebase Hosting, so on a local server analytics logs a warning and stays off. Changing the language calls `gtagPageView()` to log another page view.
+The inline script in `main.server.dart` loads `/__/firebase/init.json` and starts Firebase Analytics, which logs one `page_view` per page on its own; don't log another one. `init.json` exists only on Firebase Hosting, so on a local server analytics logs a warning and stays off.
+
+Clicks are logged through `lib/utils/analytics.dart`, read in Firebase console → Analytics:
+- One event name per action: `watch_talks`, `view_album`, `view_edition`, `register_click`, `sponsor_cta`, `sponsor_click`, the dossier's own event (`EditionLink.gtagEvent`, e.g. `c4_sponsors_dossier_en`), `social_click`, `contact_email`, `faq_open` and `change_language`.
+- Parameters: `edition`, `source` (`ClickSource`: hero, past_event, header, footer, ...) and a few specific ones. They show up in reports only after being registered in Firebase console → Analytics → Custom definitions.
+- On links, use `events: trackClick(() => Analytics.x(...))`, never `onClick`: Jaspr's `onClick` on an `<a>` calls `preventDefault`, so the link would not open.
 
 ## Deployment
 

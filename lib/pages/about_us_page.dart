@@ -8,6 +8,7 @@ import '../editions/edition.dart';
 import '../editions/registry.dart';
 import '../l10n/locale.dart';
 import '../layout/site_layout.dart';
+import '../utils/analytics.dart';
 
 @client
 class AboutUsPage extends StatelessComponent {
@@ -145,27 +146,41 @@ class AboutUsPage extends StatelessComponent {
     final talksUrl = edition.talksUrl;
     final outline = buttonClasses(size: .lg, variant: .outline);
     return div(classes: 'text-center mt-6 flex flex-col sm:flex-row flex-wrap justify-center gap-4', [
-      a(href: edition.path, classes: buttonClasses(size: .lg), [
-        .text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${edition.year}')),
-      ]),
+      a(
+        href: edition.path,
+        classes: buttonClasses(size: .lg),
+        events: trackClick(() => Analytics.viewEdition(edition.year, ClickSource.aboutUs)),
+        [.text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${edition.year}'))],
+      ),
       if (talksUrl != null)
-        _externalLink(talksUrl, outline, [
+        _externalLink(talksUrl, outline, track: () => Analytics.watchTalks(edition.year, ClickSource.aboutUs), [
           lucide.Video(classes: 'mr-2 h-5 w-5'),
           .text(context.t('pastEvent.watchTalks')),
         ]),
       for (final album in edition.albums)
-        _externalLink(album.url, outline, [
-          lucide.Camera(classes: 'mr-2 h-5 w-5'),
-          .text(context.t(album.labelKey)),
-        ]),
+        _externalLink(
+          album.url,
+          outline,
+          track: () => Analytics.viewAlbum(edition.year, album.labelKey, ClickSource.aboutUs),
+          [
+            lucide.Camera(classes: 'mr-2 h-5 w-5'),
+            .text(context.t(album.labelKey)),
+          ],
+        ),
     ]);
   }
 
-  static Component _externalLink(String href, String classes, List<Component> children) {
+  static Component _externalLink(
+    String href,
+    String classes,
+    List<Component> children, {
+    void Function()? track,
+  }) {
     return a(
       href: href,
       target: Target.blank,
       attributes: {'rel': 'noopener noreferrer'},
+      events: track == null ? null : trackClick(track),
       classes: classes,
       children,
     );

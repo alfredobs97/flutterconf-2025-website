@@ -9,6 +9,7 @@ import '../components/section_heading.dart';
 import '../components/ui/button.dart';
 import '../components/ui/toast.dart';
 import '../l10n/locale.dart';
+import '../utils/analytics.dart';
 import '../utils/browser.dart';
 
 const _email = 'flutterconf@gmail.com';
@@ -38,6 +39,7 @@ class _ContactState extends State<Contact> {
   }
 
   Future<void> _copy(BuildContext context) async {
+    Analytics.contactEmail('copy');
     final ok = await copyToClipboard(_email);
     if (!mounted) return;
     // ignore: use_build_context_synchronously
@@ -91,6 +93,7 @@ class _ContactState extends State<Contact> {
               ]),
               a(
                 href: 'mailto:$_email',
+                events: trackClick(() => Analytics.contactEmail('mailto')),
                 classes:
                     'mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90',
                 [
@@ -102,16 +105,19 @@ class _ContactState extends State<Contact> {
                 p(classes: 'mr-1 text-sm text-muted-foreground', [.text(context.t('contact.followUs'))]),
                 div(classes: 'flex items-center gap-2', [
                   _social(
+                    'x',
                     'https://x.com/flutterconfes',
                     'Twitter de FlutterConf ES',
                     const Twitter(classes: 'h-4 w-4'),
                   ),
                   _social(
+                    'linkedin',
                     'https://www.linkedin.com/company/flutterconf-es',
                     'LinkedIn de FlutterConf ES',
                     const Linkedin(classes: 'h-4 w-4'),
                   ),
                   _social(
+                    'instagram',
                     'https://www.instagram.com/flutterconfdev/',
                     'Instagram de FlutterConf ES',
                     const Instagram(classes: 'h-4 w-4'),
@@ -133,9 +139,10 @@ class _ContactState extends State<Contact> {
     ]);
   }
 
-  static Component _social(String href, String label, Component icon) {
+  static Component _social(String network, String href, String label, Component icon) {
     return a(
       href: href,
+      events: trackClick(() => Analytics.socialClick(network, ClickSource.contact)),
       target: Target.blank,
       attributes: {'rel': 'noopener noreferrer', 'aria-label': label},
       classes:

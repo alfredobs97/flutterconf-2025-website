@@ -6,7 +6,7 @@ import '../components/ui/button.dart';
 import '../components/ui/card.dart';
 import '../editions/registry.dart';
 import '../l10n/locale.dart';
-import '../utils/browser.dart';
+import '../utils/analytics.dart';
 
 typedef _Sponsor = ({String name, String logoUrl, String website});
 
@@ -166,11 +166,10 @@ class Sponsors2025 extends StatelessComponent {
                 href: dossier.url,
                 target: Target.blank,
                 attributes: {'rel': 'noopener noreferrer'},
-                // `events`, not `onClick`: Jaspr's `onClick` on an <a> calls preventDefault and the link would not open.
                 events: switch (dossier.gtagEvent) {
-                  final event? => {
-                    'click': (_) => gtagEvent(event, {'edition': currentEdition.year}),
-                  },
+                  final event? => trackClick(
+                    () => Analytics.sponsorDossier(event, currentEdition.year, ClickSource.page2025),
+                  ),
                   null => null,
                 },
                 classes: buttonClasses(size: .lg),

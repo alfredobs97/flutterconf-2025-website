@@ -5,6 +5,7 @@ import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 import '../components/section_heading.dart';
 import '../editions/edition.dart';
 import '../l10n/locale.dart';
+import '../utils/analytics.dart';
 
 const _primaryButton =
     'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90';
@@ -19,12 +20,18 @@ class PastEvent extends StatelessComponent {
 
   final Edition edition;
 
-  static Component _externalLink(String href, String classes, List<Component> children) {
+  static Component _externalLink(
+    String href,
+    String classes,
+    List<Component> children, {
+    required void Function() track,
+  }) {
     return a(
       href: href,
       target: Target.blank,
       attributes: {'rel': 'noopener noreferrer'},
       classes: classes,
+      events: trackClick(track),
       children,
     );
   }
@@ -58,23 +65,38 @@ class PastEvent extends StatelessComponent {
             ]),
             div(classes: 'flex flex-wrap gap-3', [
               if (talksUrl != null)
-                _externalLink(talksUrl, _primaryButton, [
-                  lucide.Play(classes: 'h-4 w-4'),
-                  .text(context.t('pastEvent.watchTalks')),
-                ]),
-              a(href: edition.path, classes: _outlineButton, [
-                .text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${edition.year}')),
-                lucide.ArrowRight(classes: 'h-4 w-4'),
-              ]),
+                _externalLink(
+                  talksUrl,
+                  _primaryButton,
+                  track: () => Analytics.watchTalks(edition.year, ClickSource.pastEvent),
+                  [
+                    lucide.Play(classes: 'h-4 w-4'),
+                    .text(context.t('pastEvent.watchTalks')),
+                  ],
+                ),
+              a(
+                href: edition.path,
+                classes: _outlineButton,
+                events: trackClick(() => Analytics.viewEdition(edition.year, ClickSource.pastEvent)),
+                [
+                  .text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${edition.year}')),
+                  lucide.ArrowRight(classes: 'h-4 w-4'),
+                ],
+              ),
             ]),
             if (edition.albums.isNotEmpty)
               div(classes: 'flex flex-col gap-3 border-t pt-6 sm:flex-row sm:flex-wrap sm:gap-x-8', [
                 for (final album in edition.albums)
-                  _externalLink(album.url, _textLink, [
-                    lucide.Camera(classes: 'h-4 w-4'),
-                    .text(context.t(album.labelKey)),
-                    lucide.ArrowUpRight(classes: 'h-3.5 w-3.5'),
-                  ]),
+                  _externalLink(
+                    album.url,
+                    _textLink,
+                    track: () => Analytics.viewAlbum(edition.year, album.labelKey, ClickSource.pastEvent),
+                    [
+                      lucide.Camera(classes: 'h-4 w-4'),
+                      .text(context.t(album.labelKey)),
+                      lucide.ArrowUpRight(classes: 'h-3.5 w-3.5'),
+                    ],
+                  ),
               ]),
           ]),
         ]),

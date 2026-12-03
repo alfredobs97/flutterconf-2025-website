@@ -52,7 +52,8 @@ void main() {
   );
 }
 
-/// Loads the Firebase config from Hosting, initializes Analytics and logs a `page_view`.
+/// Loads the Firebase config from Hosting and initializes Analytics, which logs the `page_view` on its own
+/// (logging another one here counted every visit twice). Click events: `lib/utils/analytics.dart`.
 const _analyticsScript = '''
 try {
   const response = await fetch('/__/firebase/init.json');
@@ -62,14 +63,10 @@ try {
   } else {
     const config = JSON.parse(raw);
     const { initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js');
-    const { getAnalytics, isSupported, logEvent } = await import('https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js');
+    const { getAnalytics, isSupported } = await import('https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js');
     const app = getApps().length ? getApp() : initializeApp(config);
     if (await isSupported()) {
-      const analytics = getAnalytics(app);
-      logEvent(analytics, 'page_view', {
-        page_path: location.pathname,
-        page_search: location.search.slice(1),
-      });
+      getAnalytics(app);
     }
   }
 } catch (error) {

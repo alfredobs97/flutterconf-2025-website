@@ -7,6 +7,7 @@ import '../components/ui/dropdown_menu.dart';
 import '../components/ui/sheet.dart';
 import '../editions/registry.dart';
 import '../l10n/locale.dart';
+import '../utils/analytics.dart';
 import '../utils/browser.dart';
 import '../utils/cn.dart';
 import 'language_switcher.dart';
@@ -102,6 +103,7 @@ class _HeaderState extends State<Header> {
           a(
             href: edition.path,
             attributes: {'role': 'menuitem'},
+            events: trackClick(() => Analytics.viewEdition(edition.year, ClickSource.header)),
             classes:
                 'flex select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground',
             [.text(editionLabel(context, edition.year))],
@@ -153,6 +155,7 @@ class _HeaderState extends State<Header> {
                   href: registerUrl,
                   target: Target.blank,
                   attributes: {'rel': 'noopener noreferrer'},
+                  events: trackClick(() => Analytics.register(currentEdition.year, ClickSource.header)),
                   classes: buttonClasses(className: 'hidden md:inline-flex'),
                   [.text(context.t('hero.register'))],
                 ),
@@ -205,7 +208,10 @@ class _HeaderState extends State<Header> {
                 a(
                   href: edition.path,
                   classes: 'text-base font-medium hover:text-primary transition-colors',
-                  events: {'click': (_) => _closeMenuAfterNavigation()},
+                  events: trackClick(() {
+                    Analytics.viewEdition(edition.year, ClickSource.mobileMenu);
+                    _closeMenuAfterNavigation();
+                  }),
                   [.text(editionLabel(context, edition.year))],
                 ),
             ]),
@@ -215,7 +221,10 @@ class _HeaderState extends State<Header> {
                 target: Target.blank,
                 attributes: {'rel': 'noopener noreferrer'},
                 classes: buttonClasses(className: 'w-full'),
-                events: {'click': (_) => _closeMenuAfterNavigation()},
+                events: trackClick(() {
+                  Analytics.register(currentEdition.year, ClickSource.mobileMenu);
+                  _closeMenuAfterNavigation();
+                }),
                 [.text(context.t('hero.register'))],
               ),
           ]),
