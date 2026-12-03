@@ -99,6 +99,7 @@ The composite action `.github/actions/build-site` installs the pinned toolchain 
 - Push to `main`: live deploy.
 - Pull requests and pushes to other branches: Firebase preview channels.
 - Dependabot runs skip deploys.
+- Caching (`firebase.json` headers): HTML and JS are `no-cache`, so the browser revalidates them and sees a deploy at once, and the pre-rendered HTML always matches the hydrating JS (`main.client.dart.js` and its parts have no hash in the name). CSS is cached for a year (`immutable`) because `main.server.dart` links it as `/styles.css?v=<hash of its content>`; keep that link, do not hard-code `/styles.css`. Local images (favicon) are cached for a week. Firebase's CDN caches everything and is purged on each deploy. Cloudinary images already send a 30-day `immutable` cache header.
 
 ## Jaspr skills
 
