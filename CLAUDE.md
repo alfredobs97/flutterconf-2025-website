@@ -54,8 +54,16 @@ Each conference edition is **data**, not a copy of the sections:
 - `edition.dart` defines `Edition`: year, status (`upcoming`/`past`), images, register/talks/album/dossier links, venues, agenda and sponsor tiers.
 - `data_<year>.dart` holds one `Edition` each. `registry.dart` lists them in `editions`, picks `currentEdition` (rendered on `/`) and exposes `pastEditions`, `editionByYear()` and `pagePathOf()`.
 - `lib/pages/edition_page.dart` is a single `@client` `EditionPage(year: ...)` used for `/` and for every past edition (`/<year>`). It takes the year rather than the `Edition`, because `@client` parameters must be serializable. `app.dart` builds one route per past edition.
-- The sections `hero.dart`, `agenda.dart`, `info.dart` and `sponsors_section.dart` receive the `Edition` and read its texts from its translation block with `edition.k('hero.date')` → `edition2026.hero.date`. Optional texts use `context.tOrNull(...)`.
-- 2025 is the exception: it is in the registry (`hasCustomPage: true`), but `/2025` is still the hand-written `Edition2025Page` built from the `*_2025.dart` sections and the `*2025` translation keys. Leave it as it is.
+- The sections `hero.dart`, `agenda.dart`, `info.dart`, `sponsors_section.dart` and `past_event.dart` receive an `Edition`. They read its texts from its translation block with `edition.k('hero.date')` → `edition2026.hero.date`, and optional texts with `context.tOrNull(...)`. What they show depends on the status:
+  - the hero shows "register" while registration is open and "Stay tuned" while it isn't;
+  - a past edition shows talks and albums;
+  - `SponsorsSection` shows dossiers only for upcoming editions;
+  - the agenda, the venue card and the sponsor tiers are skipped when their data is empty;
+  - the sponsors and info sections always render, as a call for sponsors and as code of conduct + FAQ.
+- 2025 is the exception: it is in the registry (`hasCustomPage: true`), but `/2025` is still the hand-written `Edition2025Page` built from the `*_2025.dart` sections and the `*2025` translation keys. Leave its layout as it is. The one live link is its "want to be a sponsor" block, which points to the **current** edition's dossiers because the 2025 ones no longer exist.
+- The steps to open a new edition are in the README ("Editions").
+- The site emits `<base href="/">`, so a bare `#anchor` always resolves to the home page. Anchors that point into the current page must include its path. Use `pagePathOf(edition)`, or the `pagePath` parameter of `About` and `Contact`.
+- `@client` pages must not call `context.t` with their own `context`, because it sits above `SiteLayout`'s `LocaleProvider` and always resolves to Spanish. Build the content in sections, or in a `Builder` passed to `SiteLayout`, as the about-us, community and code of conduct pages do.
 
 ### Server/client-safe code
 
@@ -74,13 +82,20 @@ Components run on the server during pre-rendering and in the browser after hydra
 
 - `lib/components/ui/` contains hand-written ports of shadcn/ui primitives: Button, Dialog, Sheet, DropdownMenu, Tabs, Accordion, Toast, Card and Badge. Overlays are controlled through `open` and `onOpenChange`. Put `Dialog` and `Sheet` at the root of a section. If they sit inside an ancestor with `transform`, `backdrop-filter` or `animate-in`, that ancestor clips the `fixed` overlay.
 - Styles are Tailwind class strings passed in `classes:`. Tailwind finds classes by scanning `lib/` (`@source "../lib"` in `web/styles.tw.css`), so **always write full class literals and never interpolate fragments** like `'p-$n'`.
+- Landing sections start with `SectionHeading` (`lib/components/section_heading.dart`): eyebrow, linked title and subtitle. Body text uses `text-muted-foreground` (neutral slate); `primary` (Flutter Blue) is for accents, links and buttons. Headings use `font-headline` (Plus Jakarta Sans).
+- The edition `Hero` is dark and starts under the sticky header (`-mt-20`). `Header` stays transparent with white text while it is over that hero (`/` and the past editions rendered by `EditionPage`), and turns opaque on scroll.
 - `cn()` / `cnMerge()` in `lib/utils/cn.dart` is a small tailwind-merge that resolves conflicts only for a fixed set of utility groups. `buttonClasses(...)` applies button styling to `<a>` links.
 - Theme tokens are shadcn-style HSL CSS variables in `web/styles.tw.css`: primary is Flutter Blue, accent is orange. The base layer adds vertical padding to every `<section>`. `web/tw-animate.css` is a vendored copy of the third-party tw-animate-css stylesheet; don't edit it.
 - Icons come from `jaspr_lucide`; Twitter and LinkedIn icons are in `lib/components/icons/social_icons.dart`. Images are hosted on Cloudinary, and `web/` holds only the favicon and CSS.
 
 ### Analytics
 
-The inline script in `main.server.dart` loads `/__/firebase/init.json`. That file exists only on Firebase Hosting, so on a local server analytics logs a warning and stays off. Changing the language calls `gtagPageView()` to log another page view.
+The inline script in `main.server.dart` loads `/__/firebase/init.json` and starts Firebase Analytics, which logs one `page_view` per page on its own; don't log another one. `init.json` exists only on Firebase Hosting, so on a local server analytics logs a warning and stays off.
+
+Clicks are logged through `lib/utils/analytics.dart`, read in Firebase console → Analytics:
+- One event name per action: `watch_talks`, `view_album`, `view_edition`, `register_click`, `sponsor_cta`, `sponsor_click`, the dossier's own event (`EditionLink.gtagEvent`, e.g. `c4_sponsors_dossier_en`), `social_click`, `contact_email`, `faq_open` and `change_language`.
+- Parameters: `edition`, `source` (`ClickSource`: hero, past_event, header, footer, ...) and a few specific ones. They show up in reports only after being registered in Firebase console → Analytics → Custom definitions.
+- On links, use `events: trackClick(() => Analytics.x(...))`, never `onClick`: Jaspr's `onClick` on an `<a>` calls `preventDefault`, so the link would not open.
 
 ## Deployment
 
@@ -89,6 +104,7 @@ The composite action `.github/actions/build-site` installs the pinned toolchain 
 - Push to `main`: live deploy.
 - Pull requests and pushes to other branches: Firebase preview channels.
 - Dependabot runs skip deploys.
+- Caching (`firebase.json` headers): HTML and JS are `no-cache`, so the browser revalidates them and sees a deploy at once, and the pre-rendered HTML always matches the hydrating JS (`main.client.dart.js` and its parts have no hash in the name). CSS is cached for a year (`immutable`) because `main.server.dart` links it as `/styles.css?v=<hash of its content>`; keep that link, do not hard-code `/styles.css`. Local images (favicon) are cached for a week. Firebase's CDN caches everything and is purged on each deploy. Cloudinary images already send a 30-day `immutable` cache header.
 
 ## Jaspr skills
 

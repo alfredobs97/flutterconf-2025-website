@@ -155,6 +155,3 @@ void gtagEvent(String name, [Map<String, Object?>? params]) {
     // Analytics must never break the page.
   }
 }
-
-/// Sends a `page_view` event for the current path/query via [gtagEvent].
-void gtagPageView() => gtagEvent('page_view', {'page_path': getPathname(), 'page_search': getSearch()});

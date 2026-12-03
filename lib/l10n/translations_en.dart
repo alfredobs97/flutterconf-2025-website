@@ -8,39 +8,36 @@ const Map<String, Object?> translationsEn = {
     'ourHistory': 'Our History',
     'agenda': 'Agenda',
     'contact': 'Contact',
-    'edition2025': '2025 Edition',
-    'comingSoon': 'Coming Soon',
     'followUs': 'Follow our social media',
     'navigationMenu': 'Navigation Menu',
     'navigationDescription': 'Main site navigation, with links to different sections.',
+    'sponsors': 'Sponsors',
+    'editions': 'Editions',
+    'edition': '{year} Edition',
   },
   'hero': {
-    'comingSoon': 'Coming Soon',
     'register': 'Register here!',
+    'stayTuned': 'Stay tuned',
+    'registrationOpen': 'Registration open',
+    'sponsorCta': 'Become a sponsor',
+    'when': 'When',
+    'where': 'Where',
   },
   'about': {
+    'eyebrow': 'The conference',
     'title': 'What is FlutterConf Spain?',
+    'sinceTitle': 'Since 2019',
+    'sinceText': 'The first FlutterConf in Europe',
     'paragraph1':
         'FlutterConf Spain is the key annual conference in Spain for professionals and companies leading the way with Flutter. Our mission is to be a meeting point to share knowledge, network, and push the boundaries of what is possible with this technology.',
     'paragraph2':
         'This conference is organized by and for the community, with the collaboration of the GDG Marbella, GDG Spain, Flutter Málaga, and Flutter Lleida communities. Following the success of the first FlutterConf in Europe, held in Marbella in 2019 which brought together experts from companies like InfoJobs, Philips, and BBVA, we continue building a solid foundation for the community.',
   },
-  'callForPapers': {
-    'title': 'Want to propose a talk?',
-    'subtitle':
-        'We invite you to share your knowledge with the Flutter community!\nSubmit your proposal to participate as a speaker at FlutterConf Spain 2026.',
-    'description':
-        'We are looking for technical talks, real use cases, Flutter experiences,\nand any topic that can inspire and educate our community.',
-    'submitButton': 'Submit proposal',
-  },
-  'volunteers': {
-    'title': 'Want to be a volunteer?',
-    'subtitle': 'Are you passionate about the community and want to help us make the event a success?',
-    'description':
-        'We are looking for people who want to collaborate in the organization, logistics, and support during the event days. Your help is essential!',
-    'submitButton': 'Sign up as a volunteer',
-  },
   'sponsors': {
+    'eyebrow': 'Sponsorship',
+    'callTitle': 'Want to become a sponsor?',
+    'callText':
+        'Put your brand in front of students and professionals of the Flutter ecosystem. The dossier has all the details.',
     'title': 'Our Sponsors',
     'subtitle':
         'Thank you to the companies supporting the growth of the Flutter community in Spain.\nTheir commitment makes this conference possible.',
@@ -51,6 +48,7 @@ const Map<String, Object?> translationsEn = {
     'collaboratorsTitle': 'Collaborators',
   },
   'info': {
+    'eyebrow': 'Info',
     'title': 'Information and Frequently Asked Questions',
     'venueTitle': 'Event Venues',
     'codeOfConductTitle': 'Code of Conduct',
@@ -67,6 +65,7 @@ const Map<String, Object?> translationsEn = {
     'faqTitle': 'Frequently Asked Questions',
   },
   'contact': {
+    'eyebrow': 'Contact',
     'title': 'Contact Us',
     'subtitle':
         'Have any questions about the event, sponsorships, or want to collaborate? We would love to hear from you!',
@@ -80,13 +79,8 @@ const Map<String, Object?> translationsEn = {
     'copyErrorDescription': 'Could not copy the email.',
   },
   'pastEvent': {
-    'title2025': 'FlutterConf Spain 2025',
-    'subtitle2025':
-        'The most recent event brought together the Flutter community for an unforgettable day of knowledge and networking.',
-    'reliveTitle': 'Relive the 2025 talks',
-    'reliveDescription':
-        'International speakers, production success stories, and the latest news from the Flutter ecosystem. The entire conference is available on our YouTube channel.',
-    'watchTalks': 'Watch 2025 talks',
+    'eyebrow': 'Past editions',
+    'watchTalks': 'Watch the talks',
     'viewAlbum': 'View official album',
     'title2019': 'The Origin: FlutterConf 2019',
     'description2019Part1':
@@ -94,6 +88,7 @@ const Map<String, Object?> translationsEn = {
     'description2019Part2':
         'We had the participation of speakers from leading companies such as InfoJobs, Philips, and BBVA, who shared their experiences and knowledge, laying the foundations for a strong and collaborative community in Spain that has continued to grow ever since.',
     'learnMore': 'Want to learn more?',
+    'viewEdition': 'Relive the {year} edition',
   },
   'hero2025': {
     'title': 'FlutterConf Spain 2025',
@@ -121,7 +116,7 @@ const Map<String, Object?> translationsEn = {
         'Despite global challenges, the Flutter community in Spain continued to grow. During these years, we adapted and organized multiple online events to keep the community connected, including hackathons and virtual conferences that reached thousands of developers:',
     'section2023Title': '2023: New Edition in Marbella',
     'section2023Para':
-        'Our last major in-person event was a resounding success. The 2023 Edition in Marbella brought together more than 200 people at Andalucía Lab, with the participation of local schools and international speakers such as Nilay Yener, Flutter Developer Relations at Google (USA).',
+        'Our return to in-person events was a resounding success. The 2023 Edition in Marbella brought together more than 200 people at Andalucía Lab, with the participation of local schools and international speakers such as Nilay Yener, Flutter Developer Relations at Google (USA).',
     'photoAlbum2023': '2023 Photo Album',
     'section2025Title': '2025: A Milestone in the Flutter Community in Spain',
     'section2025Para1':
@@ -130,8 +125,6 @@ const Map<String, Object?> translationsEn = {
         'We had 8 international speakers who offered content in both Spanish and English, enriching the experience of all our participants. We were joined by many students from schools throughout the province, demonstrating FlutterConf\'s strong connection with the student community.',
     'section2025Para3':
         'In addition, the event included a special session on Saturday, designed to foster connection and knowledge exchange between different national Flutter communities, consolidating ties and generating new collaboration opportunities.',
-    'photoAlbum2025': '2025 Photo Album',
-    'talks2025': '2025 Talks',
     'communityTitle': 'A Community Initiative',
     'communityText':
         'FlutterConf emerged as an initiative of GDG Marbella (Google Developers Group Marbella) with the collaboration of the Marbella Digital association. An initiative born from the community for the community, with extensive experience organizing non-profit events.',
@@ -142,13 +135,28 @@ const Map<String, Object?> translationsEn = {
     'supportText':
         'Throughout our history, we have had the support of leading companies that believe in the power of community and technology. Some of our collaborators have been:',
     'supportCompanies':
-        'Google, Flutter, Hidralia, Andalucía Lab, HandCash, Malt, OpenWebinars, Serverpod, Shorebird and many more.',
+        'Google, Flutter, Hidralia, Andalucía Lab, HandCash, Malt, OpenWebinars, Serverpod, Shorebird, Widgetbook and many more.',
+    'section2026Title': '2026: Students and Professionals at GSEC Málaga',
+    'section2026Para1':
+        'The 2026 edition took place on May 8 and 9 in Málaga. The Conference Day was held at the Google Safety Engineering Center (GSEC) with a new format: a block designed for students in the morning and technical talks for professionals in the afternoon.',
+    'section2026Para2':
+        'Ten speakers covered agentic AI, GenUI, native interop and on-device AI, among other topics. The next day, the Community Day at Innovation Campus Málaga Terrace brought together Flutter communities from all over Spain. All of this was possible thanks to the support of Flutter, Google, Widgetbook, Shorebird and our collaborators.',
   },
   'speakers2025': {
     'title': 'Confirmed Speakers',
     'subtitle': 'Industry experts and leaders who will share their knowledge and experiences with Flutter.',
     'moreSpeakers': 'More speakers to be confirmed!',
     'workingOnIt': 'We\'re working to bring you the best.',
+  },
+  'sponsors2025': {
+    'title': 'Our Sponsors',
+    'subtitle': 'Thanks to the companies, collaborators and communities that made FlutterConf Spain 2025 possible.',
+    'sponsorsTitle': 'Sponsors',
+    'collaboratorsTitle': 'Collaborators',
+    'becomeCollaborator': 'Want your brand to appear here? We are looking for collaborators!',
+    'communitiesTitle': 'Communities',
+    'wantToBeSponsor': 'Want to be a Sponsor?',
+    'sponsorDescription': 'Support the Flutter community and gain visibility for your brand in the next edition.',
   },
   'agenda2025': {
     'title': 'Event Agenda',
@@ -212,7 +220,7 @@ const Map<String, Object?> translationsEn = {
     },
   },
   'codeOfConduct': {
-    'title': 'FlutterConf Spain 2025 Code of Conduct',
+    'title': 'FlutterConf Spain Code of Conduct',
     'missionTitle': 'Our Mission',
     'missionText':
         'At FlutterConf Spain, our goal is to create an inclusive, professional, and safe meeting space for the entire tech community. We want every attendee, speaker, sponsor, and volunteer to enjoy the event in an environment free from harassment, where respect, collaboration, and mutual learning prevail. This code of conduct reflects our commitment to that mission and applies to all event spaces, both physical and digital (talks, workshops, break areas, social media, and official communication channels).',
@@ -283,7 +291,6 @@ const Map<String, Object?> translationsEn = {
         'Organized by GDG Marbella, GDG Spain, Flutter Málaga & Flutter Lleida. We are independent groups; our activities and the opinions expressed here should in no way be linked to Google, the corporation.',
     'navigation': 'Navigation',
     'about': 'About',
-    'speakers': 'Speakers',
     'agenda': 'Agenda',
     'sponsors': 'Sponsors',
     'resources': 'Resources',
@@ -291,7 +298,8 @@ const Map<String, Object?> translationsEn = {
     'codeOfConduct': 'Code of Conduct',
     'contact': 'Contact',
     'connect': 'Connect',
-    'copyright': '© 2026 FlutterConf Spain. All rights reserved.',
+    'copyright': '© {year} FlutterConf Spain. All rights reserved.',
+    'editions': 'Editions',
   },
   'edition2026': {
     'hero': {
@@ -310,52 +318,29 @@ const Map<String, Object?> translationsEn = {
       'communityVenueLocation': 'Málaga, Spain',
       'faq': [
         {
-          'question': 'How can I attend the event?',
+          'question': 'Where can I watch the talks?',
           'answer':
-              'We would be delighted to have you! Stay tuned to our social media where we will announce when we launch the first tickets to attend the event.',
+              'All the talks of the 2026 edition are on our YouTube channel. Use the "Watch the talks" button at the top of this page.',
         },
         {
-          'question': 'What is included in the ticket?',
+          'question': 'Are there photos of the event?',
           'answer':
-              'Your ticket includes access to all event talks, coffee breaks, and networking. You will also participate in our sponsors\' swag giveaway.',
+              'Yes, there are two albums: one of the morning (students) and one of the afternoon (professionals). You will find them at the top of this page.',
         },
         {
-          'question': 'What does it mean that the event is different for students and professionals?',
+          'question': 'What was the format?',
           'answer':
-              'We want FlutterConf to be an exceptional event for both students and industry professionals, so we have decided to split it into two differentiated parts so that the content is most appropriate for each audience. Even so, we will give the possibility to attend both tracks in specific cases.',
+              'On May 8 we held the Conference Day at the Google Safety Engineering Center in Málaga: a block designed for students in the morning and technical talks for professionals in the afternoon. May 9 was the Community Day at Innovation Campus Málaga Terrace.',
         },
         {
-          'question': 'I\'m a student and want to attend the event',
+          'question': 'Who organized the event?',
           'answer':
-              'We are very happy that students are interested in this event, so we recommend that you share our social media with your tutor or educational center and have them contact us to invite you to attend the event.',
+              'FlutterConf Spain 2026 was organized by GDG Marbella, GDG Spain, Flutter Lleida and Flutter Málaga, non-profit communities, with the support of volunteers from the Flutter community all over Spain.',
         },
         {
-          'question': 'What language will the talks be in?',
+          'question': 'Will there be another edition?',
           'answer':
-              'Most talks will be in Spanish. Some talks by international speakers might be in English, but this will be indicated in the agenda.',
-        },
-        {
-          'question': 'Will the talks be recorded?',
-          'answer':
-              'Recording of the talks is not yet confirmed, so we strongly recommend that you attend the event in person so you don\'t miss any of the talks.',
-        },
-        {
-          'question': 'Who organizes the event?',
-          'answer':
-              'FlutterConf Spain is organized by GDG Marbella, GDG Spain, Flutter Lleida, and Flutter Málaga. We are a group of non-profit communities dedicated to growing the tech community. We have the support of volunteers from the Flutter community throughout Spain.',
-        },
-        {
-          'question': 'Are both days at the same venue?',
-          'answer': 'No, the Conference day is at GSEC and the second day is at Innovation Campus Malaga Terrace.',
-        },
-        {
-          'question': 'Is it the same event on both days?',
-          'answer':
-              'No, the first day is a conference format with talks and networking time, and the second day is dedicated to communities and connecting with attendees, where you can connect with speakers, community leaders, and other participants. Remember that the venue is different on both days.',
-        },
-        {
-          'question': 'Do I need a different ticket for the second day?',
-          'answer': 'No, in the ticket request form, you had to select which days you wanted to attend.',
+              'Yes! FlutterConf Spain 2027 will take place in May 2027 in Málaga. You will find all the information on the home page.',
         },
       ],
     },
@@ -410,6 +395,60 @@ const Map<String, Object?> translationsEn = {
     'sponsors': {
       'title': 'Our Sponsors',
       'subtitle': 'We thank our sponsors and collaborators for making this event possible.',
+    },
+    'recap': {
+      'title': 'Relive the 2026 talks',
+      'subtitle':
+          'The latest edition brought together students, professionals and communities from all over Spain in Málaga.',
+      'description':
+          'Talks for students in the morning, technical sessions for professionals in the afternoon and a Community Day to connect with the community. All the talks are available on our YouTube channel.',
+    },
+    'albums': {
+      'students': 'Photos: morning (students)',
+      'professionals': 'Photos: afternoon (professionals)',
+    },
+  },
+  'edition2027': {
+    'hero': {
+      'subtitle': 'The annual gathering for the Flutter community in Spain.',
+      'date': 'May 2027',
+      'location': 'Málaga',
+      'stayTunedText':
+          'We will soon announce the exact date, the venue and the call for speakers. Follow us on social media so you don\'t miss anything!',
+    },
+    'sponsors': {
+      'title': 'Want to sponsor FlutterConf Spain 2027?',
+      'subtitle':
+          'Help us grow the Flutter community in Spain and give your brand visibility among students and professionals of the ecosystem.\nThe sponsor dossier has all the details.',
+    },
+    'info': {
+      'faq': [
+        {
+          'question': 'When and where will FlutterConf Spain 2027 take place?',
+          'answer':
+              'It will take place in May 2027 in Málaga. We will announce the exact date and the venue very soon on our social media.',
+        },
+        {
+          'question': 'How can I become a speaker?',
+          'answer':
+              'The call for speakers is not open yet. We will announce it on our social media, so start thinking about your proposal!',
+        },
+        {
+          'question': 'How can I sponsor the event?',
+          'answer':
+              'Check our sponsor dossier in the sponsors section and write to our contact email. We will be happy to talk to you.',
+        },
+        {
+          'question': 'Who organizes the event?',
+          'answer':
+              'FlutterConf Spain is organized by GDG Marbella, GDG Spain, Flutter Lleida, and Flutter Málaga. We are a group of non-profit communities dedicated to growing the tech community. We have the support of volunteers from the Flutter community throughout Spain.',
+        },
+        {
+          'question': 'Can I watch the talks of previous editions?',
+          'answer':
+              'Yes. The 2025 and 2026 talks are on our YouTube channel, and you can relive each edition from the "Editions" menu.',
+        },
+      ],
     },
   },
 };

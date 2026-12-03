@@ -22,14 +22,15 @@ class EditionPage extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final edition = editionByYear(year);
-    return SiteLayout(path: pagePathOf(edition), [
+    final path = pagePathOf(edition);
+    return SiteLayout(path: path, [
       Hero(edition),
-      const About(),
+      About(pagePath: path),
       SponsorsSection(edition),
       if (edition.agenda.isNotEmpty) Agenda(edition),
-      if (!edition.isPast) const PastEvent(),
+      if (!edition.isPast) PastEvent(latestPastEdition),
       Info(edition),
-      const Contact(),
+      Contact(pagePath: path),
     ]);
   }
 }

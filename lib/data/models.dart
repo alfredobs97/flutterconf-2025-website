@@ -66,7 +66,7 @@ enum SessionType { session, breakSession, event }
 
 enum SessionTrack { morning, afternoon }
 
-/// Entry of the 2026 agenda (`agenda-data.ts`).
+/// Agenda entry of an edition (`Edition.agenda`).
 class Session {
   const Session({
     required this.time,
@@ -87,7 +87,7 @@ class Session {
   final String? role;
   final String? imageUrl;
 
-  /// Translation key, e.g. `agenda2026.sessions.ivannaDesc` (use `context.t`).
+  /// Translation key, e.g. `edition2026.agenda.sessions.ivannaDesc` (use `context.t`).
   final String? descriptionKey;
   final SessionType type;
   final SessionTrack track;

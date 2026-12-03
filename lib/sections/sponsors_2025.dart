@@ -4,7 +4,9 @@ import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 
 import '../components/ui/button.dart';
 import '../components/ui/card.dart';
+import '../editions/registry.dart';
 import '../l10n/locale.dart';
+import '../utils/analytics.dart';
 
 typedef _Sponsor = ({String name, String logoUrl, String website});
 
@@ -157,25 +159,25 @@ class Sponsors2025 extends StatelessComponent {
         div(classes: 'text-center mt-16 p-8 bg-secondary/30 rounded-lg', [
           h3(classes: 'text-2xl font-headline font-bold mb-4', [.text(context.t('sponsors2025.wantToBeSponsor'))]),
           p(classes: 'text-muted-foreground mb-6', [.text(context.t('sponsors2025.sponsorDescription'))]),
+          // The 2025 dossiers are gone: point to the current edition's ones.
           div(classes: 'flex flex-col sm:flex-row justify-center items-center gap-4', [
-            a(
-              href: 'https://docs.google.com/presentation/d/1XoK8k4s3hYl4wzJ3e2b5c1a9g7f_8dD/edit?usp=sharing',
-              target: Target.blank,
-              classes: buttonClasses(size: .lg),
-              [
-                lucide.Download(classes: 'mr-2 h-5 w-5'),
-                .text(context.t('sponsors2025.downloadDossier')),
-              ],
-            ),
-            a(
-              href: 'https://docs.google.com/presentation/d/1Xx0kZ97Ac1TRkYVmipykPuDokatvH5z6E8jsU2o/edit?usp=sharing',
-              target: Target.blank,
-              classes: buttonClasses(size: .lg, variant: .outline),
-              [
-                lucide.Download(classes: 'mr-2 h-5 w-5'),
-                .text(context.t('sponsors2025.downloadDeck')),
-              ],
-            ),
+            for (final dossier in currentEdition.sponsorDossiers)
+              a(
+                href: dossier.url,
+                target: Target.blank,
+                attributes: {'rel': 'noopener noreferrer'},
+                events: switch (dossier.gtagEvent) {
+                  final event? => trackClick(
+                    () => Analytics.sponsorDossier(event, currentEdition.year, ClickSource.page2025),
+                  ),
+                  null => null,
+                },
+                classes: buttonClasses(size: .lg),
+                [
+                  lucide.Download(classes: 'mr-2 h-5 w-5'),
+                  .text(context.t(dossier.labelKey)),
+                ],
+              ),
           ]),
         ]),
       ]),
