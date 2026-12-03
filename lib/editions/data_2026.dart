@@ -3,12 +3,15 @@ import 'edition.dart';
 
 const _photo = 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1796167555/Flutter_Conf-234_1_1_evcz1w.jpg';
 
+/// Group photo used for the 2026 block on the home page and in "Nuestra Historia".
+const _groupPhoto = 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1796303317/DSC09744_5_cqcd5l.jpg';
+
 /// 2026 edition (Málaga, May 8-9): conference day at GSEC, community day at Innovation Campus.
 const edition2026 = Edition(
   year: 2026,
   status: EditionStatus.past,
   heroImage: _photo,
-  coverImage: _photo,
+  coverImage: _groupPhoto,
   mapsUrl: 'https://maps.app.goo.gl/M97HgC2hcrkPEymn6',
   talksUrl: 'https://youtube.com/playlist?list=PL9STRpNoMOOscW3f3Z0BYC4-fwWbHkcKE',
   albums: [
