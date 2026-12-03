@@ -18,15 +18,26 @@ const Map<String, Object?> translationsEn = {
   'hero': {
     'register': 'Register here!',
     'stayTuned': 'Stay tuned',
+    'registrationOpen': 'Registration open',
+    'sponsorCta': 'Become a sponsor',
+    'when': 'When',
+    'where': 'Where',
   },
   'about': {
+    'eyebrow': 'The conference',
     'title': 'What is FlutterConf Spain?',
+    'sinceTitle': 'Since 2019',
+    'sinceText': 'The first FlutterConf in Europe',
     'paragraph1':
         'FlutterConf Spain is the key annual conference in Spain for professionals and companies leading the way with Flutter. Our mission is to be a meeting point to share knowledge, network, and push the boundaries of what is possible with this technology.',
     'paragraph2':
         'This conference is organized by and for the community, with the collaboration of the GDG Marbella, GDG Spain, Flutter Málaga, and Flutter Lleida communities. Following the success of the first FlutterConf in Europe, held in Marbella in 2019 which brought together experts from companies like InfoJobs, Philips, and BBVA, we continue building a solid foundation for the community.',
   },
   'sponsors': {
+    'eyebrow': 'Sponsorship',
+    'callTitle': 'Want to become a sponsor?',
+    'callText':
+        'Put your brand in front of students and professionals of the Flutter ecosystem. The dossier has all the details.',
     'title': 'Our Sponsors',
     'subtitle':
         'Thank you to the companies supporting the growth of the Flutter community in Spain.\nTheir commitment makes this conference possible.',
@@ -37,6 +48,7 @@ const Map<String, Object?> translationsEn = {
     'collaboratorsTitle': 'Collaborators',
   },
   'info': {
+    'eyebrow': 'Info',
     'title': 'Information and Frequently Asked Questions',
     'venueTitle': 'Event Venues',
     'codeOfConductTitle': 'Code of Conduct',
@@ -53,6 +65,7 @@ const Map<String, Object?> translationsEn = {
     'faqTitle': 'Frequently Asked Questions',
   },
   'contact': {
+    'eyebrow': 'Contact',
     'title': 'Contact Us',
     'subtitle':
         'Have any questions about the event, sponsorships, or want to collaborate? We would love to hear from you!',
@@ -66,6 +79,7 @@ const Map<String, Object?> translationsEn = {
     'copyErrorDescription': 'Could not copy the email.',
   },
   'pastEvent': {
+    'eyebrow': 'Past editions',
     'watchTalks': 'Watch the talks',
     'viewAlbum': 'View official album',
     'title2019': 'The Origin: FlutterConf 2019',

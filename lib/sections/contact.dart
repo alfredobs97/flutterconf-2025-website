@@ -5,8 +5,8 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 
 import '../components/icons/social_icons.dart';
+import '../components/section_heading.dart';
 import '../components/ui/button.dart';
-import '../components/ui/card.dart';
 import '../components/ui/toast.dart';
 import '../l10n/locale.dart';
 import '../utils/browser.dart';
@@ -63,68 +63,64 @@ class _ContactState extends State<Contact> {
   Component build(BuildContext context) {
     return section(id: 'contact', [
       div(classes: 'container mx-auto px-4 md:px-6', [
-        div(classes: 'flex flex-col items-center text-center space-y-4 mb-12', [
-          h2(classes: 'text-3xl font-headline font-bold tracking-tight sm:text-4xl', [
-            a(href: '${component.pagePath}#contact', classes: 'hover:text-primary transition-colors', [
-              .text(context.t('contact.title')),
-            ]),
-          ]),
-          p(classes: 'max-w-2xl text-muted-foreground text-lg', [.text(context.t('contact.subtitle'))]),
-        ]),
-        div(classes: 'flex justify-center', [
-          Card(classes: 'p-2 w-full max-w-md', [
-            CardContent(classes: 'p-6 text-center', [
-              p(classes: 'text-muted-foreground mb-4', [.text(context.t('contact.emailPrompt'))]),
-              div(classes: 'flex items-center justify-center gap-2', [
-                span(classes: 'text-xl font-bold text-primary break-all', [.text(_email)]),
+        div(
+          classes:
+              'relative isolate grid gap-10 overflow-hidden rounded-3xl border bg-card p-6 shadow-sm sm:p-8 md:p-12 lg:grid-cols-2 lg:items-center lg:p-16',
+          [
+            div(classes: 'absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl', []),
+            SectionHeading(
+              eyebrow: context.t('contact.eyebrow'),
+              title: context.t('contact.title'),
+              subtitle: context.t('contact.subtitle'),
+              href: '${component.pagePath}#contact',
+            ),
+            div(classes: 'rounded-2xl border bg-secondary/50 p-5 sm:p-6 md:p-8', [
+              p(classes: 'text-sm text-muted-foreground', [.text(context.t('contact.emailPrompt'))]),
+              div(classes: 'mt-2 flex items-center gap-2', [
+                span(classes: 'break-all font-headline text-lg font-bold text-primary sm:text-2xl', [.text(_email)]),
                 Button(
                   variant: ButtonVariant.ghost,
                   size: ButtonSize.icon,
                   onClick: () => _copy(context),
-                  classes: 'shrink-0',
+                  classes: 'shrink-0 rounded-full hover:bg-primary/10 hover:text-primary',
                   [
-                    if (_copied) lucide.Check(classes: 'h-5 w-5 text-green-500') else lucide.Copy(classes: 'h-5 w-5'),
+                    if (_copied) lucide.Check(classes: 'h-5 w-5 text-green-600') else lucide.Copy(classes: 'h-5 w-5'),
                     span(classes: 'sr-only', [.text(context.t('contact.copyEmail'))]),
                   ],
                 ),
               ]),
               a(
                 href: 'mailto:$_email',
-                classes: buttonClasses(className: 'mt-6 w-full max-w-xs mx-auto'),
+                classes:
+                    'mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90',
                 [
-                  lucide.Mail(classes: 'mr-2 h-4 w-4'),
+                  lucide.Mail(classes: 'h-4 w-4'),
                   .text(context.t('contact.sendEmail')),
                 ],
               ),
-              div(classes: 'mt-6 border-t pt-6', [
-                p(classes: 'text-muted-foreground mb-4', [.text(context.t('contact.followUs'))]),
-                div(classes: 'flex justify-center items-center gap-4', [
-                  a(
-                    href: 'https://x.com/flutterconfes',
-                    target: Target.blank,
-                    attributes: {'rel': 'noopener noreferrer', 'aria-label': 'Twitter de FlutterConf ES'},
-                    classes: 'text-muted-foreground hover:text-primary transition-colors',
-                    [const Twitter(classes: 'h-6 w-6')],
+              div(classes: 'mt-6 flex flex-wrap items-center gap-3 border-t pt-6', [
+                p(classes: 'mr-1 text-sm text-muted-foreground', [.text(context.t('contact.followUs'))]),
+                div(classes: 'flex items-center gap-2', [
+                  _social(
+                    'https://x.com/flutterconfes',
+                    'Twitter de FlutterConf ES',
+                    const Twitter(classes: 'h-4 w-4'),
                   ),
-                  a(
-                    href: 'https://www.linkedin.com/company/flutterconf-es',
-                    target: Target.blank,
-                    attributes: {'rel': 'noopener noreferrer', 'aria-label': 'LinkedIn de FlutterConf ES'},
-                    classes: 'text-muted-foreground hover:text-primary transition-colors',
-                    [const Linkedin(classes: 'h-6 w-6')],
+                  _social(
+                    'https://www.linkedin.com/company/flutterconf-es',
+                    'LinkedIn de FlutterConf ES',
+                    const Linkedin(classes: 'h-4 w-4'),
                   ),
-                  a(
-                    href: 'https://www.instagram.com/flutterconfdev/',
-                    target: Target.blank,
-                    attributes: {'rel': 'noopener noreferrer', 'aria-label': 'Instagram de FlutterConf ES'},
-                    classes: 'text-muted-foreground hover:text-primary transition-colors',
-                    [const Instagram(classes: 'h-6 w-6')],
+                  _social(
+                    'https://www.instagram.com/flutterconfdev/',
+                    'Instagram de FlutterConf ES',
+                    const Instagram(classes: 'h-4 w-4'),
                   ),
                 ]),
               ]),
             ]),
-          ]),
-        ]),
+          ],
+        ),
       ]),
       if (_toastTitle != null)
         Toast(
@@ -135,5 +131,16 @@ class _ContactState extends State<Contact> {
           onDismiss: () => setState(() => _toastTitle = null),
         ),
     ]);
+  }
+
+  static Component _social(String href, String label, Component icon) {
+    return a(
+      href: href,
+      target: Target.blank,
+      attributes: {'rel': 'noopener noreferrer', 'aria-label': label},
+      classes:
+          'inline-flex h-9 w-9 items-center justify-center rounded-full border bg-background text-muted-foreground transition hover:border-primary/40 hover:text-primary',
+      [icon],
+    );
   }
 }

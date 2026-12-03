@@ -18,15 +18,26 @@ const Map<String, Object?> translationsEs = {
   'hero': {
     'register': '¡Apúntate aquí!',
     'stayTuned': 'Stay tuned',
+    'registrationOpen': 'Inscripciones abiertas',
+    'sponsorCta': 'Quiero patrocinar',
+    'when': 'Cuándo',
+    'where': 'Dónde',
   },
   'about': {
+    'eyebrow': 'La conferencia',
     'title': '¿Qué es FlutterConf España?',
+    'sinceTitle': 'Desde 2019',
+    'sinceText': 'La primera FlutterConf de Europa',
     'paragraph1':
         'FlutterConf España es la conferencia anual clave en España para profesionales y empresas que lideran el camino con Flutter. Nuestra misión es ser un punto de encuentro para compartir conocimientos, hacer networking y expandir los límites de lo que es posible con esta tecnología.',
     'paragraph2':
         'Esta conferencia está organizada por y para la comunidad, con la colaboración de las comunidades de GDG Marbella, GDG Spain, Flutter Málaga y Flutter Lleida. Siguiendo el éxito de la primera FlutterConf en Europa, celebrada en Marbella en 2019 que reunió a expertos de empresas como InfoJobs, Philips y BBVA, seguimos construyendo una base sólida para la comunidad.',
   },
   'sponsors': {
+    'eyebrow': 'Patrocinio',
+    'callTitle': '¿Quieres ser sponsor?',
+    'callText':
+        'Da visibilidad a tu marca entre estudiantes y profesionales del ecosistema Flutter. En el dossier tienes todos los detalles.',
     'title': 'Nuestros Patrocinadores',
     'subtitle':
         'Gracias a las empresas que apoyan el crecimiento de la comunidad Flutter en España.\nSu compromiso hace posible este evento.',
@@ -37,6 +48,7 @@ const Map<String, Object?> translationsEs = {
     'collaboratorsTitle': 'Colaboradores',
   },
   'info': {
+    'eyebrow': 'Información',
     'title': 'Información y Preguntas Frecuentes',
     'venueTitle': 'Sedes del Evento',
     'codeOfConductTitle': 'Código de Conducta',
@@ -53,6 +65,7 @@ const Map<String, Object?> translationsEs = {
     'faqTitle': 'Preguntas Frecuentes',
   },
   'contact': {
+    'eyebrow': 'Contacto',
     'title': 'Contacta con Nosotros',
     'subtitle':
         '¿Tienes alguna pregunta sobre el evento, patrocinios o quieres colaborar? ¡Nos encantaría saber de ti!',
@@ -66,6 +79,7 @@ const Map<String, Object?> translationsEs = {
     'copyErrorDescription': 'No se pudo copiar el correo electrónico.',
   },
   'pastEvent': {
+    'eyebrow': 'Ediciones anteriores',
     'watchTalks': 'Ver las charlas',
     'viewAlbum': 'Ver álbum oficial',
     'title2019': 'El Origen: FlutterConf 2019',

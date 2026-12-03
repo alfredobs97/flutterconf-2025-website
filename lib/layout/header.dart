@@ -42,6 +42,12 @@ class _HeaderState extends State<Header> {
 
   bool get _isHome => component.path == '/';
 
+  /// The page starts with the dark edition hero (home and past editions rendered by `EditionPage`).
+  bool get _overHero => _isHome || pastEditions.any((e) => !e.hasCustomPage && e.path == component.path);
+
+  /// Transparent header with white text, while it sits over the hero.
+  bool get _onDark => _overHero && !_isScrolled;
+
   /// Registration of the current edition, hidden on past edition pages and while it is closed.
   String? get _registerUrl {
     final isPastEditionPage = pastEditions.any((e) => e.path == component.path);
@@ -51,10 +57,16 @@ class _HeaderState extends State<Header> {
   @override
   void initState() {
     super.initState();
-    _unsubscribeScroll = addScrollListener((y) {
-      final scrolled = y > 10;
-      if (scrolled != _isScrolled) setState(() => _isScrolled = scrolled);
+    _unsubscribeScroll = addScrollListener(_onScroll);
+    // The page may load already scrolled (reload or #anchor): the header must not stay transparent over content.
+    Future<void>.microtask(() {
+      if (mounted) _onScroll(scrollY());
     });
+  }
+
+  void _onScroll(double y) {
+    final scrolled = y > 10;
+    if (scrolled != _isScrolled) setState(() => _isScrolled = scrolled);
   }
 
   @override
@@ -82,7 +94,7 @@ class _HeaderState extends State<Header> {
   Component _editionsMenu(BuildContext context) {
     return DropdownMenu([
       DropdownMenuTrigger(
-        classes: 'inline-flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors',
+        classes: cn(['inline-flex items-center gap-1', _navLinkClasses]),
         [.text(context.t('header.editions')), lucide.ChevronDown(classes: 'h-4 w-4')],
       ),
       DropdownMenuContent([
@@ -97,6 +109,10 @@ class _HeaderState extends State<Header> {
       ]),
     ]);
   }
+
+  String get _navLinkClasses => _onDark
+      ? 'text-sm font-medium text-white/85 transition-colors hover:text-white'
+      : 'text-sm font-medium transition-colors hover:text-primary';
 
   Component _logo(BuildContext context) {
     return .fragment([
@@ -119,18 +135,15 @@ class _HeaderState extends State<Header> {
       header(
         classes: cn([
           'sticky top-0 z-50 w-full transition-all duration-300',
-          _isScrolled ? 'bg-background/80 backdrop-blur-sm border-b' : 'bg-transparent',
+          _isScrolled ? 'bg-background/80 backdrop-blur-md border-b' : 'bg-transparent',
+          if (_onDark) 'text-white',
         ]),
         [
           div(classes: 'container mx-auto flex h-20 items-center justify-between px-4 md:px-6', [
             a(href: '/', classes: 'flex items-center gap-2 font-bold text-lg', [_logo(context)]),
             nav(classes: 'hidden items-center gap-6 md:flex', [
               for (final link in _navLinks)
-                a(
-                  href: _linkHref(link.href),
-                  classes: 'text-sm font-medium hover:text-primary transition-colors',
-                  [.text(context.t(link.labelKey))],
-                ),
+                a(href: _linkHref(link.href), classes: _navLinkClasses, [.text(context.t(link.labelKey))]),
               _editionsMenu(context),
             ]),
             div(classes: 'flex items-center gap-4', [
@@ -146,7 +159,10 @@ class _HeaderState extends State<Header> {
               Button(
                 variant: ButtonVariant.outline,
                 size: ButtonSize.icon,
-                classes: 'md:hidden',
+                classes: cn([
+                  'md:hidden',
+                  if (_onDark) 'border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white',
+                ]),
                 onClick: () => setState(() => _menuOpen = true),
                 [
                   lucide.Menu(classes: 'h-6 w-6'),

@@ -2,9 +2,16 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 
-import '../components/ui/button.dart';
+import '../components/section_heading.dart';
 import '../editions/edition.dart';
 import '../l10n/locale.dart';
+
+const _primaryButton =
+    'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90';
+const _outlineButton =
+    'inline-flex h-11 items-center justify-center gap-2 rounded-full border bg-background px-6 text-sm font-semibold transition hover:border-primary/40 hover:text-primary';
+const _textLink =
+    'inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline';
 
 /// Featured block of the latest past [edition] (shown on the home page) plus the 2019 origin story.
 class PastEvent extends StatelessComponent {
@@ -25,83 +32,80 @@ class PastEvent extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final talksUrl = edition.talksUrl;
-    final outline = buttonClasses(size: ButtonSize.lg, variant: ButtonVariant.outline, className: 'font-semibold');
-    return section(id: 'past-event', classes: 'py-16', [
+    return section(id: 'past-event', classes: 'bg-secondary/70', [
       div(classes: 'container mx-auto px-4 md:px-6', [
+        SectionHeading(
+          eyebrow: context.t('pastEvent.eyebrow'),
+          title: '${context.t('site.name')} ${edition.year}',
+          subtitle: context.t(edition.k('recap.subtitle')),
+          href: '/#past-event',
+        ),
         // Latest past edition - Featured
-        div(classes: 'mb-20', [
-          div(classes: 'text-center mb-12', [
-            h2(classes: 'text-4xl font-headline font-bold tracking-tight sm:text-5xl mb-4', [
-              a(href: '/#past-event', classes: 'hover:text-primary transition-colors', [
-                .text('${context.t('site.name')} ${edition.year}'),
-              ]),
-            ]),
-            p(classes: 'text-xl text-muted-foreground max-w-2xl mx-auto', [
-              .text(context.t(edition.k('recap.subtitle'))),
-            ]),
-          ]),
-          div(
-            classes:
-                'grid md:grid-cols-2 gap-8 items-center bg-gradient-to-br from-primary/5 to-accent/5 p-8 rounded-2xl border border-primary/10',
-            [
-              div(classes: 'space-y-6', [
-                div(classes: 'space-y-4', [
-                  h3(classes: 'text-2xl font-bold', [.text(context.t(edition.k('recap.title')))]),
-                  p(classes: 'text-muted-foreground text-lg', [.text(context.t(edition.k('recap.description')))]),
-                ]),
-                div(classes: 'flex flex-wrap gap-4', [
-                  if (talksUrl != null)
-                    _externalLink(
-                      talksUrl,
-                      buttonClasses(size: ButtonSize.lg, className: 'bg-primary hover:bg-primary/90 font-semibold'),
-                      [
-                        .text('${context.t('pastEvent.watchTalks')} '),
-                        lucide.ArrowRight(classes: 'ml-2 h-5 w-5'),
-                      ],
-                    ),
-                  a(href: edition.path, classes: outline, [
-                    .text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${edition.year}')),
-                  ]),
-                  for (final album in edition.albums)
-                    _externalLink(album.url, outline, [
-                      lucide.Camera(classes: 'mr-2 h-5 w-5'),
-                      .text(context.t(album.labelKey)),
-                    ]),
-                ]),
-              ]),
-              div(classes: 'relative h-80 rounded-xl overflow-hidden shadow-2xl', [
-                img(
-                  src: edition.coverImage ?? edition.heroImage,
-                  alt: edition.title,
-                  classes: 'absolute inset-0 h-full w-full object-cover',
-                ),
-              ]),
-            ],
-          ),
-        ]),
-        // 2019 Edition - Origin Story
-        div(classes: 'grid md:grid-cols-2 gap-12 items-center', [
-          div(classes: 'relative h-96 rounded-xl overflow-hidden shadow-xl', [
+        div(classes: 'mt-12 grid overflow-hidden rounded-3xl border bg-card shadow-sm lg:grid-cols-2', [
+          div(classes: 'relative min-h-72 sm:min-h-96', [
             img(
-              src: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1753554068/48952580842_785e732a06_c_mcnurg.jpg',
-              alt: 'FlutterConf España 2019',
+              src: edition.coverImage ?? edition.heroImage,
+              alt: edition.title,
               classes: 'absolute inset-0 h-full w-full object-cover',
             ),
           ]),
-          div(classes: 'space-y-4', [
-            h2(classes: 'text-3xl font-headline font-bold tracking-tight sm:text-4xl', [
+          div(classes: 'flex flex-col justify-center gap-6 p-8 md:p-12', [
+            h3(classes: 'font-headline text-2xl font-bold tracking-tight md:text-3xl', [
+              .text(context.t(edition.k('recap.title'))),
+            ]),
+            p(classes: 'text-lg leading-relaxed text-muted-foreground', [
+              .text(context.t(edition.k('recap.description'))),
+            ]),
+            div(classes: 'flex flex-wrap gap-3', [
+              if (talksUrl != null)
+                _externalLink(talksUrl, _primaryButton, [
+                  lucide.Play(classes: 'h-4 w-4'),
+                  .text(context.t('pastEvent.watchTalks')),
+                ]),
+              a(href: edition.path, classes: _outlineButton, [
+                .text(context.t('pastEvent.viewEdition').replaceAll('{year}', '${edition.year}')),
+                lucide.ArrowRight(classes: 'h-4 w-4'),
+              ]),
+            ]),
+            if (edition.albums.isNotEmpty)
+              div(classes: 'flex flex-col gap-3 border-t pt-6 sm:flex-row sm:flex-wrap sm:gap-x-8', [
+                for (final album in edition.albums)
+                  _externalLink(album.url, _textLink, [
+                    lucide.Camera(classes: 'h-4 w-4'),
+                    .text(context.t(album.labelKey)),
+                    lucide.ArrowUpRight(classes: 'h-3.5 w-3.5'),
+                  ]),
+              ]),
+          ]),
+        ]),
+        // 2019 Edition - Origin Story
+        div(classes: 'mt-16 grid items-center gap-8 md:grid-cols-5 md:gap-12', [
+          div(classes: 'relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lg md:col-span-2', [
+            img(
+              src: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1753554068/48952580842_785e732a06_c_mcnurg.jpg',
+              alt: 'FlutterConf España 2019',
+              classes: 'h-full w-full object-cover',
+            ),
+          ]),
+          div(classes: 'space-y-4 md:col-span-3', [
+            span(
+              classes:
+                  'inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary',
+              [.text('2019')],
+            ),
+            h3(classes: 'font-headline text-2xl font-bold tracking-tight sm:text-3xl', [
               .text(context.t('pastEvent.title2019')),
             ]),
-            p(classes: 'text-muted-foreground text-lg', [.text(context.t('pastEvent.description2019Part1'))]),
-            p(classes: 'text-muted-foreground text-lg', [.text(context.t('pastEvent.description2019Part2'))]),
-            a(
-              href: '/about-us',
-              classes: buttonClasses(variant: ButtonVariant.outline),
-              [
-                .text('${context.t('pastEvent.learnMore')} '),
-                lucide.ArrowRight(classes: 'ml-2 h-4 w-4'),
-              ],
-            ),
+            p(classes: 'text-lg leading-relaxed text-muted-foreground', [
+              .text(context.t('pastEvent.description2019Part1')),
+            ]),
+            p(classes: 'text-lg leading-relaxed text-muted-foreground', [
+              .text(context.t('pastEvent.description2019Part2')),
+            ]),
+            a(href: '/about-us', classes: _textLink, [
+              .text(context.t('pastEvent.learnMore')),
+              lucide.ArrowRight(classes: 'h-4 w-4'),
+            ]),
           ]),
         ]),
       ]),

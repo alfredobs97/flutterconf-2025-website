@@ -2,6 +2,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_lucide/jaspr_lucide.dart' as lucide;
 
+import '../components/section_heading.dart';
 import '../components/ui/badge.dart';
 import '../components/ui/card.dart';
 import '../components/ui/tabs.dart';
@@ -35,28 +36,14 @@ class Agenda extends StatelessComponent {
     ];
 
     return section(id: 'agenda', classes: 'container mx-auto px-4 py-20 scroll-mt-20', [
-      div(classes: 'mb-16 text-center', [
-        Badge(variant: BadgeVariant.outline, classes: 'mb-4 border-primary/30 text-primary', [
-          .text(context.t('agenda.title')),
-        ]),
-        div([
-          a(
-            href: '${pagePathOf(edition)}#agenda',
-            classes: 'group inline-flex items-center justify-center gap-2 mb-4 transition-all hover:opacity-80',
-            [
-              h2(classes: 'text-4xl md:text-5xl font-bold tracking-tight', [
-                .text('Agenda '),
-                span(classes: 'text-primary', [.text('FlutterConf ${edition.year}')]),
-              ]),
-              lucide.Link(
-                classes: 'w-6 h-6 md:w-8 md:h-8 opacity-0 group-hover:opacity-50 transition-opacity text-foreground',
-              ),
-            ],
-          ),
-        ]),
-        p(classes: 'text-muted-foreground max-w-2xl mx-auto text-lg', [
-          .text(context.t(edition.k('agenda.subtitle'))),
-        ]),
+      div(classes: 'mb-12 md:mb-16', [
+        SectionHeading(
+          eyebrow: context.t('agenda.title'),
+          title: 'Agenda FlutterConf ${edition.year}',
+          subtitle: context.t(edition.k('agenda.subtitle')),
+          href: '${pagePathOf(edition)}#agenda',
+          centered: true,
+        ),
       ]),
       Tabs(defaultValue: tracks.first.id, classes: 'w-full max-w-4xl mx-auto', [
         TabsList(classes: 'flex w-full mb-8 sm:mb-12 h-auto p-1 bg-muted/50 backdrop-blur-sm border border-border/50', [
