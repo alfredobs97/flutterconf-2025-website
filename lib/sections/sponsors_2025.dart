@@ -166,8 +166,11 @@ class Sponsors2025 extends StatelessComponent {
                 href: dossier.url,
                 target: Target.blank,
                 attributes: {'rel': 'noopener noreferrer'},
-                onClick: switch (dossier.gtagEvent) {
-                  final event? => () => gtagEvent(event, {'edition': currentEdition.year}),
+                // `events`, not `onClick`: Jaspr's `onClick` on an <a> calls preventDefault and the link would not open.
+                events: switch (dossier.gtagEvent) {
+                  final event? => {
+                    'click': (_) => gtagEvent(event, {'edition': currentEdition.year}),
+                  },
                   null => null,
                 },
                 classes: buttonClasses(size: .lg),

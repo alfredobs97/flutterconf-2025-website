@@ -154,7 +154,12 @@ class SponsorsSection extends StatelessComponent {
       href: dossier.url,
       target: Target.blank,
       attributes: {'rel': 'noopener noreferrer'},
-      onClick: event == null ? null : () => gtagEvent(event, {'edition': edition.year}),
+      // `events`, not `onClick`: Jaspr's `onClick` on an <a> calls preventDefault and the link would not open.
+      events: event == null
+          ? null
+          : {
+              'click': (_) => gtagEvent(event, {'edition': edition.year}),
+            },
       classes: primary ? _primaryDossier : _secondaryDossier,
       [
         .text(context.t(dossier.labelKey)),
