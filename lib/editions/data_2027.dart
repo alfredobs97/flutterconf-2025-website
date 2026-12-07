@@ -12,4 +12,18 @@ const edition2027 = Edition(
       gtagEvent: 'c4_sponsors_dossier_en',
     ),
   ],
+  sponsorTiers: [
+    (
+      titleKey: 'sponsors.platinumSponsors',
+      size: SponsorTierSize.platinum,
+      sponsors: [
+        (
+          name: 'Flutter',
+          logoUrl:
+              'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Google-flutter-logo.svg/1280px-Google-flutter-logo.svg.png',
+          website: 'https://flutter.dev',
+        ),
+      ],
+    ),
+  ],
 );

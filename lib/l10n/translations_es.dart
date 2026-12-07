@@ -419,9 +419,8 @@ const Map<String, Object?> translationsEs = {
           'Muy pronto anunciaremos la fecha exacta, la sede y el call for speakers. ¡Síguenos en redes para no perderte nada!',
     },
     'sponsors': {
-      'title': '¿Quieres patrocinar FlutterConf España 2027?',
-      'subtitle':
-          'Ayúdanos a hacer crecer la comunidad Flutter en España y da visibilidad a tu marca entre estudiantes y profesionales del ecosistema.\nEn el dossier tienes todos los detalles.',
+      'title': 'Nuestros Sponsors',
+      'subtitle': 'Gracias a quienes apoyan y hacen posible FlutterConf 2027.',
     },
     'info': {
       'faq': [

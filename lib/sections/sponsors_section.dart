@@ -113,7 +113,7 @@ class SponsorsSection extends StatelessComponent {
     required String text,
     required bool belowTiers,
   }) {
-    const titleClasses = 'mt-3 font-headline text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl';
+    const titleClasses = 'font-headline text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl';
     final heading = <Component>[.text(title)];
     return div(
       classes: cn([
@@ -130,15 +130,17 @@ class SponsorsSection extends StatelessComponent {
         ),
         div(classes: 'grid items-center gap-10 lg:grid-cols-[1.5fr_1fr]', [
           div([
-            p(classes: 'text-sm font-semibold uppercase tracking-[0.2em] text-sky-200', [
-              .text(context.t('sponsors.eyebrow')),
-            ]),
+            // Below the tiers the section heading already shows the eyebrow.
             if (belowTiers)
               h3(classes: titleClasses, heading)
-            else
-              h2(classes: titleClasses, [
+            else ...[
+              p(classes: 'text-sm font-semibold uppercase tracking-[0.2em] text-sky-200', [
+                .text(context.t('sponsors.eyebrow')),
+              ]),
+              h2(classes: 'mt-3 $titleClasses', [
                 a(href: '${pagePathOf(edition)}#sponsors', classes: 'transition-colors hover:text-sky-100', heading),
               ]),
+            ],
             p(classes: 'mt-5 max-w-2xl whitespace-pre-line text-lg text-primary-foreground/80', [.text(text)]),
           ]),
           div(classes: 'flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end', [
