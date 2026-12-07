@@ -105,7 +105,7 @@ class PastEvent extends StatelessComponent {
           div(classes: 'relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lg md:col-span-2', [
             img(
               src: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1753554068/48952580842_785e732a06_c_mcnurg.jpg',
-              alt: 'FlutterConf España 2019',
+              alt: 'FlutterConf 2019',
               classes: 'h-full w-full object-cover',
             ),
           ]),

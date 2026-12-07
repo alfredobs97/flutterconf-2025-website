@@ -107,19 +107,19 @@ class _ContactState extends State<Contact> {
                   _social(
                     'x',
                     'https://x.com/flutterconfes',
-                    'Twitter de FlutterConf ES',
+                    'Twitter de FlutterConf',
                     const Twitter(classes: 'h-4 w-4'),
                   ),
                   _social(
                     'linkedin',
                     'https://www.linkedin.com/company/flutterconf-es',
-                    'LinkedIn de FlutterConf ES',
+                    'LinkedIn de FlutterConf',
                     const Linkedin(classes: 'h-4 w-4'),
                   ),
                   _social(
                     'instagram',
                     'https://www.instagram.com/flutterconfdev/',
-                    'Instagram de FlutterConf ES',
+                    'Instagram de FlutterConf',
                     const Instagram(classes: 'h-4 w-4'),
                   ),
                 ]),

@@ -77,6 +77,7 @@ Components run on the server during pre-rendering and in the browser after hydra
 - Pre-rendered HTML is always Spanish. After hydration, `LocaleProvider` picks the language from `?lang=` first, then the `user_lang` cookie, then `navigator.language`, and finally falls back to `es`.
 - Content in `lib/data/` and `lib/editions/data_*.dart` is deliberately left untranslated: speakers, bios, talk titles, venue names and sponsors. The exception is the agenda session descriptions, which are translation keys (`descriptionKey`, e.g. `edition2026.agenda.sessions.ivannaDesc`).
 - Edition-specific texts live in an `edition<year>` block at the end of each translation file. Texts shared by every edition stay at the top level (`site.name`, `hero.register`, `agenda.badges`, `sponsors.*`, the `info.codeOfConduct*` keys).
+- The conference is called just **FlutterConf** everywhere (`site.name`, `Edition.title`, texts, alt and aria labels). "FlutterConf España" / "FlutterConf Spain" appears only as the hero title (`hero.title`, and `hero2025.title` on `/2025`), and the header logo reads "FlutterConf ES".
 
 ### UI components and styling
 

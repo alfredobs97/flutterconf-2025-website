@@ -1,7 +1,7 @@
 // GENERATED once from public/locales/en/common.json
 const Map<String, Object?> translationsEn = {
   'site': {
-    'name': 'FlutterConf Spain',
+    'name': 'FlutterConf',
   },
   'header': {
     'about': 'About',
@@ -16,6 +16,7 @@ const Map<String, Object?> translationsEn = {
     'edition': '{year} Edition',
   },
   'hero': {
+    'title': 'FlutterConf Spain',
     'register': 'Register here!',
     'stayTuned': 'Stay tuned',
     'registrationOpen': 'Registration open',
@@ -25,11 +26,11 @@ const Map<String, Object?> translationsEn = {
   },
   'about': {
     'eyebrow': 'The conference',
-    'title': 'What is FlutterConf Spain?',
+    'title': 'What is FlutterConf?',
     'sinceTitle': 'Since 2019',
     'sinceText': 'The first FlutterConf in Europe',
     'paragraph1':
-        'FlutterConf Spain is the key annual conference in Spain for professionals and companies leading the way with Flutter. Our mission is to be a meeting point to share knowledge, network, and push the boundaries of what is possible with this technology.',
+        'FlutterConf is the key annual conference in Spain for professionals and companies leading the way with Flutter. Our mission is to be a meeting point to share knowledge, network, and push the boundaries of what is possible with this technology.',
     'paragraph2':
         'This conference is organized by and for the community, with the collaboration of the GDG Marbella, GDG Spain, Flutter Málaga, and Flutter Lleida communities. Following the success of the first FlutterConf in Europe, held in Marbella in 2019 which brought together experts from companies like InfoJobs, Philips, and BBVA, we continue building a solid foundation for the community.',
   },
@@ -120,7 +121,7 @@ const Map<String, Object?> translationsEn = {
     'photoAlbum2023': '2023 Photo Album',
     'section2025Title': '2025: A Milestone in the Flutter Community in Spain',
     'section2025Para1':
-        'The 2025 edition of FlutterConf Spain was held at a new location: the E.T.S. de Ingeniería de Telecomunicación at UMA. This event marked a milestone with the participation of more than 250 attendees and high-level talks covering the latest news in Flutter and Dart.',
+        'The 2025 edition of FlutterConf was held at a new location: the E.T.S. de Ingeniería de Telecomunicación at UMA. This event marked a milestone with the participation of more than 250 attendees and high-level talks covering the latest news in Flutter and Dart.',
     'section2025Para2':
         'We had 8 international speakers who offered content in both Spanish and English, enriching the experience of all our participants. We were joined by many students from schools throughout the province, demonstrating FlutterConf\'s strong connection with the student community.',
     'section2025Para3':
@@ -150,7 +151,7 @@ const Map<String, Object?> translationsEn = {
   },
   'sponsors2025': {
     'title': 'Our Sponsors',
-    'subtitle': 'Thanks to the companies, collaborators and communities that made FlutterConf Spain 2025 possible.',
+    'subtitle': 'Thanks to the companies, collaborators and communities that made FlutterConf 2025 possible.',
     'sponsorsTitle': 'Sponsors',
     'collaboratorsTitle': 'Collaborators',
     'becomeCollaborator': 'Want your brand to appear here? We are looking for collaborators!',
@@ -207,7 +208,7 @@ const Map<String, Object?> translationsEn = {
       {
         'question': 'Who organizes the event?',
         'answer':
-            'FlutterConf Spain is organized by GDG Marbella, GDG Spain, Flutter Lleida, and Flutter Málaga. We are a group of non-profit communities dedicated to growing the tech community. We have the support of volunteers from the Flutter community throughout Spain.',
+            'FlutterConf is organized by GDG Marbella, GDG Spain, Flutter Lleida, and Flutter Málaga. We are a group of non-profit communities dedicated to growing the tech community. We have the support of volunteers from the Flutter community throughout Spain.',
       },
     ],
   },
@@ -220,10 +221,10 @@ const Map<String, Object?> translationsEn = {
     },
   },
   'codeOfConduct': {
-    'title': 'FlutterConf Spain Code of Conduct',
+    'title': 'FlutterConf Code of Conduct',
     'missionTitle': 'Our Mission',
     'missionText':
-        'At FlutterConf Spain, our goal is to create an inclusive, professional, and safe meeting space for the entire tech community. We want every attendee, speaker, sponsor, and volunteer to enjoy the event in an environment free from harassment, where respect, collaboration, and mutual learning prevail. This code of conduct reflects our commitment to that mission and applies to all event spaces, both physical and digital (talks, workshops, break areas, social media, and official communication channels).',
+        'At FlutterConf, our goal is to create an inclusive, professional, and safe meeting space for the entire tech community. We want every attendee, speaker, sponsor, and volunteer to enjoy the event in an environment free from harassment, where respect, collaboration, and mutual learning prevail. This code of conduct reflects our commitment to that mission and applies to all event spaces, both physical and digital (talks, workshops, break areas, social media, and official communication channels).',
     'expectedBehaviorTitle': 'Expected Behavior',
     'expectedBehaviorText':
         'To ensure a positive environment for everyone, we expect our community members to behave in the following way:',
@@ -248,7 +249,7 @@ const Map<String, Object?> translationsEn = {
       'Inappropriate physical contact and unwanted sexual attention.',
       'Inciting any of the above behaviors.',
     ],
-    'unacceptableBehaviorFooter': 'This type of conduct has no place at FlutterConf Spain.',
+    'unacceptableBehaviorFooter': 'This type of conduct has no place at FlutterConf.',
     'reportingTitle': 'How to Report an Incident?',
     'reportingText1':
         'If you feel unsafe, witness a violation of this code of conduct, or have any other concerns, please contact an event organizer immediately. Organizers will be easily identifiable by their t-shirt or badge.',
@@ -265,12 +266,12 @@ const Map<String, Object?> translationsEn = {
     'consequencesText2':
         'The organizing team reserves the right to take any action they deem appropriate, including verbal warning, expulsion from the event without refund, or banning from future events. In serious cases, we will contact local authorities.',
     'consequencesText3':
-        'This Code of Conduct is based on the guidelines of the GDG community and other reference tech events. Our goal is for everyone participating in FlutterConf Spain to feel welcome and safe.',
+        'This Code of Conduct is based on the guidelines of the GDG community and other reference tech events. Our goal is for everyone participating in FlutterConf to feel welcome and safe.',
   },
   'community': {
     'title': 'FlutterConf: From the community, for the community',
     'description1':
-        'FlutterConf Spain is born from the effort and passion of the community itself. Organized by GDG Marbella with the invaluable collaboration of Flutter groups and GDGs from all over Spain, we want that collaborative spirit to be not only the foundation but the heart of the conference. Therefore, the afternoon of the first day is dedicated to what matters most to us: connecting, sharing ideas, strengthening ties, and ultimately, strengthening each other.',
+        'FlutterConf is born from the effort and passion of the community itself. Organized by GDG Marbella with the invaluable collaboration of Flutter groups and GDGs from all over Spain, we want that collaborative spirit to be not only the foundation but the heart of the conference. Therefore, the afternoon of the first day is dedicated to what matters most to us: connecting, sharing ideas, strengthening ties, and ultimately, strengthening each other.',
     'description2':
         'Do you want to get to know the communities that move the ecosystem better? Do you wonder how others can help your local group grow or how you can start your own? This second part of the conference is the ideal place to forge those connections, learn from the experience of other leaders, and discover new collaboration opportunities.',
     'representativesTitle': 'Community Representatives',
@@ -298,7 +299,7 @@ const Map<String, Object?> translationsEn = {
     'codeOfConduct': 'Code of Conduct',
     'contact': 'Contact',
     'connect': 'Connect',
-    'copyright': '© {year} FlutterConf Spain. All rights reserved.',
+    'copyright': '© {year} FlutterConf. All rights reserved.',
     'editions': 'Editions',
   },
   'edition2026': {
@@ -335,12 +336,12 @@ const Map<String, Object?> translationsEn = {
         {
           'question': 'Who organized the event?',
           'answer':
-              'FlutterConf Spain 2026 was organized by GDG Marbella, GDG Spain, Flutter Lleida and Flutter Málaga, non-profit communities, with the support of volunteers from the Flutter community all over Spain.',
+              'FlutterConf 2026 was organized by GDG Marbella, GDG Spain, Flutter Lleida and Flutter Málaga, non-profit communities, with the support of volunteers from the Flutter community all over Spain.',
         },
         {
           'question': 'Will there be another edition?',
           'answer':
-              'Yes! FlutterConf Spain 2027 will take place in May 2027 in Málaga. You will find all the information on the home page.',
+              'Yes! FlutterConf 2027 will take place in May 2027 in Málaga. You will find all the information on the home page.',
         },
       ],
     },
@@ -423,7 +424,7 @@ const Map<String, Object?> translationsEn = {
     'info': {
       'faq': [
         {
-          'question': 'When and where will FlutterConf Spain 2027 take place?',
+          'question': 'When and where will FlutterConf 2027 take place?',
           'answer':
               'It will take place in May 2027 in Málaga. We will announce the exact date and the venue very soon on our social media.',
         },
@@ -440,7 +441,7 @@ const Map<String, Object?> translationsEn = {
         {
           'question': 'Who organizes the event?',
           'answer':
-              'FlutterConf Spain is organized by GDG Marbella, GDG Spain, Flutter Lleida, and Flutter Málaga. We are a group of non-profit communities dedicated to growing the tech community. We have the support of volunteers from the Flutter community throughout Spain.',
+              'FlutterConf is organized by GDG Marbella, GDG Spain, Flutter Lleida, and Flutter Málaga. We are a group of non-profit communities dedicated to growing the tech community. We have the support of volunteers from the Flutter community throughout Spain.',
         },
         {
           'question': 'Can I watch the talks of previous editions?',

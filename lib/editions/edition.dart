@@ -1,4 +1,4 @@
-/// A FlutterConf España edition described as data.
+/// A FlutterConf edition described as data.
 ///
 /// Sections receive an [Edition] and read its texts from the `edition<year>` block of the
 /// translation files through [Edition.k], e.g. `context.t(edition.k('hero.date'))`.
@@ -66,8 +66,8 @@ class Edition {
   /// The edition has its own hand-written page (only 2025) instead of `EditionPage`.
   final bool hasCustomPage;
 
-  /// Page title, e.g. `FlutterConf España 2027`.
-  String get title => 'FlutterConf España $year';
+  /// Page title, e.g. `FlutterConf 2027`.
+  String get title => 'FlutterConf $year';
 
   /// Archive route of the edition, e.g. `/2026`.
   String get path => '/$year';

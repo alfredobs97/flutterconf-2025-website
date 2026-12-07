@@ -1,4 +1,4 @@
-/// All FlutterConf España editions with their own data, and which one is the current one.
+/// All FlutterConf editions with their own data, and which one is the current one.
 ///
 /// To open a new edition: add `data_<year>.dart` plus its `edition<year>` translation block,
 /// list it in [editions], point [currentEdition] to it and mark the previous one as past.

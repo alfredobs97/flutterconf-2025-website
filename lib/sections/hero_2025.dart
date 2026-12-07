@@ -58,7 +58,7 @@ class Hero2025 extends StatelessComponent {
                     target: Target.blank,
 
                     classes: 'hover:text-accent transition-colors',
-                    attributes: {'rel': 'noopener noreferrer', 'aria-label': 'Twitter de FlutterConf ES'},
+                    attributes: {'rel': 'noopener noreferrer', 'aria-label': 'Twitter de FlutterConf'},
                     [const Twitter(classes: 'h-6 w-6')],
                   ),
                   a(
@@ -66,7 +66,7 @@ class Hero2025 extends StatelessComponent {
                     target: Target.blank,
 
                     classes: 'hover:text-accent transition-colors',
-                    attributes: {'rel': 'noopener noreferrer', 'aria-label': 'LinkedIn de FlutterConf ES'},
+                    attributes: {'rel': 'noopener noreferrer', 'aria-label': 'LinkedIn de FlutterConf'},
                     [const Linkedin(classes: 'h-6 w-6')],
                   ),
                   a(
@@ -74,7 +74,7 @@ class Hero2025 extends StatelessComponent {
                     target: Target.blank,
 
                     classes: 'hover:text-accent transition-colors',
-                    attributes: {'rel': 'noopener noreferrer', 'aria-label': 'Instagram de FlutterConf ES'},
+                    attributes: {'rel': 'noopener noreferrer', 'aria-label': 'Instagram de FlutterConf'},
                     [const Instagram(classes: 'h-6 w-6')],
                   ),
                 ]),

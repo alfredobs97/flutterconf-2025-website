@@ -1,7 +1,7 @@
 // GENERATED once from public/locales/es/common.json
 const Map<String, Object?> translationsEs = {
   'site': {
-    'name': 'FlutterConf España',
+    'name': 'FlutterConf',
   },
   'header': {
     'about': 'Acerca de',
@@ -16,6 +16,7 @@ const Map<String, Object?> translationsEs = {
     'edition': 'Edición {year}',
   },
   'hero': {
+    'title': 'FlutterConf España',
     'register': '¡Apúntate aquí!',
     'stayTuned': 'Stay tuned',
     'registrationOpen': 'Inscripciones abiertas',
@@ -25,11 +26,11 @@ const Map<String, Object?> translationsEs = {
   },
   'about': {
     'eyebrow': 'La conferencia',
-    'title': '¿Qué es FlutterConf España?',
+    'title': '¿Qué es FlutterConf?',
     'sinceTitle': 'Desde 2019',
     'sinceText': 'La primera FlutterConf de Europa',
     'paragraph1':
-        'FlutterConf España es la conferencia anual clave en España para profesionales y empresas que lideran el camino con Flutter. Nuestra misión es ser un punto de encuentro para compartir conocimientos, hacer networking y expandir los límites de lo que es posible con esta tecnología.',
+        'FlutterConf es la conferencia anual clave en España para profesionales y empresas que lideran el camino con Flutter. Nuestra misión es ser un punto de encuentro para compartir conocimientos, hacer networking y expandir los límites de lo que es posible con esta tecnología.',
     'paragraph2':
         'Esta conferencia está organizada por y para la comunidad, con la colaboración de las comunidades de GDG Marbella, GDG Spain, Flutter Málaga y Flutter Lleida. Siguiendo el éxito de la primera FlutterConf en Europa, celebrada en Marbella en 2019 que reunió a expertos de empresas como InfoJobs, Philips y BBVA, seguimos construyendo una base sólida para la comunidad.',
   },
@@ -120,7 +121,7 @@ const Map<String, Object?> translationsEs = {
     'photoAlbum2023': 'Álbum de fotos 2023',
     'section2025Title': '2025: Un Hito en la Comunidad Flutter en España',
     'section2025Para1':
-        'La edición de 2025 de FlutterConf España se celebró en un nuevo lugar: la E.T.S. de Ingeniería de Telecomunicación de la UMA. Este evento marcó un hito con la participación de más de 250 asistentes y charlas de alto nivel que cubrieron las últimas novedades en Flutter y Dart.',
+        'La edición de 2025 de FlutterConf se celebró en un nuevo lugar: la E.T.S. de Ingeniería de Telecomunicación de la UMA. Este evento marcó un hito con la participación de más de 250 asistentes y charlas de alto nivel que cubrieron las últimas novedades en Flutter y Dart.',
     'section2025Para2':
         'Contamos con 8 ponentes internacionales que ofrecieron contenido tanto en español como en inglés, enriqueciendo la experiencia de todos nuestros participantes. Nos acompañaron muchos estudiantes de centros de toda la provincia, demostrando la fuerte conexión de FlutterConf con la comunidad estudiantil.',
     'section2025Para3':
@@ -150,7 +151,7 @@ const Map<String, Object?> translationsEs = {
   },
   'sponsors2025': {
     'title': 'Nuestros Sponsors',
-    'subtitle': 'Gracias a las empresas, colaboradores y comunidades que hicieron posible FlutterConf España 2025.',
+    'subtitle': 'Gracias a las empresas, colaboradores y comunidades que hicieron posible FlutterConf 2025.',
     'sponsorsTitle': 'Sponsors',
     'collaboratorsTitle': 'Colaboradores',
     'becomeCollaborator': '¿Quieres que tu marca aparezca aquí? ¡Estamos buscando colaboradores!',
@@ -208,7 +209,7 @@ const Map<String, Object?> translationsEs = {
       {
         'question': '¿Quién organiza el evento?',
         'answer':
-            'FlutterConf España está organizado por GDG Marbella, GDG Spain, Flutter Lleida y Flutter Málaga, somos una agrupación de comunidades sin ánimo de lucro dedicado a hacer crecer la comunidad tecnológica. Contamos con el apoyo de voluntarios de la comunidad Flutter de toda España.',
+            'FlutterConf está organizado por GDG Marbella, GDG Spain, Flutter Lleida y Flutter Málaga, somos una agrupación de comunidades sin ánimo de lucro dedicado a hacer crecer la comunidad tecnológica. Contamos con el apoyo de voluntarios de la comunidad Flutter de toda España.',
       },
     ],
   },
@@ -221,10 +222,10 @@ const Map<String, Object?> translationsEs = {
     },
   },
   'codeOfConduct': {
-    'title': 'Código de Conducta de FlutterConf España',
+    'title': 'Código de Conducta de FlutterConf',
     'missionTitle': 'Nuestra Misión',
     'missionText':
-        'En FlutterConf España, nuestro objetivo es crear un espacio de encuentro inclusivo, profesional y seguro para toda la comunidad tecnológica. Queremos que cada asistente, ponente, patrocinador y voluntario disfrute del evento en un entorno libre de acoso, donde prime el respeto, la colaboración y el aprendizaje mutuo. Este código de conducta refleja nuestro compromiso con esa misión y se aplica a todos los espacios del evento, tanto físicos como digitales (charlas, talleres, zonas de descanso, redes sociales y canales de comunicación oficiales).',
+        'En FlutterConf, nuestro objetivo es crear un espacio de encuentro inclusivo, profesional y seguro para toda la comunidad tecnológica. Queremos que cada asistente, ponente, patrocinador y voluntario disfrute del evento en un entorno libre de acoso, donde prime el respeto, la colaboración y el aprendizaje mutuo. Este código de conducta refleja nuestro compromiso con esa misión y se aplica a todos los espacios del evento, tanto físicos como digitales (charlas, talleres, zonas de descanso, redes sociales y canales de comunicación oficiales).',
     'expectedBehaviorTitle': 'Comportamiento Esperado',
     'expectedBehaviorText':
         'Para garantizar un ambiente positivo para todos, esperamos que los miembros de nuestra comunidad se comporten de la siguiente manera:',
@@ -249,7 +250,7 @@ const Map<String, Object?> translationsEs = {
       'Contacto físico inapropiado y atención sexual no deseada.',
       'Incitar a cualquiera de los comportamientos anteriores.',
     ],
-    'unacceptableBehaviorFooter': 'Este tipo de conductas no tienen cabida en FlutterConf España.',
+    'unacceptableBehaviorFooter': 'Este tipo de conductas no tienen cabida en FlutterConf.',
     'reportingTitle': '¿Cómo Reportar una Incidencia?',
     'reportingText1':
         'Si te sientes inseguro/a, eres testigo de una violación de este código de conducta, o tienes cualquier otra preocupación, por favor, contacta inmediatamente con un miembro de la organización del evento. Los organizadores serán fácilmente identificables por su camiseta o credencial.',
@@ -268,12 +269,12 @@ const Map<String, Object?> translationsEs = {
     'consequencesText2':
         'El equipo de organización se reserva el derecho de tomar las medidas que considere apropiadas, incluyendo la advertencia verbal, la expulsión del evento sin reembolso, o la prohibición de asistir a futuros eventos. En casos graves, nos pondremos en contacto con las autoridades locales.',
     'consequencesText3':
-        'Este Código de Conducta se basa en las directrices de la comunidad GDG y otros eventos tecnológicos de referencia. Nuestro objetivo es que todos los que participen en FlutterConf España se sientan bienvenidos y seguros.',
+        'Este Código de Conducta se basa en las directrices de la comunidad GDG y otros eventos tecnológicos de referencia. Nuestro objetivo es que todos los que participen en FlutterConf se sientan bienvenidos y seguros.',
   },
   'community': {
     'title': 'FlutterConf: Desde la comunidad, para la comunidad',
     'description1':
-        'FlutterConf España nace del esfuerzo y la pasión de la propia comunidad. Organizada por GDG Marbella con la inestimable colaboración de grupos de Flutter y GDGs de toda España, queremos que ese espíritu colaborativo no solo sea la base, sino el corazón de la conferencia. Por ello, la tarde del primer día la dedicamos a lo que más nos importa: conectar, compartir ideas, estrechar lazos y, en definitiva, fortalecernos mutuamente.',
+        'FlutterConf nace del esfuerzo y la pasión de la propia comunidad. Organizada por GDG Marbella con la inestimable colaboración de grupos de Flutter y GDGs de toda España, queremos que ese espíritu colaborativo no solo sea la base, sino el corazón de la conferencia. Por ello, la tarde del primer día la dedicamos a lo que más nos importa: conectar, compartir ideas, estrechar lazos y, en definitiva, fortalecernos mutuamente.',
     'description2':
         '¿Quieres conocer mejor a las comunidades que mueven el ecosistema? ¿Te preguntas cómo otras pueden ayudar a tu grupo local a crecer o cómo puedes empezar el tuyo propio? Esta segunda parte de la conferencia es el lugar ideal para forjar esas conexiones, aprender de la experiencia de otros líderes y descubrir nuevas oportunidades de colaboración.',
     'representativesTitle': 'Representantes de la comunidad',
@@ -301,7 +302,7 @@ const Map<String, Object?> translationsEs = {
     'codeOfConduct': 'Código de Conducta',
     'contact': 'Contacto',
     'connect': 'Conecta',
-    'copyright': '© {year} FlutterConf España. Todos los derechos reservados.',
+    'copyright': '© {year} FlutterConf. Todos los derechos reservados.',
     'editions': 'Ediciones',
   },
   'edition2026': {
@@ -338,12 +339,12 @@ const Map<String, Object?> translationsEs = {
         {
           'question': '¿Quién organizó el evento?',
           'answer':
-              'FlutterConf España 2026 fue organizada por GDG Marbella, GDG Spain, Flutter Lleida y Flutter Málaga, comunidades sin ánimo de lucro, con el apoyo de voluntarios de la comunidad Flutter de toda España.',
+              'FlutterConf 2026 fue organizada por GDG Marbella, GDG Spain, Flutter Lleida y Flutter Málaga, comunidades sin ánimo de lucro, con el apoyo de voluntarios de la comunidad Flutter de toda España.',
         },
         {
           'question': '¿Habrá una próxima edición?',
           'answer':
-              '¡Sí! FlutterConf España 2027 será en mayo de 2027 en Málaga. Tienes toda la información en la página principal.',
+              '¡Sí! FlutterConf 2027 será en mayo de 2027 en Málaga. Tienes toda la información en la página principal.',
         },
       ],
     },
@@ -425,7 +426,7 @@ const Map<String, Object?> translationsEs = {
     'info': {
       'faq': [
         {
-          'question': '¿Cuándo y dónde será FlutterConf España 2027?',
+          'question': '¿Cuándo y dónde será FlutterConf 2027?',
           'answer':
               'Será en mayo de 2027 en Málaga. Anunciaremos la fecha exacta y la sede muy pronto en nuestras redes sociales.',
         },
@@ -442,7 +443,7 @@ const Map<String, Object?> translationsEs = {
         {
           'question': '¿Quién organiza el evento?',
           'answer':
-              'FlutterConf España está organizado por GDG Marbella, GDG Spain, Flutter Lleida y Flutter Málaga, somos una agrupación de comunidades sin ánimo de lucro dedicado a hacer crecer la comunidad tecnológica. Contamos con el apoyo de voluntarios de la comunidad Flutter de toda España.',
+              'FlutterConf está organizado por GDG Marbella, GDG Spain, Flutter Lleida y Flutter Málaga, somos una agrupación de comunidades sin ánimo de lucro dedicado a hacer crecer la comunidad tecnológica. Contamos con el apoyo de voluntarios de la comunidad Flutter de toda España.',
         },
         {
           'question': '¿Puedo ver las charlas de ediciones anteriores?',

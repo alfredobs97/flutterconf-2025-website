@@ -40,7 +40,7 @@ class Hero extends StatelessComponent {
       [
         img(
           src: edition.heroImage,
-          alt: context.t('site.name'),
+          alt: context.t('hero.title'),
           classes: 'absolute inset-0 -z-20 h-full w-full object-cover',
         ),
         div(classes: 'absolute inset-0 -z-10 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/40', []),
@@ -52,7 +52,7 @@ class Hero extends StatelessComponent {
               classes:
                   'mt-6 font-headline text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl md:text-8xl',
               [
-                span(classes: 'block', [.text(context.t('site.name'))]),
+                span(classes: 'block', [.text(context.t('hero.title'))]),
                 span(
                   classes: 'block bg-gradient-to-r from-sky-300 via-cyan-200 to-white bg-clip-text text-transparent',
                   [
@@ -211,19 +211,19 @@ class Hero extends StatelessComponent {
       _socialLinkTo(
         'x',
         'https://x.com/flutterconfes',
-        'Twitter de FlutterConf ES',
+        'Twitter de FlutterConf',
         const Twitter(classes: 'h-5 w-5'),
       ),
       _socialLinkTo(
         'linkedin',
         'https://www.linkedin.com/company/flutterconf-es',
-        'LinkedIn de FlutterConf ES',
+        'LinkedIn de FlutterConf',
         const Linkedin(classes: 'h-5 w-5'),
       ),
       _socialLinkTo(
         'instagram',
         'https://www.instagram.com/flutterconfdev/',
-        'Instagram de FlutterConf ES',
+        'Instagram de FlutterConf',
         const Instagram(classes: 'h-5 w-5'),
       ),
     ]);
