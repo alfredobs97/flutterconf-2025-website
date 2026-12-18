@@ -414,7 +414,7 @@ const Map<String, Object?> translationsEn = {
     'hero': {
       'subtitle': 'The annual gathering for the Flutter community in Spain.',
       'date': 'May 13th, 14th & 15th, 2027',
-      'location': 'Málaga · Multiple venues',
+      'location': 'Málaga · GSEC and more',
       'stayTunedText':
           'We will soon announce the other venues and open the call for speakers and registration. Follow us on social media so you don\'t miss anything!',
     },

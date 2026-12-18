@@ -416,7 +416,7 @@ const Map<String, Object?> translationsEs = {
     'hero': {
       'subtitle': 'La cita anual para la comunidad de Flutter en España.',
       'date': '13, 14 y 15 de Mayo, 2027',
-      'location': 'Málaga · Múltiples sedes',
+      'location': 'Málaga · GSEC y más',
       'stayTunedText':
           'Muy pronto anunciaremos el resto de sedes y abriremos el call for speakers y el registro. ¡Síguenos en redes para no perderte nada!',
     },
