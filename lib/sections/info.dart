@@ -30,9 +30,13 @@ class Info extends StatelessComponent {
         div(classes: 'mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12', [
           div(classes: 'space-y-6 lg:col-span-5', [
             if (edition.venues.isNotEmpty)
-              _panel(lucide.MapPin(classes: 'h-5 w-5'), context.t('info.venueTitle'), [
-                for (final (index, venue) in edition.venues.indexed) _venue(context, venue, first: index == 0),
-              ]),
+              _panel(
+                lucide.MapPin(classes: 'h-5 w-5'),
+                context.t(edition.venues.length == 1 ? 'info.venueTitleSingular' : 'info.venueTitle'),
+                [
+                  for (final (index, venue) in edition.venues.indexed) _venue(context, venue, first: index == 0),
+                ],
+              ),
             _panel(lucide.ShieldCheck(classes: 'h-5 w-5'), context.t('info.codeOfConductTitle'), [
               p(classes: 'text-muted-foreground', [
                 .text('${context.t('info.codeOfConductText')} '),

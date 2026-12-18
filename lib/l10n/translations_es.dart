@@ -52,6 +52,7 @@ const Map<String, Object?> translationsEs = {
     'eyebrow': 'Información',
     'title': 'Información y Preguntas Frecuentes',
     'venueTitle': 'Sedes del Evento',
+    'venueTitleSingular': 'Sede del Evento',
     'codeOfConductTitle': 'Código de Conducta',
     'codeOfConductText':
         'Nos comprometemos a proporcionar una experiencia segura, inclusiva y acogedora para todos. Se espera que todos los asistentes, ponentes, sponsors y voluntarios cumplan con nuestro',
@@ -344,7 +345,7 @@ const Map<String, Object?> translationsEs = {
         {
           'question': '¿Habrá una próxima edición?',
           'answer':
-              '¡Sí! FlutterConf 2027 será en mayo de 2027 en Málaga. Tienes toda la información en la página principal.',
+              '¡Sí! FlutterConf 2027 será los días 13, 14 y 15 de mayo de 2027 en Málaga. Tienes toda la información en la página principal.',
         },
       ],
     },
@@ -414,21 +415,23 @@ const Map<String, Object?> translationsEs = {
   'edition2027': {
     'hero': {
       'subtitle': 'La cita anual para la comunidad de Flutter en España.',
-      'date': 'Mayo 2027',
-      'location': 'Málaga',
+      'date': '13, 14 y 15 de Mayo, 2027',
+      'location': 'Málaga · Múltiples sedes',
       'stayTunedText':
-          'Muy pronto anunciaremos la fecha exacta, la sede y el call for speakers. ¡Síguenos en redes para no perderte nada!',
+          'Muy pronto anunciaremos el resto de sedes y abriremos el call for speakers y el registro. ¡Síguenos en redes para no perderte nada!',
     },
     'sponsors': {
       'title': 'Nuestros Sponsors',
       'subtitle': 'Gracias a quienes apoyan y hacen posible FlutterConf 2027.',
     },
     'info': {
+      'venuePartner': 'Venue Partner',
+      'venueLocation': 'Málaga, España',
       'faq': [
         {
           'question': '¿Cuándo y dónde será FlutterConf 2027?',
           'answer':
-              'Será en mayo de 2027 en Málaga. Anunciaremos la fecha exacta y la sede muy pronto en nuestras redes sociales.',
+              'Será los días 13, 14 y 15 de mayo de 2027 en Málaga. El día principal será en el Google Safety Engineering Center (GSEC), nuestro venue partner, y habrá eventos auxiliares en otras localizaciones que anunciaremos muy pronto.',
         },
         {
           'question': '¿Cómo puedo ser ponente?',

@@ -52,6 +52,7 @@ const Map<String, Object?> translationsEn = {
     'eyebrow': 'Info',
     'title': 'Information and Frequently Asked Questions',
     'venueTitle': 'Event Venues',
+    'venueTitleSingular': 'Event Venue',
     'codeOfConductTitle': 'Code of Conduct',
     'codeOfConductText':
         'We are committed to providing a safe, inclusive, and welcoming experience for everyone. All attendees, speakers, sponsors, and volunteers are expected to comply with our',
@@ -341,7 +342,7 @@ const Map<String, Object?> translationsEn = {
         {
           'question': 'Will there be another edition?',
           'answer':
-              'Yes! FlutterConf 2027 will take place in May 2027 in Málaga. You will find all the information on the home page.',
+              'Yes! FlutterConf 2027 will take place on May 13, 14 and 15, 2027 in Málaga. You will find all the information on the home page.',
         },
       ],
     },
@@ -412,21 +413,23 @@ const Map<String, Object?> translationsEn = {
   'edition2027': {
     'hero': {
       'subtitle': 'The annual gathering for the Flutter community in Spain.',
-      'date': 'May 2027',
-      'location': 'Málaga',
+      'date': 'May 13th, 14th & 15th, 2027',
+      'location': 'Málaga · Multiple venues',
       'stayTunedText':
-          'We will soon announce the exact date, the venue and the call for speakers. Follow us on social media so you don\'t miss anything!',
+          'We will soon announce the other venues and open the call for speakers and registration. Follow us on social media so you don\'t miss anything!',
     },
     'sponsors': {
       'title': 'Our Sponsors',
       'subtitle': 'Thanks to those who support and make FlutterConf 2027 possible.',
     },
     'info': {
+      'venuePartner': 'Venue Partner',
+      'venueLocation': 'Málaga, Spain',
       'faq': [
         {
           'question': 'When and where will FlutterConf 2027 take place?',
           'answer':
-              'It will take place in May 2027 in Málaga. We will announce the exact date and the venue very soon on our social media.',
+              'It will take place on May 13, 14 and 15, 2027 in Málaga. The main day will be at the Google Safety Engineering Center (GSEC), our venue partner, with side events at other locations that we will announce very soon.',
         },
         {
           'question': 'How can I become a speaker?',
