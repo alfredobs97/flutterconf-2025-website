@@ -3,6 +3,24 @@ const Map<String, Object?> translationsEs = {
   'site': {
     'name': 'FlutterConf',
   },
+  // <title> and meta description of the pages without an edition (see lib/seo.dart).
+  'seo': {
+    'aboutUs': {
+      'title': 'Historia de FlutterConf | Flutter en España desde 2019',
+      'description':
+          'De la primera conferencia europea de Flutter, en Marbella en 2019, a las ediciones de Málaga: la historia de FlutterConf y de la comunidad Flutter en España.',
+    },
+    'community': {
+      'title': 'Comunidad Flutter en España | FlutterConf',
+      'description':
+          'Conoce a las comunidades de Flutter y los GDG de toda España que hacen posible FlutterConf y descubre cómo participar.',
+    },
+    'codeOfConduct': {
+      'title': 'Código de conducta | FlutterConf',
+      'description':
+          'Código de conducta de FlutterConf: qué comportamiento esperamos de asistentes, ponentes y sponsors, y cómo reportar una incidencia.',
+    },
+  },
   'header': {
     'about': 'Acerca de',
     'ourHistory': 'Nuestra Historia',
@@ -306,7 +324,19 @@ const Map<String, Object?> translationsEs = {
     'copyright': '© {year} FlutterConf. Todos los derechos reservados.',
     'editions': 'Ediciones',
   },
+  'edition2025': {
+    'seo': {
+      'title': 'FlutterConf 2025 | Charlas de Flutter en Málaga',
+      'description':
+          'Revive FlutterConf 2025, celebrada el 17 y 18 de octubre en Málaga: charlas en vídeo, ponentes, agenda y fotos de la conferencia de Flutter en España.',
+    },
+  },
   'edition2026': {
+    'seo': {
+      'title': 'FlutterConf 2026 | Charlas de Flutter y Dart en Málaga',
+      'description':
+          'Revive FlutterConf 2026, celebrada el 8 y 9 de mayo en Málaga: charlas en vídeo sobre Flutter, Dart e IA, agenda y fotos.',
+    },
     'hero': {
       'subtitle': 'La cita anual para la comunidad de Flutter en España.',
       'date': '8 y 9 de Mayo, 2026',
@@ -413,6 +443,11 @@ const Map<String, Object?> translationsEs = {
     },
   },
   'edition2027': {
+    'seo': {
+      'title': 'FlutterConf 2027 | Conferencia de Flutter en España',
+      'description':
+          'La conferencia de Flutter y Dart en España vuelve a Málaga del 13 al 15 de mayo de 2027. Charlas, networking y comunidad para desarrolladores de apps.',
+    },
     'hero': {
       'subtitle': 'La cita anual para la comunidad de Flutter en España.',
       'date': '13, 14 y 15 de Mayo, 2027',

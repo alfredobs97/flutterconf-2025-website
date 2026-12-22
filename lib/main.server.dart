@@ -27,10 +27,6 @@ void main() {
     Document(
       lang: 'es',
       title: currentEdition.title,
-      meta: {
-        'description':
-            'La cita anual para la comunidad de Flutter en España. Únete a los líderes que están revolucionando el desarrollo mobile.',
-      },
       head: [
         link(rel: 'preconnect', href: 'https://fonts.googleapis.com'),
         link(rel: 'preconnect', href: 'https://fonts.gstatic.com', attributes: {'crossorigin': 'anonymous'}),

@@ -24,7 +24,7 @@ tool/build_css.sh --watch
 jaspr serve
 
 # Production build -> build/jaspr (the directory Firebase Hosting serves)
-tool/build_css.sh && jaspr build
+tool/build_css.sh && jaspr build --sitemap-domain https://flutterconf.es
 
 # Lint (CI runs this after the build; includes the jaspr_lints analyzer plugin)
 dart analyze
@@ -44,8 +44,12 @@ dart analyze
 - Each `@client` page is hydrated as a whole. `jaspr_builder` generates `lib/main.server.options.dart` and `lib/main.client.options.dart` from the `@client` annotations. Both files are committed. Never edit them by hand: `jaspr serve` and `jaspr build` regenerate them when you add or rename a `@client` page, and you commit the result.
 - To add a page:
   1. Create a `@client` component in `lib/pages/` that returns `SiteLayout(path: '/route', [sections...])`.
-  2. Add a `Route` for it in `app.dart`.
+  2. Add a `Route` for it in `app.dart`, with a `Seo` component and a `seo.<page>` block (title and description) in both translation files.
 - Pages are made of section components from `lib/sections/`. `SiteLayout` (`lib/layout/site_layout.dart`) wraps the page in `LocaleProvider` and renders `Header`, `<main>` and `Footer`.
+
+### SEO (`lib/seo.dart`)
+
+`Seo` runs on the server only and adds each route's description, canonical, Open Graph tags and JSON-LD (`Event` for editions, from `startDate`/`endDate`/`venues`). Texts come from `seo.<page>` or `edition<year>.seo`. `web/robots.txt` points to `sitemap.xml`, which `jaspr build` generates only with `--sitemap-domain`.
 
 ### Editions (`lib/editions/`)
 

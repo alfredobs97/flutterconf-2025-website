@@ -5,6 +5,8 @@ import 'edition.dart';
 const edition2027 = Edition(
   year: 2027,
   status: EditionStatus.upcoming,
+  startDate: '2027-05-13',
+  endDate: '2027-05-15',
   heroImage: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1796167555/Flutter_Conf-234_1_1_evcz1w.jpg',
   sponsorDossiers: [
     (

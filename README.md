@@ -36,12 +36,12 @@ FlutterConf Spain is the official website for the conference that brings togethe
 
 Each edition is data in `lib/editions/`. One page component (`EditionPage`) renders any of them. To open a new edition, for example 2028:
 
-1. Create `lib/editions/data_2028.dart` with an `Edition(year: 2028, status: EditionStatus.upcoming, ...)`. Fill in what is known: hero image, dossiers, and later the register URL, venues, agenda and sponsors.
+1. Create `lib/editions/data_2028.dart` with an `Edition(year: 2028, status: EditionStatus.upcoming, ...)`. Fill in what is known: start and end dates, hero image, dossiers, and later the register URL, venues, agenda and sponsors.
    - Without a register URL the hero shows "Stay tuned".
    - Without an agenda, the agenda section is hidden.
    - Without venues, the info section shows only the code of conduct and the FAQ.
    - Without sponsor tiers, the sponsors section is a call for sponsors.
-2. Add an `edition2028` block to **both** `lib/l10n/translations_es.dart` and `translations_en.dart`. Copy the `edition2027` block as a starting point: it needs `hero`, `sponsors` and `info.faq`. Use `edition2026` as the model for the rest:
+2. Add an `edition2028` block to **both** `lib/l10n/translations_es.dart` and `translations_en.dart`. Copy the `edition2027` block as a starting point: it needs `seo`, `hero`, `sponsors` and `info.faq`. Use `edition2026` as the model for the rest:
    - An agenda also needs `agenda.subtitle`, `agenda.tabs.*` and the sessions' `descriptionKey`s.
    - Venues need the keys of their `labelKey`/`locationKey`.
    - A missing key renders as the raw key.
@@ -50,6 +50,7 @@ Each edition is data in `lib/editions/`. One page component (`EditionPage`) rend
    - add a `recap` block;
    - rewrite its FAQ in the past tense;
    - give `hero.date` the final dates;
+   - rewrite `seo` in the past tense (page title and description in search results);
    - turn `sponsors.title`/`subtitle` into a thank-you to its sponsors (past editions hide the dossier).
 
    Also review any text that points to "the next edition": the 2026 FAQ, for example, says that 2027 is on the home page.
@@ -76,7 +77,7 @@ The application runs at `http://localhost:8080`.
 ## Build
 
 ```bash
-tool/build_css.sh && jaspr build
+tool/build_css.sh && jaspr build --sitemap-domain https://flutterconf.es
 ```
 
 The static output is generated in `build/jaspr` (the directory served by Firebase Hosting).

@@ -4,6 +4,8 @@ import 'edition.dart';
 const edition2025 = Edition(
   year: 2025,
   status: EditionStatus.past,
+  startDate: '2025-10-17',
+  endDate: '2025-10-18',
   hasCustomPage: true,
   heroImage: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1753553216/48946377431_c3d0469ef1_b_1_pnqi7u.jpg',
   coverImage: 'https://res.cloudinary.com/dxifmrvbs/image/upload/v1764417475/54874401078_cc28e85840_b_bila6r.jpg',

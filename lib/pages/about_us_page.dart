@@ -28,7 +28,7 @@ class AboutUsPage extends StatelessComponent {
         div(classes: 'container mx-auto px-4 md:px-6', [
           Card(classes: 'max-w-4xl mx-auto', [
             CardHeader([
-              CardTitle(classes: 'text-3xl font-headline font-bold text-center tracking-tight sm:text-4xl', [
+              h1(classes: 'text-3xl font-headline font-bold text-center leading-none tracking-tight sm:text-4xl', [
                 .text(context.t('aboutUs.pageTitle')),
               ]),
             ]),

@@ -27,6 +27,8 @@ class Edition {
   const Edition({
     required this.year,
     required this.status,
+    required this.startDate,
+    required this.endDate,
     required this.heroImage,
     this.coverImage,
     this.mapsUrl,
@@ -42,6 +44,10 @@ class Edition {
 
   final int year;
   final EditionStatus status;
+
+  /// First and last day (`yyyy-MM-dd`), used by the structured data in `lib/seo.dart`.
+  final String startDate;
+  final String endDate;
 
   /// Background photo of the hero section.
   final String heroImage;

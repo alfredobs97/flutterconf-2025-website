@@ -3,6 +3,24 @@ const Map<String, Object?> translationsEn = {
   'site': {
     'name': 'FlutterConf',
   },
+  // <title> and meta description of the pages without an edition (see lib/seo.dart).
+  'seo': {
+    'aboutUs': {
+      'title': 'The history of FlutterConf | Flutter in Spain since 2019',
+      'description':
+          'From the first European Flutter conference, in Marbella in 2019, to the Málaga editions: the history of FlutterConf and the Flutter community in Spain.',
+    },
+    'community': {
+      'title': 'Flutter community in Spain | FlutterConf',
+      'description':
+          'Meet the Flutter communities and GDGs from all over Spain that make FlutterConf possible, and find out how to take part.',
+    },
+    'codeOfConduct': {
+      'title': 'Code of conduct | FlutterConf',
+      'description':
+          'FlutterConf code of conduct: what we expect from attendees, speakers and sponsors, and how to report an incident.',
+    },
+  },
   'header': {
     'about': 'About',
     'ourHistory': 'Our History',
@@ -303,7 +321,19 @@ const Map<String, Object?> translationsEn = {
     'copyright': '© {year} FlutterConf. All rights reserved.',
     'editions': 'Editions',
   },
+  'edition2025': {
+    'seo': {
+      'title': 'FlutterConf 2025 | Flutter talks in Málaga',
+      'description':
+          'Relive FlutterConf 2025, held on October 17-18 in Málaga: recorded talks, speakers, agenda and photos of the Flutter conference in Spain.',
+    },
+  },
   'edition2026': {
+    'seo': {
+      'title': 'FlutterConf 2026 | Flutter and Dart talks in Málaga',
+      'description':
+          'Relive FlutterConf 2026, held on May 8-9 in Málaga: recorded talks about Flutter, Dart and AI, agenda and photos.',
+    },
     'hero': {
       'subtitle': 'The annual gathering for the Flutter community in Spain.',
       'date': 'May 8th & 9th, 2026',
@@ -411,6 +441,11 @@ const Map<String, Object?> translationsEn = {
     },
   },
   'edition2027': {
+    'seo': {
+      'title': 'FlutterConf 2027 | Flutter conference in Spain',
+      'description':
+          'The Flutter and Dart conference in Spain returns to Málaga on May 13-15, 2027. Talks, networking and community for app developers.',
+    },
     'hero': {
       'subtitle': 'The annual gathering for the Flutter community in Spain.',
       'date': 'May 13th, 14th & 15th, 2027',

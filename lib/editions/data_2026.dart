@@ -10,6 +10,8 @@ const _groupPhoto = 'https://res.cloudinary.com/dxifmrvbs/image/upload/v17963033
 const edition2026 = Edition(
   year: 2026,
   status: EditionStatus.past,
+  startDate: '2026-05-08',
+  endDate: '2026-05-09',
   heroImage: _photo,
   coverImage: _groupPhoto,
   mapsUrl: 'https://maps.app.goo.gl/M97HgC2hcrkPEymn6',

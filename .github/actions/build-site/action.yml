@@ -29,4 +29,4 @@ runs:
       run: tool/build_css.sh
     - name: Build site
       shell: bash
-      run: jaspr build
+      run: jaspr build --sitemap-domain https://flutterconf.es
